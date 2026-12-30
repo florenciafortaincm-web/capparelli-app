@@ -57,6 +57,24 @@ SCRATCH=/tmp/<scratchpad>/vt node /home/user/capparelli-app/.claude/skills/visua
 | Importación por URL | No ejecutable (red y clave) |
 | Safari / iOS | No ejecutable |
 
+## Reels (30/12/2026, Chromium, `reel-check.js`)
+| Caso | Resultado |
+|---|---|
+| Pestaña Reel, vista previa en canvas, barra de tiempo | Pasa |
+| Duración con 6 fotos a 2,5 s | 19,7 s |
+| Formatos que soporta MediaRecorder en Chromium | mp4/avc1 sí, webm sí |
+| Grabación | 20 s (tiempo real); archivo MP4 H.264 Constrained Baseline, 1080×1920, ~5,7 MB |
+| Cadencia | Variable, ~26 fps de promedio (headless) |
+| Errores de consola | Ninguno |
+| Safari iPhone/iPad, subida a Instagram | **No probado** (manual) |
+
+### Checklist manual de reels en iPhone/iPad
+1. Abrir la app en Safari, subir de 4 a 8 fotos desde Fotos y ordenarlas.
+2. En la pestaña Reel, reproducir la vista previa: ¿se ve fluida?
+3. Tocar "Generar reel" sin bloquear la pantalla, esperar y después tocar "Compartir / Guardar" → "Guardar video".
+4. Revisar en Fotos que el video dure lo esperado, que no tenga cortes y que los textos se lean.
+5. Subirlo como Reel a Instagram (se puede como borrador): ¿lo acepta? ¿algún texto queda tapado por la interfaz?
+
 ## Casos funcionales (checklist)
 1. Carga manual de cada tipo, incluido Terreno.
 2. Importar URL (en producción, por la persona responsable): datos correctos, fotos sin logos, "Cargar 10 más".

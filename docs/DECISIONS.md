@@ -51,6 +51,19 @@ Formato: contexto · decisión · alternativas · consecuencias · estado (propu
 - **Decisión:** se oculta la pestaña; el código (`GalA`, `GalB`, `GalH`) queda para reactivarla agregando el `<Tab id="gal">`. Un preset guardado en Galería abre en Historia.
 - **Estado:** aceptada.
 
+## ADR-011 — Reels: prototipo con Canvas 2D + MediaRecorder (30/12/2026)
+- **Contexto:** la dueña pidió probar la creación de reels. ADR-005 dejaba abiertas WebCodecs, MediaRecorder y ffmpeg.wasm.
+- **Decisión:** para el prototipo, cada cuadro se dibuja en un canvas de 1080×1920 (`drawReel`) y se graba en tiempo real con `MediaRecorder` sobre `canvas.captureStream(30)`. El formato preferido es MP4/H.264 y, si no está, WebM. No suma dependencias: WebCodecs con un muxer MP4 necesitaría una librería nueva y por eso queda para una segunda etapa si hace falta mejor calidad o cadencia constante.
+- **Escenas:** apertura (tipo, operación, dirección, badge), una escena por foto (hasta 12, con zoom y paneo y el nombre del ambiente opcional), datos (características y precio) y cierre (logo, "Agendá tu visita" y matrícula). Fundidos de 0,45 s. Ritmo de 2, 2,5 o 3,5 s por foto.
+- **Encuadre por defecto:** "Foto completa", con la foto entera sobre un fondo desenfocado de la misma foto, para que las fotos horizontales no se recorten. La alternativa es "Llenar pantalla".
+- **Zona segura:** conservadora para Reels: 250 px arriba, 520 px abajo y 80 px a los costados.
+- **Limitaciones conocidas:**
+  - Se graba en tiempo real: no hay que cambiar de pestaña.
+  - La cadencia es variable (en Chromium headless dio unos 26 fps de promedio).
+  - Las fotos importadas por URL sin CORS no se pueden grabar; la app avisa que se suban desde el dispositivo.
+  - Sin música.
+- **Estado:** prototipo en la rama; falta validarlo en iPhone/iPad y en Instagram.
+
 ## Preguntas abiertas para la persona responsable
 1. ~~Matrícula de Artigue~~: ya no aplica (marca eliminada).
 2. ¿En qué piezas es obligatoria la matrícula (galería, slides del feed)? (H-20)

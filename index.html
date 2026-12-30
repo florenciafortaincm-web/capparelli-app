@@ -1084,6 +1084,230 @@ function buildCarousel(type,n,data){
 }
 const SLIDE_NAMES={cover:"Portada",coverFull:"Portada",coverPrice:"Portada con precio",photo:"Foto",duo:"2 fotos",grid:"Grilla",data:"Características",cta:"Cierre"};
 
+/* ══════════════════════════════════════════════
+   REELS — prototipo (30/12/2026)
+   Render en Canvas 2D a 1080×1920 + MediaRecorder (sin dependencias).
+   Safari graba MP4; otros navegadores pueden grabar WebM.
+══════════════════════════════════════════════ */
+const RW=1080,RH=1920,REEL_FPS=30,REEL_FADE=.45,REEL_MAXPH=12;
+/* Zona segura conservadora para Reels (la interfaz de IG tapa arriba y, sobre todo, abajo) */
+const REEL_SAFE={top:250,bottom:520,side:80};
+const _ease=x=>1-Math.pow(1-Math.max(0,Math.min(1,x)),3);
+const _svgImg=(svg,w,h)=>{const im=new Image();im.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svg.replace("<svg ",`<svg width="${w}" height="${h}" `));return im;};
+let _reelLogos=null;
+const reelLogos=()=>_reelLogos||(_reelLogos={hl:_svgImg(CAP_SVG.hl,631,140),hd:_svgImg(CAP_SVG.hd,631,140),vl:_svgImg(CAP_SVG.vl,464,334),vd:_svgImg(CAP_SVG.vd,464,334)});
+function loadReelImg(url){
+  return new Promise(res=>{
+    const local=url.startsWith("data:")||url.startsWith("blob:");
+    const a=new Image();if(!local)a.crossOrigin="anonymous";
+    a.onload=()=>res({img:a,tainted:false});
+    a.onerror=()=>{if(local)return res(null);const b2=new Image();b2.onload=()=>res({img:b2,tainted:true});b2.onerror=()=>res(null);b2.src=url;};
+    a.src=url;
+  });
+}
+/* Fondo desenfocado barato (funciona en Safari, sin ctx.filter): se reduce a 27×48 y se amplía */
+function reelBg(img){
+  const c=document.createElement("canvas");c.width=27;c.height=48;const x=c.getContext("2d");
+  const s=Math.max(27/img.width,48/img.height),w=img.width*s,h=img.height*s;
+  x.drawImage(img,(27-w)/2,(48-h)/2,w,h);return c;
+}
+function buildReel(n,data,labels,opt){
+  if(!n)return{scenes:[],dur:0};
+  const per=opt.per,sc=[];
+  sc.push({k:"intro",ph:0,d:per+1});
+  for(let i=1;i<Math.min(n,REEL_MAXPH);i++){const lb=labels[i]||{};sc.push({k:"photo",ph:i,d:per,label:lb.title||"",sub:lb.sub||""});}
+  if(opt.dataScene&&(featCount(data)||(opt.price&&data.precio)))sc.push({k:"data",d:per+1});
+  sc.push({k:"outro",d:per+.8});
+  let t=0;sc.forEach((s,i)=>{s.t0=t;s.v=i;t+=s.d-REEL_FADE;});
+  const last=sc[sc.length-1];
+  return{scenes:sc,dur:last.t0+last.d};
+}
+function reelText(ctx,txt,x,y,{size=60,weight=800,color="#fff",align="left",max=RW-2*REEL_SAFE.side,italic=false,ls=0}={}){
+  if(!txt)return;
+  let sz=size;const f=()=>`${italic?"italic ":""}${weight} ${sz}px "Proxima Nova","Nunito Sans",Arial,sans-serif`;
+  ctx.font=f();
+  const hasLS="letterSpacing" in ctx;if(hasLS)ctx.letterSpacing=ls+"px";
+  while(ctx.measureText(txt).width>max&&sz>16){sz-=2;ctx.font=f();}
+  ctx.fillStyle=color;ctx.textAlign=align;ctx.textBaseline="alphabetic";ctx.fillText(txt,x,y);
+  if(hasLS)ctx.letterSpacing="0px";
+}
+function reelPhoto(ctx,m,i,lt,d,v){
+  const img=m.imgs[i];
+  if(!img){ctx.fillStyle=C.d;ctx.fillRect(0,0,RW,RH);return;}
+  const e=Math.max(0,Math.min(1,lt/d)),zIn=v%2===0,z=zIn?1+.10*e:1.10-.10*e;
+  const dirs=[[1,0],[0,1],[-1,0],[0,-1]],[dx,dy]=dirs[v%4];
+  if(m.opt.fit==="blur"){
+    const bg=m.bgs[i];if(bg){ctx.imageSmoothingEnabled=true;ctx.drawImage(bg,-40,-40,RW+80,RH+80);}
+    ctx.fillStyle="rgba(0,0,0,.30)";ctx.fillRect(0,0,RW,RH);
+    const s=Math.min(RW/img.width,RH/img.height)*z,w=img.width*s,h=img.height*s;
+    const cy=RH*.42;
+    ctx.drawImage(img,(RW-w)/2+dx*24*(e-.5),cy-h/2+dy*24*(e-.5),w,h);
+  }else{
+    const s=Math.max(RW/img.width,RH/img.height)*z,w=img.width*s,h=img.height*s;
+    const mx=(w-RW)/2,my=(h-RH)/2;
+    ctx.drawImage(img,(RW-w)/2+dx*mx*(e-.5)*.9,(RH-h)/2+dy*my*(e-.5)*.9,w,h);
+  }
+}
+function reelGrad(ctx,from,a){
+  const g=ctx.createLinearGradient(0,RH*from,0,RH);g.addColorStop(0,"rgba(0,0,0,0)");g.addColorStop(1,`rgba(0,0,0,${a})`);
+  ctx.fillStyle=g;ctx.fillRect(0,RH*from,RW,RH*(1-from));
+}
+function reelLogo(ctx,m,light){
+  if(m.opt.logo==="none")return;
+  const L=reelLogos(),im=(m.opt.logo==="dark"&&light!==true)?L.hd:L.hl;
+  if(!im.complete||!im.naturalWidth)return;
+  const w=300,h=w*139.84/631.02;ctx.drawImage(im,RW-REEL_SAFE.side-w,REEL_SAFE.top-h-10,w,h);
+}
+/* Anima entrada: fundido + subida */
+function reelIn(ctx,lt,delay,fn){const a=_ease((lt-delay)/.55);if(a<=0)return;ctx.save();ctx.globalAlpha*=a;ctx.translate(0,(1-a)*40);fn();ctx.restore();}
+function drawReelScene(ctx,s,lt,m){
+  const d=m.data,b=m.b,yB=RH-REEL_SAFE.bottom,X=REEL_SAFE.side;
+  if(s.k==="intro"||s.k==="photo"){
+    reelPhoto(ctx,m,s.ph,lt,s.d,s.v);
+    reelGrad(ctx,.45,s.k==="intro"?.85:.6);
+    reelLogo(ctx,m);
+    if(s.k==="intro"){
+      if(d.badge)reelIn(ctx,lt,.15,()=>{ctx.font=`800 34px "Proxima Nova",Arial`;const bt=d.badge.toUpperCase(),w=ctx.measureText(bt).width+bt.length*2+48;ctx.fillStyle=b.acc;ctx.fillRect(X,yB-370,w,58);reelText(ctx,d.badge.toUpperCase(),X+22,yB-330,{size:34,color:"#111",ls:2});});
+      reelIn(ctx,lt,.3,()=>{ctx.fillStyle=b.acc;ctx.fillRect(X,yB-280,90,8);});
+      reelIn(ctx,lt,.4,()=>reelText(ctx,d.tipo||"Propiedad",X,yB-150,{size:120}));
+      reelIn(ctx,lt,.55,()=>reelText(ctx,`en ${d.op||"venta"}`,X,yB-75,{size:64,weight:300}));
+      if(d.dir)reelIn(ctx,lt,.7,()=>reelText(ctx,d.dir,X,yB,{size:42,weight:300,italic:true,color:"rgba(255,255,255,.85)"}));
+    }else if(s.label||s.sub){
+      reelIn(ctx,lt,.2,()=>{ctx.fillStyle=b.acc;ctx.fillRect(X,yB-(s.sub?150:95),10,s.sub?150:95);});
+      reelIn(ctx,lt,.3,()=>reelText(ctx,(s.label||"").toUpperCase(),X+40,yB-(s.sub?75:15),{size:84,ls:3,max:RW-2*X-40}));
+      if(s.sub)reelIn(ctx,lt,.45,()=>reelText(ctx,s.sub,X+40,yB,{size:46,weight:300,color:"rgba(255,255,255,.85)",max:RW-2*X-40}));
+    }
+  }else if(s.k==="data"){
+    ctx.fillStyle=b.bg;ctx.fillRect(0,0,RW,RH);
+    reelLogo(ctx,m,true);
+    reelIn(ctx,lt,.1,()=>reelText(ctx,`${(d.tipo||"Propiedad").toUpperCase()} EN ${(d.op||"venta").toUpperCase()}`,X,440,{size:40,weight:700,color:b.acc,ls:6}));
+    reelIn(ctx,lt,.2,()=>reelText(ctx,"Características",X,550,{size:100}));
+    reelIn(ctx,lt,.3,()=>{ctx.fillStyle=b.acc;ctx.fillRect(X,600,90,8);});
+    const items=buildItems(d,"caps").slice(0,6),colW=(RW-2*X)/2;
+    items.forEach(([,label],i)=>{const cx=X+(i%2)*colW,cy=720+Math.floor(i/2)*120;
+      reelIn(ctx,lt,.45+i*.12,()=>{ctx.strokeStyle=b.acc;ctx.lineWidth=5;ctx.beginPath();ctx.arc(cx+28,cy-16,24,0,Math.PI*2);ctx.stroke();
+        ctx.fillStyle=b.acc;ctx.beginPath();ctx.arc(cx+28,cy-16,8,0,Math.PI*2);ctx.fill();
+        reelText(ctx,label,cx+76,cy,{size:44,weight:700,max:colW-90});});});
+    if(m.opt.price&&d.precio){const py=720+Math.ceil(items.length/2)*120+60,lb=`${d.moneda} ${d.precio}`;
+      reelIn(ctx,lt,.5+items.length*.12,()=>{ctx.font=`800 84px "Proxima Nova",Arial`;const w=Math.min(RW-2*X,ctx.measureText(lb).width+70);
+        ctx.strokeStyle=b.acc;ctx.lineWidth=7;ctx.strokeRect(X,py,w,130);reelText(ctx,lb,X+35,py+95,{size:84,max:w-70});
+        const v=String(d.expensas||"").trim();if(v&&v!=="0")reelText(ctx,`Expensas: ${d.monedaExp} ${v}`,X,py+200,{size:38,weight:400,color:"rgba(255,255,255,.7)"});});}
+  }else{ /* outro */
+    ctx.fillStyle="#F2F2F2";ctx.fillRect(0,0,RW,RH);
+    const L=reelLogos();
+    reelIn(ctx,lt,.1,()=>{if(L.vd.complete&&L.vd.naturalWidth){const w=430,h=w*333.53/463.93;ctx.drawImage(L.vd,(RW-w)/2,470,w,h);}});
+    reelIn(ctx,lt,.3,()=>reelText(ctx,"Agendá tu visita",RW/2,1030,{size:88,weight:300,color:b.bg,align:"center"}));
+    reelIn(ctx,lt,.4,()=>{ctx.fillStyle=b.acc;ctx.fillRect(RW/2-60,1075,120,8);});
+    reelIn(ctx,lt,.5,()=>reelText(ctx,"Consultanos por mensaje directo",RW/2,1170,{size:46,weight:400,color:C.m,align:"center"}));
+    if(d.dir)reelIn(ctx,lt,.6,()=>reelText(ctx,d.dir,RW/2,1240,{size:38,weight:300,italic:true,color:C.g,align:"center"}));
+    reelIn(ctx,lt,.7,()=>reelText(ctx,b.mat,RW/2,1360,{size:30,weight:600,color:"rgba(0,0,0,.4)",align:"center",ls:4}));
+  }
+}
+function drawReel(ctx,t,model,m){
+  ctx.save();ctx.globalAlpha=1;ctx.fillStyle="#000";ctx.fillRect(0,0,RW,RH);
+  for(const s of model.scenes){
+    const lt=t-s.t0;if(lt<0||lt>s.d)continue;
+    ctx.save();ctx.globalAlpha=s.t0===0?1:Math.min(1,lt/REEL_FADE);drawReelScene(ctx,s,lt,m);ctx.restore();
+  }
+  ctx.restore();
+}
+function ReelStudio({ph,phKey,data,labels,brand}){
+  const b=BR[brand],cvRef=useRef(null);
+  const [opt,setOpt]=useState({per:2.5,fit:"blur",logo:"light",dataScene:true,price:true});
+  const [assets,setAssets]=useState({imgs:[],bgs:[],tainted:false});
+  const [t,setT]=useState(0),[playing,setPlaying]=useState(false),[safe,setSafe]=useState(false);
+  const [rec,setRec]=useState(null),[out,setOut]=useState(null),[msg,setMsg]=useState(""),[tick,setTick]=useState(0);
+  const isMobile=/Mobi|Android|iPhone|iPad|iPod/i.test(navigator.userAgent)||(navigator.maxTouchPoints>1&&/Macintosh/.test(navigator.userAgent));
+  useEffect(()=>{let ok=true;
+    Promise.all(ph.slice(0,REEL_MAXPH).map(loadReelImg)).then(r=>{if(!ok)return;
+      const imgs=r.map(x=>x&&x.img);setAssets({imgs,bgs:imgs.map(i=>i&&reelBg(i)),tainted:r.some(x=>x&&x.tainted)});});
+    return()=>{ok=false;};
+  },[phKey]);
+  useEffect(()=>{const L=reelLogos();Object.values(L).forEach(im=>{if(!im.complete)im.addEventListener("load",()=>setTick(x=>x+1),{once:true});});
+    if(document.fonts)Promise.all(["300","400","700","800"].map(w=>document.fonts.load(`${w} 40px "Proxima Nova"`))).then(()=>setTick(x=>x+1)).catch(()=>{});},[]);
+  const model=buildReel(Math.min(ph.length,REEL_MAXPH),data,labels,opt);
+  const m={imgs:assets.imgs,bgs:assets.bgs,opt,data,b};
+  const draw=tt=>{const cv=cvRef.current;if(!cv)return;drawReel(cv.getContext("2d"),tt,model,m);};
+  useEffect(()=>{if(!rec)draw(Math.min(t,model.dur));});
+  useEffect(()=>{if(!playing)return;let raf,start=performance.now()-t*1000;
+    const step=now=>{const nt=(now-start)/1000;if(nt>=model.dur){setT(model.dur);setPlaying(false);return;}setT(nt);raf=requestAnimationFrame(step);};
+    raf=requestAnimationFrame(step);return()=>cancelAnimationFrame(raf);},[playing]);
+  useEffect(()=>()=>{if(out)URL.revokeObjectURL(out.url);},[out]);
+  const exportReel=async()=>{
+    setMsg("");setOut(null);
+    if(assets.tainted){setMsg("Alguna foto viene de otro sitio y el navegador no permite grabarla. Para el reel, subí las fotos desde tu dispositivo.");return;}
+    const cv=cvRef.current;
+    if(!cv.captureStream||!window.MediaRecorder){setMsg("Este navegador no permite grabar video. Probá con Safari o Chrome actualizados.");return;}
+    const types=["video/mp4;codecs=avc1.42E01E","video/mp4;codecs=avc1","video/mp4","video/webm;codecs=vp9","video/webm;codecs=vp8","video/webm"];
+    const mime=types.find(x=>MediaRecorder.isTypeSupported&&MediaRecorder.isTypeSupported(x))||"";
+    let mr,stream;
+    try{stream=cv.captureStream(REEL_FPS);mr=new MediaRecorder(stream,mime?{mimeType:mime,videoBitsPerSecond:8000000}:{videoBitsPerSecond:8000000});}
+    catch(e){setMsg("No se pudo iniciar la grabación: "+e.message);return;}
+    const chunks=[];mr.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data);};
+    const stopped=new Promise(r=>{mr.onstop=r;});
+    setPlaying(false);setRec({p:0});draw(0);
+    mr.start(250);
+    const start=performance.now();
+    await new Promise(res=>{const step=()=>{const nt=(performance.now()-start)/1000;draw(Math.min(nt,model.dur));setRec({p:Math.min(1,nt/model.dur)});
+      if(nt<model.dur+.2)requestAnimationFrame(step);else res();};requestAnimationFrame(step);});
+    mr.stop();await stopped;stream.getTracks().forEach(x=>x.stop());
+    const type=((mr.mimeType||mime||"video/webm").split(";")[0])||"video/webm",ext=type.includes("mp4")?"mp4":"webm";
+    const blob=new Blob(chunks,{type}),name=buildExportFilename(data).replace(/\.jpg$/,`-reel.${ext}`);
+    setRec(null);setT(0);
+    setOut({url:URL.createObjectURL(blob),blob,name,type,ext,size:blob.size});
+  };
+  const shareOut=async()=>{try{const f=new File([out.blob],out.name,{type:out.type});
+    if(navigator.canShare&&navigator.canShare({files:[f]}))await navigator.share({files:[f]});else setMsg("Este navegador no permite compartir el archivo: usá Descargar.");}catch(e){}};
+  const opb=(on)=>({flex:1,padding:"6px 0",border:`2px solid ${on?b.acc:"#DDD"}`,borderRadius:7,fontFamily:PN,fontWeight:700,fontSize:10,cursor:"pointer",background:on?"#FFF8E1":"white",color:on?C.d:C.m});
+  const set=(k,v)=>setOpt(o=>({...o,[k]:v}));
+  const W=320,H=Math.round(W*16/9),sc=W/RW;
+  if(!ph.length)return <div style={{width:W,padding:"40px 16px",textAlign:"center",fontFamily:PN,fontSize:12,color:C.m,background:"white",borderRadius:12}}>Subí y elegí fotos para armar el reel.</div>;
+  return <div style={{display:"flex",flexDirection:"column",alignItems:"center",gap:8,width:W}}>
+    <div style={{position:"relative",width:W,height:H,borderRadius:8,overflow:"hidden",background:"#000",boxShadow:"0 4px 18px rgba(0,0,0,.15)"}}>
+      <canvas ref={cvRef} width={RW} height={RH} style={{width:W,height:H,display:"block"}}/>
+      {safe&&<div style={{position:"absolute",inset:0,pointerEvents:"none"}}>
+        <div style={{position:"absolute",left:0,right:0,top:0,height:REEL_SAFE.top*sc,background:"rgba(255,60,60,.25)"}}/>
+        <div style={{position:"absolute",left:0,right:0,bottom:0,height:REEL_SAFE.bottom*sc,background:"rgba(40,90,220,.25)"}}/>
+        <div style={{position:"absolute",top:REEL_SAFE.top*sc,bottom:REEL_SAFE.bottom*sc,left:0,width:REEL_SAFE.side*sc,background:"rgba(150,150,150,.25)"}}/>
+        <div style={{position:"absolute",top:REEL_SAFE.top*sc,bottom:REEL_SAFE.bottom*sc,right:0,width:REEL_SAFE.side*sc,background:"rgba(150,150,150,.25)"}}/>
+      </div>}
+      {rec&&<div style={{position:"absolute",left:0,right:0,bottom:0,height:6,background:"rgba(255,255,255,.25)"}}><div style={{width:`${rec.p*100}%`,height:"100%",background:b.acc}}/></div>}
+    </div>
+    <div style={{display:"flex",alignItems:"center",gap:8,width:W}}>
+      <button disabled={!!rec} onClick={()=>{if(t>=model.dur-.05)setT(0);setPlaying(p=>!p);}} style={{background:b.bg,color:"white",border:"none",borderRadius:7,width:34,height:30,cursor:"pointer",fontSize:13}}>{playing?"❚❚":"▶"}</button>
+      <input type="range" aria-label="Posición del reel" min={0} max={model.dur} step={.01} value={Math.min(t,model.dur)} disabled={!!rec} onChange={e=>{setPlaying(false);setT(+e.target.value);}} style={{flex:1,accentColor:b.acc}}/>
+      <span style={{fontFamily:PN,fontSize:11,fontWeight:700,color:C.d,minWidth:64,textAlign:"right"}}>{Math.min(t,model.dur).toFixed(1)} / {model.dur.toFixed(1)} s</span>
+    </div>
+    <div style={{width:W,background:"white",borderRadius:12,padding:"10px 12px",boxShadow:"0 2px 10px rgba(0,0,0,.06)",fontFamily:PN}}>
+      <div style={{fontSize:9,fontWeight:700,color:C.m,letterSpacing:.6,textTransform:"uppercase",marginBottom:4}}>Ritmo por foto</div>
+      <div style={{display:"flex",gap:4,marginBottom:8}}>{[[2,"Rápido 2s"],[2.5,"Normal 2,5s"],[3.5,"Lento 3,5s"]].map(([v,l])=><button key={v} onClick={()=>set("per",v)} style={opb(opt.per===v)}>{l}</button>)}</div>
+      <div style={{fontSize:9,fontWeight:700,color:C.m,letterSpacing:.6,textTransform:"uppercase",marginBottom:4}}>Encuadre</div>
+      <div style={{display:"flex",gap:4,marginBottom:8}}>{[["blur","Foto completa"],["fill","Llenar pantalla"]].map(([v,l])=><button key={v} onClick={()=>set("fit",v)} style={opb(opt.fit===v)}>{l}</button>)}</div>
+      <div style={{fontSize:9,fontWeight:700,color:C.m,letterSpacing:.6,textTransform:"uppercase",marginBottom:4}}>Logo sobre fotos</div>
+      <div style={{display:"flex",gap:4,marginBottom:8}}>{[["light","Claro"],["dark","Oscuro"],["none","Sin logo"]].map(([v,l])=><button key={v} onClick={()=>set("logo",v)} style={opb(opt.logo===v)}>{l}</button>)}</div>
+      <div style={{display:"flex",gap:4,marginBottom:8}}>
+        <button onClick={()=>set("dataScene",!opt.dataScene)} style={opb(opt.dataScene)}>{opt.dataScene?"✓ ":""}Escena de datos</button>
+        <button onClick={()=>set("price",!opt.price)} disabled={!opt.dataScene} style={{...opb(opt.price&&opt.dataScene),opacity:opt.dataScene?1:.5}}>{opt.price?"✓ ":""}Precio</button>
+        <button onClick={()=>setSafe(v=>!v)} style={opb(safe)}>Zonas</button>
+      </div>
+      <div style={{fontSize:9.5,color:C.g,lineHeight:1.4,marginBottom:8}}>Usa hasta {REEL_MAXPH} fotos en el orden elegido. Los nombres de ambiente salen de "Texto por foto". El cierre lleva la matrícula.</div>
+      <button onClick={exportReel} disabled={!!rec} style={{width:"100%",padding:"11px 0",border:"none",borderRadius:22,cursor:rec?"wait":"pointer",background:b.acc,color:"#111",fontFamily:PN,fontWeight:800,fontSize:12}}>
+        {rec?`Grabando… ${Math.round(rec.p*100)}%`:"🎬 Generar reel"}
+      </button>
+      {rec&&<div style={{fontSize:9.5,color:C.m,marginTop:6,textAlign:"center"}}>Se graba en tiempo real ({model.dur.toFixed(0)} s). No cambies de pestaña ni bloquees la pantalla.</div>}
+      {out&&<div style={{marginTop:8,padding:8,background:"#F7F7F7",borderRadius:8,border:"1px solid #E8E8E8"}}>
+        <div style={{fontSize:10,color:C.d,fontWeight:700,marginBottom:6,wordBreak:"break-all"}}>{out.name} · {(out.size/1048576).toFixed(1)} MB</div>
+        {out.ext!=="mp4"&&<div style={{fontSize:9.5,color:"#a15c00",marginBottom:6,lineHeight:1.4}}>Este navegador grabó en WebM: Instagram puede no aceptarlo. En iPhone/iPad con Safari sale en MP4.</div>}
+        <div style={{display:"flex",gap:6}}>
+          <a href={out.url} download={out.name} style={{flex:1,textAlign:"center",padding:"8px 0",borderRadius:8,background:b.bg,color:"white",fontWeight:700,fontSize:11,textDecoration:"none"}}>Descargar</a>
+          {isMobile&&<button onClick={shareOut} style={{flex:1,padding:"8px 0",borderRadius:8,border:`2px solid ${b.bg}`,background:"white",color:b.bg,fontWeight:700,fontSize:11,cursor:"pointer"}}>Compartir / Guardar</button>}
+        </div>
+      </div>}
+      {msg&&<div style={{fontSize:10,color:"#b00020",marginTop:6,lineHeight:1.4}}>{msg}</div>}
+    </div>
+  </div>;
+}
+
 /* ── Form helpers ── */
 const Inp=({label,value,onChange,placeholder,small=false})=>
   <div style={{marginBottom:small?5:9}}>
@@ -1779,7 +2003,7 @@ function App(){
           <Inp label="Badge"     value={data.badge} onChange={upd("badge")} placeholder="Oportunidad · A estrenar"/>
         </Card>
 
-        {mode==="feed"&&selPhotos.length>1&&
+        {(mode==="feed"||mode==="reel")&&selPhotos.length>1&&
           <Card title="Texto por foto" collapsible>
             {selPhotos.slice(1).map((p,i)=>(
               <div key={p.id} style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:"0 6px",paddingBottom:4,borderBottom:"1px solid #eee",marginBottom:5}}>
@@ -1824,6 +2048,9 @@ function App(){
               }})()}
           </div>
         </>}
+
+        {/* Reel preview */}
+        {mode==="reel"&&<ReelStudio ph={ph} phKey={selected.join(",")} data={data} labels={labels} brand={brand}/>}
 
         {/* Gal preview */}
         {mode==="gal"&&<>
@@ -1894,6 +2121,7 @@ function App(){
           <div style={{display:"flex",background:"#F0F0F0",borderRadius:10,padding:3,marginBottom:14}}>
             <Tab id="feed" label="⬛ Feed"/>
             <Tab id="story" label="📱 Historia"/>
+            <Tab id="reel" label="🎬 Reel"/>
             {/* Galería desactivada a pedido (30/12/2026): el código se conserva para reactivarla */}
           </div>
 
@@ -2122,7 +2350,7 @@ function App(){
           {/* ── EXPORTAR ── */}
           <SDivider/>
           <SLabel>Exportar</SLabel>
-          <DLBtn targetRef={pRef} fname={mode==="feed"?buildExportFilename(data).replace(/\.jpg$/,`_${String(curSlide+1).padStart(2,"0")}.jpg`):buildExportFilename(data)} accent={b.acc}/>
+          {mode==="reel"?<div style={{fontFamily:PN,fontSize:10.5,color:C.m,lineHeight:1.4}}>El reel se genera y descarga desde el panel central (botón "Generar reel").</div>:<DLBtn targetRef={pRef} fname={mode==="feed"?buildExportFilename(data).replace(/\.jpg$/,`_${String(curSlide+1).padStart(2,"0")}.jpg`):buildExportFilename(data)} accent={b.acc}/>}
           <div style={{marginTop:8,padding:"7px 12px",background:"#F7F7F7",borderRadius:7,fontSize:10,color:"#666",textAlign:"center",lineHeight:1.5,border:"1px solid #E8E8E8"}}>
             <b>Fotos</b>: zoom con botones o scroll · arrastrá para mover
           </div>

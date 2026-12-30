@@ -37,6 +37,7 @@ No hay `package.json`, build, tests ni linter en el repositorio.
 - Todo lo que no debe exportarse lleva `data-noexport="1"`.
 - Un layout nuevo se registra en 7 lugares: `SLAYS`, `LMAP`, `TNAMES`, `ThumbSVG`, `minPh`, `slots`, `FAM`.
 - Carruseles: los tipos están en `CAR_TYPES` y la secuencia de slides la arma `buildCarousel(tipo, nFotos, data)`. Todas las slides son 1:1 (1080×1080).
+- Reels (prototipo): `ReelStudio` dibuja en canvas 1080×1920 con `drawReel` y graba con `MediaRecorder`. Las escenas las arma `buildReel`. La zona segura es `REEL_SAFE`.
 
 ## Documentación
 Producto: `docs/PRODUCT_VISION.md`, `docs/ROADMAP.md`, `docs/BACKLOG.md`, `docs/APPROVALS.md`, `docs/DECISIONS.md`.

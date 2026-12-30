@@ -7,7 +7,7 @@ _Última actualización: 30/12/2026._
   - Marca única Capparelli (Artigue eliminada).
   - Sin sección Agentes.
   - 11 layouts de historia (se eliminaron A, C, E, F, J y O; G y H se restauraron; se ajustaron P e I).
-  - Próximo pedido de la dueña: después del merge a `main`, probar la creación de reels (Fase 7).
+  - **Reels (prototipo, solo en la rama):** pestaña "🎬 Reel" (ADR-011). Falta la prueba en iPhone/iPad e Instagram (checklist en `docs/TESTING.md`) antes del merge.
   - 6 tipos de carrusel en 1:1 con orden de fotos por botones.
   - Pestaña Galería oculta.
   - "Comparar variantes" reparado.

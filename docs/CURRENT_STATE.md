@@ -10,6 +10,7 @@ _Verificado el 21/12/2026 sobre `204efa6` (main = rama de trabajo). Método: lec
 > - Fotos: las subidas se seleccionan solas, hay botón "Todas/Ninguna" y botones ‹ › para ordenar (también sirven en pantallas táctiles).
 > - "Comparar variantes": **reparado** (genera las 3 miniaturas).
 > - Pestaña Galería: oculta (código conservado).
+> - Reels (en la rama, sin publicar): pestaña "🎬 Reel"; en Chromium genera un MP4 H.264 de 1080×1920.
 > - Sigue sin verificar: Safari/iOS, importación real por URL y desborde en iPad 820 px.
 > Las tablas de abajo describen el estado del 21/12/2026; donde contradicen esta nota, vale la nota.
 

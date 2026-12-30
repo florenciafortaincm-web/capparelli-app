@@ -15,7 +15,8 @@ Registro de lo que la persona responsable aprobó. Un agente **solo** avanza sob
 | 30/12/2026 | Restaurar layouts G y H | "Tenemos la opción de mover el logo o ponerlo modo oscuro… esas restauralas" | aprobado y hecho | Persona responsable |
 | 30/12/2026 | Commit y push de estos cambios | En `claude/sharp-bell-8vdkpj` (sin merge ni deploy) | aprobado | Persona responsable |
 | 30/12/2026 | Merge a `main` / despliegue en producción | Fast-forward de `main` a `c93ec36`; Vercel informó "Deployment has completed" (Production) | aprobado y hecho | Persona responsable |
-| — | Fase 7 (reels): prototipo | Probar la creación de reels en el navegador; requiere prueba en iPhone/iPad | pedido, plan pendiente | — |
+| 30/12/2026 | Fase 7 (reels): prototipo | "Arrancar reels" con el plan propuesto: Canvas 2D + MediaRecorder, sin dependencias ni música, en la rama | aprobado y hecho en la rama | Persona responsable |
+| — | Publicar los reels en producción | Merge a `main` tras la prueba en iPhone/iPad y la subida de prueba a Instagram | pendiente | — |
 | — | Resto de la Fase 1 | Seguridad del endpoint, librerías locales, iPad 820, URL primero, mejoras visuales propuestas | pendiente | — |
 
 ## Siempre requieren aprobación explícita
