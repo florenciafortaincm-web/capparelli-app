@@ -1,53 +1,61 @@
 # Catálogo de layouts
 
-_21/12/2026 · Datos tomados de `SLAYS`, `TNAMES`, `minPh`, `slots` y `FAM` (`index.html:1343`, `1492`, `1589-1599`). Capturas de referencia generadas con la prueba de humo (no se versionan)._
+_Actualizado el 30/12/2026, después de la depuración aprobada (ADR-008) y de agregar los carruseles (ADR-009). Datos tomados de `SLAYS`, `TNAMES`, `minPh`, `slots`, `FAM` y `CAR_TYPES` en `index.html`._
 
-## Historias 9:16 (1080×1920)
-| ID | Nombre | Fondo | Fotos mín./slots | Familia | Contenido | Agentes | Grilla |
-|---|---|---|---|---|---|---|---|
-| A | Foto+3 mini | Oscuro | 4/4 | four | Foto flex + 3 miniaturas + InfoInner | — | ✔ |
-| B | Foto+Info | Oscuro | 1/1 | single | Foto flex + InfoInner | — | — |
-| C | 2/1 col | Oscuro | 3/3 | three | 2fr + 2 apiladas + InfoInner | — | ✔ |
-| D | Pantalla full | Foto | 1/1 | bleed | Foto completa, degradado, info sobre la zona link | — | — |
-| E | Banda color | Oscuro | 1/1 | single | Igual que B (sin banda real en el código: diferencia solo en el thumbnail) | — | — |
-| F | 2 fotos | Oscuro | 2/2 | two | 2 fotos lado a lado + InfoInner | — | — |
-| G | Split claro | Claro | 2/2 | two | Cabecera blanca, foto, split info/foto, características, barra de teléfonos | ✔ | — |
-| H | Collage | Claro | 3/3 | three | Cabecera, título + precio, 2 fotos + panorámica, características, dirección | — | ✔ |
-| I | Ghost | Foto | 1/1 | bleed | Foto con velo, marca de agua, caja de características | — | — |
-| J | Header+Grid | Oscuro | 4/4 | four | Foto con overlay, 3 miniaturas, características, dirección, contactos | ✔ | ✔ |
-| K | 1+3 cols | Claro | 4/4 | four | 3fr + 3 apiladas, características, título, dirección | — | ✔ |
-| L | Barra feat. | Oscuro | 2/2 | two | Cabecera con título y precio, panorámica, split, barra de acento con características | ✔ (nombre) | — |
-| M | Iconos centr. | Claro | 3/3 | three | 2 fotos + panorámica, info centrada, íconos grandes, dirección | — | ✔ |
-| N | Hero editorial | Foto | 1/1 | editorial | Foto completa + tarjeta blanca flotante | — | — |
-| O | Split 40/60 | Oscuro | 1/1 | vsplit | Columna de info al 40 % + foto al 60 % | — | — |
-| P | Hero+3 mini | Oscuro | 4/4 | four | Foto principal con título, 3 miniaturas, info | — | — |
-| R | Minimal | Foto | 1/1 | minimal | Foto completa, operación, tipo y precio | — | — |
+## Historias 9:16 (1080×1920): 9 layouts
+El orden en la app es P, K, M, L, B, D, I, N y R. P es el layout por defecto.
 
-Observaciones:
-- **E y B son idénticos en código** (`LE` = `LB`): la "banda color" solo existe en el thumbnail. A confirmar si es intencional.
-- **G y H**: con el logo "Claro" por defecto, el logo queda invisible (H-02).
-- IDs libres para nuevos layouts: Q, S en adelante.
+| ID | Nombre | Fondo | Fotos | Familia | Uso | Grilla |
+|---|---|---|---|---|---|---|
+| P | Hero+3 mini | Oscuro | 4 | four | Presentación general con 4 fotos; el título va sobre la foto y el badge es una etiqueta | ✔ |
+| K | 1+3 cols | Claro | 4 | four | 4 fotos sobre fondo claro con la info ordenada | ✔ |
+| M | Iconos centr. | Claro | 3 | three | 3 fotos con la info centrada y los íconos grandes | ✔ |
+| L | Barra feat. | Oscuro | 2 | two | 2 fotos, la dirección destacada y una barra amarilla de características | — |
+| B | Foto+Info | Oscuro | 1 | single | La pieza base de 1 foto | — |
+| D | Pantalla full | Foto | 1 | bleed | Foto completa con degradé; la que mejor muestra la foto | — |
+| I | Ghost | Foto | 1 | bleed | Características como protagonistas (caja en 2 columnas) | — |
+| N | Hero editorial | Foto | 1 | editorial | Tarjeta blanca flotante, con el mejor contraste para el precio | — |
+| R | Minimal | Foto | 1 | minimal | Pieza de impacto o adelanto: operación, tipo y precio | — |
 
-## Galería 9:16 (sin información; solo logo arrastrable, sin matrícula)
-| ID | Nombre | Fotos |
-|---|---|---|
-| `4fotos` | 4 fotos (2×2) | 4 |
-| `full` | Pantalla completa (navegable foto a foto) | 1 por pieza |
-| `4h` | 4 horizontales | 4 |
-
-## Feed / carrusel
-| Slide | Formato exportado | Contenido |
-|---|---|---|
-| Portada `FeedCover` | 1080×**variable** (medido 1208) | Foto (60 % del ancho), InfoInner, logo arrastrable |
-| Foto `FeedSlide` | 1080×1080 | Foto, título y subtítulo por foto, alterna izquierda/derecha |
-| CTA `FeedCTA` | 1080×1080 | Logo, "Agendá tu visita", agentes, matrícula |
-
-## Afinidad propuesta objetivo ↔ familia (para el recomendador, pendiente de aprobación)
-| Objetivo | Familias preferidas |
+### Layouts eliminados (30/12/2026)
+| ID | Motivo |
 |---|---|
-| Presentación general | four, three |
-| Precio destacado | minimal, bleed (R, D, I) + L |
-| Ubicación destacada | L, K, O (dirección visible) |
-| Aspiracional | editorial, bleed (N, D) |
-| Diferenciales / amenities | I, L, M (características destacadas) |
-| Recordatorio / visita | minimal, single |
+| A | Casi igual a P, que tiene la foto más grande |
+| C | Columna derecha angosta con fotos verticales |
+| E | Idéntico a B en el código |
+| F | 2 fotos verticales lado a lado: no se aprecian |
+| G | Franja blanca vacía arriba y logo invisible; repetía L |
+| H | Misma franja blanca; repetía M |
+| J | Sin agentes quedaba igual a P |
+| O | Recortaba la foto en vertical (≈30 % de una foto horizontal) |
+
+Si un preset, favorito o reciente apunta a un layout eliminado, se reemplaza por P.
+
+## Carruseles del feed (todas las slides 1080×1080, máximo 20)
+Las fotos se usan en el orden elegido en "Fotos": cada miniatura tiene los botones ‹ › y un número de orden. El archivo de cada slide se descarga como `op-tipo-direccion_NN.jpg`.
+
+| Tipo | Secuencia | Fotos mín. | Requisitos |
+|---|---|---|---|
+| Clásico | Portada con datos → una foto por slide (con texto "Ambiente N" o el rótulo cargado) → cierre | 1 | — |
+| Tour por ambientes | Portada a sangre → fotos con su rótulo (sin texto si no hay rótulo) → características → cierre | 3 | — |
+| Datos primero | Portada con datos → características → 2 fotos horizontales apiladas → resto de fotos → cierre | 3 | 3 características cargadas |
+| Collage | Portada a sangre → grilla de 3 → foto → grilla de 4 → (se repite) → cierre | 4 | — |
+| Precio destacado | Portada con precio grande → foto → características con precio → resto de fotos → cierre | 2 | Precio cargado |
+| Minimal | Portada a sangre → fotos limpias sin texto → cierre | 2 | — |
+
+### Tipos de slide
+| Slide | Componente | Contenido |
+|---|---|---|
+| Portada con datos | `FeedCover` | Foto, línea de acento e InfoInner compacto (ahora cuadrada) |
+| Portada a sangre | `FeedCoverFull` | Foto completa, badge, tipo en operación, dirección y "Deslizá →" |
+| Portada con precio | `FeedCoverPrice` | Foto y banda oscura con el precio grande en amarillo, más expensas |
+| Foto | `FeedSlide` | Foto completa con rótulo opcional (`plain` sin texto si no hay rótulo) |
+| 2 fotos | `FeedDuo` | 2 fotos horizontales apiladas con una línea amarilla |
+| Grilla | `FeedGrid` | 3 fotos (1 grande arriba y 2 abajo) o 4 fotos (2×2) |
+| Características | `FeedData` | Fondo oscuro, íconos en círculos y precio opcional |
+| Cierre | `FeedCTA` | Logo, "Agendá tu visita", "Consultanos por mensaje directo", dirección y matrícula |
+
+Ninguna slide pone 2 fotos verticales lado a lado. Las grillas recortan con encuadre de portada (`PhotoSlot`), y cada foto se puede reencuadrar con zoom y arrastre.
+
+## Galería (desactivada)
+`GalA` (4 fotos), `GalB` (pantalla completa) y `GalH` (4 horizontales) siguen en el código, pero la pestaña está oculta (ADR-010).

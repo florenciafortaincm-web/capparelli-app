@@ -1,6 +1,6 @@
 ---
 name: brand-system
-description: Arquitectura multimarca: esquema de marca (nombre, logos y variantes, paleta, tipografías, matrícula, zócalos, presets) y migración de Capparelli y Artigue sin cambios visuales. Usar al trabajar sobre BR o el apartado de marcas.
+description: Arquitectura multimarca: esquema de marca (nombre, logos y variantes, paleta, tipografías, matrícula, zócalos, presets) y migración de Capparelli sin cambios visuales. Usar al trabajar sobre BR o el apartado de marcas.
 ---
 
 # brand-system
@@ -9,8 +9,8 @@ Lleva `BR` a datos configurables con regresión visual cero.
 
 ## Contexto verificado del repositorio
 - `BR` (`index.html:151-154`): `{id,name,mat,acc,bg,fT,fB,H,V,Ghost}` con componentes React por marca.
-- Logos Capparelli: SVG oficiales inline (`CAP_SVG`, 4 variantes h/v × claro/oscuro). Artigue: SVG simplificado dibujado en código (`ArtH`, `ArtV`).
-- Matrícula Capparelli: 'FRANCISCO CAPPARELLI, COL. 7365'. Artigue: 'ARTIGUE NEGOCIOS INMOBILIARIOS' (sin número de colegiado — verificar con la persona responsable).
+- Logos Capparelli: SVG oficiales inline (`CAP_SVG`, 4 variantes h/v × claro/oscuro). (Artigue se eliminó el 30/12/2026; hoy hay una sola marca).
+- Matrícula Capparelli: 'FRANCISCO CAPPARELLI, COL. 7365'.
 - El selector de marca está en la cabecera (`index.html:1757`).
 
 ## Procedimiento

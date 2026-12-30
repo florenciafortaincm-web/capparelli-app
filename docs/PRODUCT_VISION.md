@@ -8,7 +8,7 @@ Un estudio de contenido inmobiliario que, a partir de la información **real** d
 ## Principios de preservación (no negociables)
 1. La importación por URL con extracción automática de datos y fotos sigue siendo el punto de partida.
 2. Los 17 layouts de historia, los 3 de galería y el feed actual siguen disponibles hasta que haya reemplazos aprobados.
-3. Estética, colores y tipografías actuales; logos oficiales de Capparelli; identidad de Artigue.
+3. Estética, colores y tipografías actuales; logos oficiales de Capparelli (única marca).
 4. Controles de logo: posición fija (5 posiciones) o libre con snaps, orientación horizontal/vertical, tono claro/oscuro, sin logo.
 5. Guías seguras de Instagram, zona reservada para link/sticker y zócalo de matrícula.
 6. Favoritos, recientes, presets y sugerencias (operativos). La comparación de variantes **no funciona hoy** (ver `docs/AUDIT_REPORT.md` H-01): se repara, no se elimina.

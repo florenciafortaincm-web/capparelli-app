@@ -1,17 +1,22 @@
 # Traspaso de sesión
 
-_Última actualización: 29/12/2026._
+_Última actualización: 30/12/2026._
 
 ## Dónde estamos
-- **Fase 0 terminada, pendiente de aprobación.** No se modificó código funcional.
-- Rama: `claude/sharp-bell-8vdkpj` (igual a `main` en `204efa6` más archivos nuevos **sin commit**: `.claude/`, `CLAUDE.md`, `docs/`).
-- Si estos archivos no aparecen en una sesión nueva, es porque no se commitearon: la sesión anterior esperaba aprobación.
+- **Fase 0 aprobada** y versionada (`b1ae635`). **Fase 1 en curso**: se implementó lo que pidió la dueña el 30/12/2026 (ver `docs/APPROVALS.md` y ADR-006 a ADR-010):
+  - Marca única Capparelli (Artigue eliminada).
+  - Sin sección Agentes.
+  - 9 layouts de historia (se eliminaron A, C, E, F, G, H, J y O; se ajustaron P e I).
+  - 6 tipos de carrusel en 1:1 con orden de fotos por botones.
+  - Pestaña Galería oculta.
+  - "Comparar variantes" reparado.
+- Todo está en la rama `claude/sharp-bell-8vdkpj`. **No hay merge a `main` ni deploy**: producción (Vercel) sigue con la versión anterior hasta que la dueña apruebe el merge.
 
 ## Para continuar en una sesión nueva
 1. Verificar la rama y el estado: `git status`, `git log -3`, y que `main` siga en `204efa6` (o ver qué cambió).
 2. Leer `CLAUDE.md`, después `docs/APPROVALS.md` (qué está aprobado) y `docs/CURRENT_STATE.md`.
 3. Revisar las preguntas abiertas en `docs/DECISIONS.md`.
-4. Si la Fase 1 está aprobada: tomar los ítems del backlog en orden de dependencias, empezando por F1-01 (arnés de pruebas) y F1-02 (variantes).
+4. Pendientes de la Fase 1, sin aprobar todavía: F1-03 (seguridad del endpoint), F1-04 (librerías locales), F1-07 (iPad 820 px), F1-09 (URL primero) y las mejoras visuales propuestas por el creative-director (degradé detrás del logo, tamaños mínimos de texto, precio más arriba en las piezas de 1 foto).
 5. Para delegar: ver `docs/AGENTS_GUIDE.md` (tabla de convocatoria y plantilla).
 6. Antes y después de cada cambio visual: skill `visual-regression`.
 

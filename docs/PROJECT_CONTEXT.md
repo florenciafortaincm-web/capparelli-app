@@ -3,7 +3,7 @@
 _Última actualización: 21/12/2026 — Fase 0._
 
 ## Qué es
-Aplicación web interna para generar piezas de Instagram de propiedades en venta y alquiler, con las identidades de **Capparelli Propiedades** y **Artigue Negocios Inmobiliarios**. A partir de una URL de ficha (o de un texto pegado, o de una carga manual) arma historias 9:16, carruseles de feed y galerías, listas para descargar.
+Aplicación web interna para generar piezas de Instagram de propiedades en venta y alquiler, con la identidad de **Capparelli Propiedades** (Artigue se eliminó el 30/12/2026 a pedido de la dueña: no trabajan con esa inmobiliaria). A partir de una URL de ficha (o de un texto pegado, o de una carga manual) arma historias 9:16, carruseles de feed y galerías, listas para descargar.
 
 ## Quién la usa
 Equipo comercial y de marketing de la inmobiliaria, desde computadora, iPad e iPhone. El valor central es la **rapidez**: de un link a una historia descargada en pocos pasos.

@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Generador — Capparelli / Artigue</title>
-<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:ital,wght@0,300;0,400;0,700;0,800;0,900;1,300&family=Lora:wght@400;600;700&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+<title>Generador — Capparelli Propiedades</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:ital,wght@0,300;0,400;0,700;0,800;0,900;1,300&display=swap" rel="stylesheet">
 <style>
 @font-face{font-family:'Proxima Nova';src:url('fonts/ProximaNova-Light.otf') format('opentype');font-weight:300;font-style:normal;font-display:swap}
 @font-face{font-family:'Proxima Nova';src:url('fonts/ProximaNova-LightItalic.otf') format('opentype');font-weight:300;font-style:italic;font-display:swap}
@@ -92,8 +92,6 @@ const {useState,useRef,useEffect}=React;
 /* ── Paleta ── */
 const C={y:"#ffc62d",d:"#26282a",m:"#53575a",g:"#97999b"};
 const PN='"Proxima Nova","Nunito Sans",Arial,sans-serif';
-const LO='"Lora",Georgia,serif';
-const IT='"Inter","Nunito Sans",Arial,sans-serif';
 
 /* ── Logos Capparelli OFICIALES (SVG del Design System) ── */
 const CAP_SVG={hd:`<svg style="display:block;width:100%;height:100%" id="uuid-298b6ce3-0fd3-4134-a661-689e865fd0f1" data-name="Capa 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 631.02 139.84"><g><path d="M69.95,139.84c-18.68,0-36.25-7.28-49.46-20.49C7.28,106.14,0,88.57,0,69.89S7.28,33.64,20.49,20.43C32.98,7.94,49.35.75,66.88,0v24.1c-11.1.73-21.44,5.4-29.37,13.34-8.67,8.67-13.44,20.19-13.44,32.45s4.77,23.78,13.44,32.45c8.67,8.67,20.19,13.44,32.45,13.44s23.79-4.77,32.45-13.44c7.94-7.94,12.61-18.27,13.34-29.37h24.1c-.75,17.53-7.94,33.9-20.42,46.39-13.21,13.21-30.78,20.49-49.47,20.49Z" fill="#26282a"></path><rect x="92.8" y="6.81" width="40.24" height="40.23" fill="#fcc430"></rect></g><g><g><path d="M167.6,49.1c0-16.76,12.67-28.21,28.62-28.21,12.43,0,19.38,6.54,23.22,13.33l-9.98,4.91c-2.29-4.42-7.2-7.93-13.25-7.93-9.48,0-16.68,7.6-16.68,17.91s7.2,17.91,16.68,17.91c6.05,0,10.96-3.43,13.25-7.93l9.98,4.82c-3.92,6.79-10.79,13.41-23.22,13.41-15.94,0-28.62-11.45-28.62-28.21Z" fill="#26282a"></path><path d="M264,76.33l-3.43-9.4h-24.37l-3.43,9.4h-12.76l21.09-54.54h14.55l21.01,54.54h-12.67ZM248.38,31.85l-9.08,25.02h18.07l-8.99-25.02Z" fill="#26282a"></path><path d="M281.74,76.33V21.79h25.51c11.86,0,18.31,8.01,18.31,17.58s-6.54,17.42-18.31,17.42h-13.9v19.54h-11.61ZM305.7,31.77h-12.35v15.04h12.35c4.58,0,8.01-2.94,8.01-7.52s-3.43-7.52-8.01-7.52Z" fill="#26282a"></path><path d="M332.76,76.33V21.79h25.51c11.86,0,18.31,8.01,18.31,17.58s-6.54,17.42-18.31,17.42h-13.9v19.54h-11.61ZM356.71,31.77h-12.35v15.04h12.35c4.58,0,8.01-2.94,8.01-7.52s-3.43-7.52-8.01-7.52Z" fill="#26282a"></path><path d="M415.91,76.33l-3.43-9.4h-24.37l-3.43,9.4h-12.76l21.09-54.54h14.55l21.01,54.54h-12.67ZM400.29,31.85l-9.08,25.02h18.07l-8.99-25.02Z" fill="#26282a"></path><path d="M464.47,76.33l-10.71-19.54h-8.5v19.54h-11.61V21.79h25.51c11.37,0,18.31,7.44,18.31,17.58s-6.05,14.8-11.94,16.19l12.26,20.77h-13.33ZM457.44,31.77h-12.18v15.04h12.18c4.66,0,8.18-2.94,8.18-7.52s-3.52-7.52-8.18-7.52Z" fill="#26282a"></path><path d="M486.22,76.33V21.79h38.59v9.98h-26.98v11.86h26.41v9.98h-26.41v12.67h26.98v10.06h-38.59Z" fill="#26282a"></path><path d="M533.89,76.33V21.79h11.61v44.32h23.06v10.22h-34.67Z" fill="#26282a"></path><path d="M576.65,76.33V21.79h11.61v44.32h23.06v10.22h-34.67Z" fill="#26282a"></path><path d="M619.41,76.33V21.79h11.61v54.54h-11.61Z" fill="#26282a"></path></g><g><path d="M172.76,118.47v-26.83h11.3c5.51,0,8.57,3.78,8.57,8.25s-3.1,8.25-8.57,8.25h-7.28v10.34h-4.02ZM183.55,95.17h-6.76v9.41h6.76c2.9,0,4.95-1.89,4.95-4.71s-2.05-4.71-4.95-4.71Z" fill="#26282a"></path><path d="M214.24,118.47l-6.4-10.34h-5.03v10.34h-4.02v-26.83h11.3c5.11,0,8.61,3.3,8.61,8.25s-3.26,7.4-6.68,7.84l6.88,10.74h-4.67ZM209.57,95.17h-6.76v9.41h6.76c2.9,0,4.99-1.89,4.99-4.71s-2.09-4.71-4.99-4.71Z" fill="#26282a"></path><path d="M238.05,91.19c8.01,0,13.52,5.91,13.52,13.88s-5.51,13.88-13.52,13.88-13.52-5.91-13.52-13.88,5.51-13.88,13.52-13.88ZM238.05,94.77c-5.75,0-9.37,4.39-9.37,10.3s3.62,10.3,9.37,10.3,9.37-4.43,9.37-10.3-3.7-10.3-9.37-10.3Z" fill="#26282a"></path><path d="M258.44,118.47v-26.83h11.3c5.51,0,8.57,3.78,8.57,8.25s-3.1,8.25-8.57,8.25h-7.28v10.34h-4.02ZM269.22,95.17h-6.76v9.41h6.76c2.9,0,4.95-1.89,4.95-4.71s-2.05-4.71-4.95-4.71Z" fill="#26282a"></path><path d="M284.47,118.47v-26.83h4.02v26.83h-4.02Z" fill="#26282a"></path><path d="M296.5,118.47v-26.83h18.02v3.54h-14v7.84h13.72v3.54h-13.72v8.37h14v3.54h-18.02Z" fill="#26282a"></path><path d="M321.56,118.47v-26.83h9.57c8.37,0,13.92,5.71,13.92,13.44s-5.55,13.4-13.92,13.4h-9.57ZM325.58,114.93h5.55c6.2,0,9.78-4.43,9.78-9.86s-3.46-9.9-9.78-9.9h-5.55v19.75Z" fill="#26282a"></path><path d="M369.63,118.47l-2.17-5.55h-13.16l-2.17,5.55h-4.43l10.66-26.83h5.03l10.66,26.83h-4.43ZM360.86,95.13l-5.39,14.2h10.82l-5.43-14.2Z" fill="#26282a"></path><path d="M379.28,118.47v-26.83h9.57c8.37,0,13.92,5.71,13.92,13.44s-5.55,13.4-13.92,13.4h-9.57ZM383.3,114.93h5.55c6.2,0,9.78-4.43,9.78-9.86s-3.46-9.9-9.78-9.9h-5.55v19.75Z" fill="#26282a"></path><path d="M409.65,118.47v-26.83h18.02v3.54h-14v7.84h13.72v3.54h-13.72v8.37h14v3.54h-18.02Z" fill="#26282a"></path><path d="M435.35,111.59c1.81,2.01,4.71,3.78,8.45,3.78,4.34,0,5.87-2.21,5.87-4.14,0-2.82-3.06-3.62-6.48-4.51-4.3-1.13-9.29-2.37-9.29-7.84,0-4.43,3.9-7.64,9.49-7.64,4.14,0,7.4,1.33,9.78,3.74l-2.33,2.98c-2.05-2.17-4.87-3.14-7.76-3.14s-5.03,1.53-5.03,3.78c0,2.41,2.9,3.18,6.24,4.02,4.38,1.17,9.49,2.53,9.49,8.25,0,4.18-2.9,8.09-10.14,8.09-4.79,0-8.29-1.73-10.58-4.26l2.29-3.1Z" fill="#26282a"></path></g></g></svg>`,hl:`<svg style="display:block;width:100%;height:100%" id="uuid-8dcdcfaa-6d33-427b-a525-517b535f3af1" data-name="Capa 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 631.02 139.84"><g><path d="M69.95,139.84c-18.68,0-36.25-7.28-49.46-20.49C7.28,106.14,0,88.57,0,69.89S7.28,33.64,20.49,20.43C32.98,7.94,49.35.75,66.88,0v24.1c-11.1.73-21.44,5.4-29.37,13.34-8.67,8.67-13.44,20.19-13.44,32.45s4.77,23.78,13.44,32.45c8.67,8.67,20.19,13.44,32.45,13.44s23.79-4.77,32.45-13.44c7.94-7.94,12.61-18.27,13.34-29.37h24.1c-.75,17.53-7.94,33.9-20.42,46.39-13.21,13.21-30.78,20.49-49.47,20.49Z" fill="#fff"></path><rect x="92.8" y="6.81" width="40.24" height="40.23" fill="#ffc62d"></rect></g><g><g><path d="M167.6,49.1c0-16.76,12.67-28.21,28.62-28.21,12.43,0,19.38,6.54,23.22,13.33l-9.98,4.91c-2.29-4.42-7.2-7.93-13.25-7.93-9.48,0-16.68,7.6-16.68,17.91s7.2,17.91,16.68,17.91c6.05,0,10.96-3.43,13.25-7.93l9.98,4.82c-3.92,6.79-10.79,13.41-23.22,13.41-15.94,0-28.62-11.45-28.62-28.21Z" fill="#fff"></path><path d="M264,76.33l-3.43-9.4h-24.37l-3.43,9.4h-12.76l21.09-54.54h14.55l21.01,54.54h-12.67ZM248.38,31.85l-9.08,25.02h18.07l-8.99-25.02Z" fill="#fff"></path><path d="M281.74,76.33V21.79h25.51c11.86,0,18.31,8.01,18.31,17.58s-6.54,17.42-18.31,17.42h-13.9v19.54h-11.61ZM305.7,31.77h-12.35v15.04h12.35c4.58,0,8.01-2.94,8.01-7.52s-3.43-7.52-8.01-7.52Z" fill="#fff"></path><path d="M332.76,76.33V21.79h25.51c11.86,0,18.31,8.01,18.31,17.58s-6.54,17.42-18.31,17.42h-13.9v19.54h-11.61ZM356.71,31.77h-12.35v15.04h12.35c4.58,0,8.01-2.94,8.01-7.52s-3.43-7.52-8.01-7.52Z" fill="#fff"></path><path d="M415.91,76.33l-3.43-9.4h-24.37l-3.43,9.4h-12.76l21.09-54.54h14.55l21.01,54.54h-12.67ZM400.29,31.85l-9.08,25.02h18.07l-8.99-25.02Z" fill="#fff"></path><path d="M464.47,76.33l-10.71-19.54h-8.5v19.54h-11.61V21.79h25.51c11.37,0,18.31,7.44,18.31,17.58s-6.05,14.8-11.94,16.19l12.26,20.77h-13.33ZM457.44,31.77h-12.18v15.04h12.18c4.66,0,8.18-2.94,8.18-7.52s-3.52-7.52-8.18-7.52Z" fill="#fff"></path><path d="M486.22,76.33V21.79h38.59v9.98h-26.98v11.86h26.41v9.98h-26.41v12.67h26.98v10.06h-38.59Z" fill="#fff"></path><path d="M533.89,76.33V21.79h11.61v44.32h23.06v10.22h-34.67Z" fill="#fff"></path><path d="M576.65,76.33V21.79h11.61v44.32h23.06v10.22h-34.67Z" fill="#fff"></path><path d="M619.41,76.33V21.79h11.61v54.54h-11.61Z" fill="#fff"></path></g><g><path d="M172.76,118.47v-26.83h11.3c5.51,0,8.57,3.78,8.57,8.25s-3.1,8.25-8.57,8.25h-7.28v10.34h-4.02ZM183.55,95.17h-6.76v9.41h6.76c2.9,0,4.95-1.89,4.95-4.71s-2.05-4.71-4.95-4.71Z" fill="#fff"></path><path d="M214.24,118.47l-6.4-10.34h-5.03v10.34h-4.02v-26.83h11.3c5.11,0,8.61,3.3,8.61,8.25s-3.26,7.4-6.68,7.84l6.88,10.74h-4.67ZM209.57,95.17h-6.76v9.41h6.76c2.9,0,4.99-1.89,4.99-4.71s-2.09-4.71-4.99-4.71Z" fill="#fff"></path><path d="M238.05,91.19c8.01,0,13.52,5.91,13.52,13.88s-5.51,13.88-13.52,13.88-13.52-5.91-13.52-13.88,5.51-13.88,13.52-13.88ZM238.05,94.77c-5.75,0-9.37,4.39-9.37,10.3s3.62,10.3,9.37,10.3,9.37-4.43,9.37-10.3-3.7-10.3-9.37-10.3Z" fill="#fff"></path><path d="M258.44,118.47v-26.83h11.3c5.51,0,8.57,3.78,8.57,8.25s-3.1,8.25-8.57,8.25h-7.28v10.34h-4.02ZM269.22,95.17h-6.76v9.41h6.76c2.9,0,4.95-1.89,4.95-4.71s-2.05-4.71-4.95-4.71Z" fill="#fff"></path><path d="M284.47,118.47v-26.83h4.02v26.83h-4.02Z" fill="#fff"></path><path d="M296.5,118.47v-26.83h18.02v3.54h-14v7.84h13.72v3.54h-13.72v8.37h14v3.54h-18.02Z" fill="#fff"></path><path d="M321.56,118.47v-26.83h9.57c8.37,0,13.92,5.71,13.92,13.44s-5.55,13.4-13.92,13.4h-9.57ZM325.58,114.93h5.55c6.2,0,9.78-4.43,9.78-9.86s-3.46-9.9-9.78-9.9h-5.55v19.75Z" fill="#fff"></path><path d="M369.63,118.47l-2.17-5.55h-13.16l-2.17,5.55h-4.43l10.66-26.83h5.03l10.66,26.83h-4.43ZM360.86,95.13l-5.39,14.2h10.82l-5.43-14.2Z" fill="#fff"></path><path d="M379.28,118.47v-26.83h9.57c8.37,0,13.92,5.71,13.92,13.44s-5.55,13.4-13.92,13.4h-9.57ZM383.3,114.93h5.55c6.2,0,9.78-4.43,9.78-9.86s-3.46-9.9-9.78-9.9h-5.55v19.75Z" fill="#fff"></path><path d="M409.65,118.47v-26.83h18.02v3.54h-14v7.84h13.72v3.54h-13.72v8.37h14v3.54h-18.02Z" fill="#fff"></path><path d="M435.35,111.59c1.81,2.01,4.71,3.78,8.45,3.78,4.34,0,5.87-2.21,5.87-4.14,0-2.82-3.06-3.62-6.48-4.51-4.3-1.13-9.29-2.37-9.29-7.84,0-4.43,3.9-7.64,9.49-7.64,4.14,0,7.4,1.33,9.78,3.74l-2.33,2.98c-2.05-2.17-4.87-3.14-7.76-3.14s-5.03,1.53-5.03,3.78c0,2.41,2.9,3.18,6.24,4.02,4.38,1.17,9.49,2.53,9.49,8.25,0,4.18-2.9,8.09-10.14,8.09-4.79,0-8.29-1.73-10.58-4.26l2.29-3.1Z" fill="#fff"></path></g></g></svg>`,vd:`<svg style="display:block;width:100%;height:100%" id="uuid-2e5aeeec-6388-4daa-956b-851e0d495836" data-name="Capa 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 463.93 333.53"><g><path d="M0,263.6c0-16.78,12.69-28.24,28.65-28.24,12.44,0,19.4,6.55,23.25,13.34l-9.99,4.91c-2.29-4.42-7.2-7.94-13.26-7.94-9.49,0-16.7,7.61-16.7,17.93s7.2,17.93,16.7,17.93c6.06,0,10.97-3.44,13.26-7.94l9.99,4.83c-3.93,6.79-10.8,13.42-23.25,13.42-15.96,0-28.65-11.46-28.65-28.24Z" fill="#26282a"></path><path d="M96.5,290.86l-3.44-9.41h-24.39l-3.44,9.41h-12.77l21.12-54.6h14.57l21.04,54.6h-12.69ZM80.87,246.33l-9.09,25.05h18.09l-9-25.05Z" fill="#26282a"></path><path d="M114.26,290.86v-54.6h25.54c11.87,0,18.33,8.02,18.33,17.6s-6.55,17.43-18.33,17.43h-13.91v19.56h-11.62ZM138.25,246.25h-12.36v15.06h12.36c4.58,0,8.02-2.95,8.02-7.53s-3.44-7.53-8.02-7.53Z" fill="#26282a"></path><path d="M165.34,290.86v-54.6h25.54c11.87,0,18.33,8.02,18.33,17.6s-6.55,17.43-18.33,17.43h-13.91v19.56h-11.62ZM189.32,246.25h-12.36v15.06h12.36c4.58,0,8.02-2.95,8.02-7.53s-3.44-7.53-8.02-7.53Z" fill="#26282a"></path><path d="M248.58,290.86l-3.44-9.41h-24.39l-3.44,9.41h-12.77l21.12-54.6h14.57l21.04,54.6h-12.69ZM232.95,246.33l-9.09,25.05h18.09l-9-25.05Z" fill="#26282a"></path><path d="M297.2,290.86l-10.72-19.56h-8.51v19.56h-11.62v-54.6h25.54c11.38,0,18.33,7.45,18.33,17.6s-6.06,14.82-11.95,16.21l12.28,20.79h-13.34ZM290.16,246.25h-12.2v15.06h12.2c4.67,0,8.19-2.95,8.19-7.53s-3.52-7.53-8.19-7.53Z" fill="#26282a"></path><path d="M318.97,290.86v-54.6h38.63v9.99h-27.01v11.87h26.44v9.99h-26.44v12.69h27.01v10.07h-38.63Z" fill="#26282a"></path><path d="M366.69,290.86v-54.6h11.62v44.36h23.08v10.23h-34.71Z" fill="#26282a"></path><path d="M409.5,290.86v-54.6h11.62v44.36h23.08v10.23h-34.71Z" fill="#26282a"></path><path d="M452.3,290.86v-54.6h11.62v54.6h-11.62Z" fill="#26282a"></path></g><g><path d="M232.01,194.64c-26,0-50.46-10.13-68.85-28.52-18.39-18.39-28.52-42.84-28.52-68.85s10.13-50.46,28.52-68.85C180.54,11.05,203.33,1.05,227.73,0v33.54c-15.45,1.02-29.84,7.52-40.88,18.57-12.06,12.06-18.71,28.1-18.71,45.17s6.64,33.1,18.71,45.17c12.06,12.06,28.1,18.71,45.17,18.71s33.11-6.64,45.17-18.71c11.05-11.05,17.55-25.43,18.57-40.88h33.54c-1.05,24.4-11.05,47.18-28.43,64.56-18.39,18.39-42.84,28.52-68.85,28.52Z" fill="#26282a"></path><rect x="263.8" y="9.48" width="56.01" height="56" fill="#fcc430"></rect></g><g><path d="M91.3,333.04v-26.86h11.32c5.52,0,8.58,3.79,8.58,8.26s-3.1,8.26-8.58,8.26h-7.29v10.35h-4.03ZM102.1,309.73h-6.77v9.42h6.77c2.9,0,4.95-1.89,4.95-4.71s-2.05-4.71-4.95-4.71Z" fill="#26282a"></path><path d="M132.82,333.04l-6.4-10.35h-5.03v10.35h-4.03v-26.86h11.32c5.11,0,8.62,3.3,8.62,8.26s-3.26,7.41-6.69,7.85l6.89,10.75h-4.67ZM128.15,309.73h-6.77v9.42h6.77c2.9,0,4.99-1.89,4.99-4.71s-2.09-4.71-4.99-4.71Z" fill="#26282a"></path><path d="M156.66,305.74c8.01,0,13.53,5.92,13.53,13.89s-5.52,13.89-13.53,13.89-13.53-5.92-13.53-13.89,5.52-13.89,13.53-13.89ZM156.66,309.32c-5.76,0-9.38,4.39-9.38,10.31s3.62,10.31,9.38,10.31,9.38-4.43,9.38-10.31-3.71-10.31-9.38-10.31Z" fill="#26282a"></path><path d="M177.08,333.04v-26.86h11.32c5.52,0,8.58,3.79,8.58,8.26s-3.1,8.26-8.58,8.26h-7.29v10.35h-4.03ZM187.87,309.73h-6.77v9.42h6.77c2.9,0,4.95-1.89,4.95-4.71s-2.05-4.71-4.95-4.71Z" fill="#26282a"></path><path d="M203.13,333.04v-26.86h4.03v26.86h-4.03Z" fill="#26282a"></path><path d="M215.17,333.04v-26.86h18.04v3.54h-14.01v7.85h13.73v3.54h-13.73v8.38h14.01v3.54h-18.04Z" fill="#26282a"></path><path d="M240.26,333.04v-26.86h9.58c8.38,0,13.93,5.72,13.93,13.45s-5.56,13.41-13.93,13.41h-9.58ZM244.29,329.5h5.56c6.2,0,9.79-4.43,9.79-9.87s-3.46-9.91-9.79-9.91h-5.56v19.77Z" fill="#26282a"></path><path d="M288.38,333.04l-2.17-5.56h-13.17l-2.18,5.56h-4.43l10.67-26.86h5.03l10.67,26.86h-4.43ZM279.6,309.68l-5.4,14.22h10.83l-5.44-14.22Z" fill="#26282a"></path><path d="M298.04,333.04v-26.86h9.58c8.38,0,13.93,5.72,13.93,13.45s-5.56,13.41-13.93,13.41h-9.58ZM302.07,329.5h5.56c6.2,0,9.79-4.43,9.79-9.87s-3.46-9.91-9.79-9.91h-5.56v19.77Z" fill="#26282a"></path><path d="M328.45,333.04v-26.86h18.04v3.54h-14.02v7.85h13.73v3.54h-13.73v8.38h14.02v3.54h-18.04Z" fill="#26282a"></path><path d="M354.18,326.16c1.81,2.01,4.71,3.79,8.46,3.79,4.35,0,5.88-2.21,5.88-4.15,0-2.82-3.06-3.62-6.48-4.51-4.31-1.13-9.3-2.38-9.3-7.85,0-4.43,3.91-7.65,9.5-7.65,4.15,0,7.41,1.33,9.79,3.75l-2.34,2.98c-2.05-2.17-4.87-3.14-7.77-3.14s-5.03,1.53-5.03,3.79c0,2.42,2.9,3.18,6.24,4.03,4.39,1.17,9.5,2.54,9.5,8.26,0,4.19-2.9,8.1-10.15,8.1-4.79,0-8.3-1.73-10.59-4.27l2.3-3.1Z" fill="#26282a"></path></g></svg>`,vl:`<svg style="display:block;width:100%;height:100%" id="uuid-98d9b7ad-cb15-4b8b-a501-6aee0bc05d78" data-name="Capa 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 463.93 333.53"><g><path d="M0,263.6c0-16.78,12.69-28.24,28.65-28.24,12.44,0,19.4,6.55,23.25,13.34l-9.99,4.91c-2.29-4.42-7.2-7.94-13.26-7.94-9.49,0-16.7,7.61-16.7,17.93s7.2,17.93,16.7,17.93c6.06,0,10.97-3.44,13.26-7.94l9.99,4.83c-3.93,6.79-10.8,13.42-23.25,13.42-15.96,0-28.65-11.46-28.65-28.24Z" fill="#fff"></path><path d="M96.5,290.86l-3.44-9.41h-24.39l-3.44,9.41h-12.77l21.12-54.6h14.57l21.04,54.6h-12.69ZM80.87,246.33l-9.09,25.05h18.09l-9-25.05Z" fill="#fff"></path><path d="M114.26,290.86v-54.6h25.54c11.87,0,18.33,8.02,18.33,17.6s-6.55,17.43-18.33,17.43h-13.91v19.56h-11.62ZM138.25,246.25h-12.36v15.06h12.36c4.58,0,8.02-2.95,8.02-7.53s-3.44-7.53-8.02-7.53Z" fill="#fff"></path><path d="M165.34,290.86v-54.6h25.54c11.87,0,18.33,8.02,18.33,17.6s-6.55,17.43-18.33,17.43h-13.91v19.56h-11.62ZM189.32,246.25h-12.36v15.06h12.36c4.58,0,8.02-2.95,8.02-7.53s-3.44-7.53-8.02-7.53Z" fill="#fff"></path><path d="M248.58,290.86l-3.44-9.41h-24.39l-3.44,9.41h-12.77l21.12-54.6h14.57l21.04,54.6h-12.69ZM232.95,246.33l-9.09,25.05h18.09l-9-25.05Z" fill="#fff"></path><path d="M297.2,290.86l-10.72-19.56h-8.51v19.56h-11.62v-54.6h25.54c11.38,0,18.33,7.45,18.33,17.6s-6.06,14.82-11.95,16.21l12.28,20.79h-13.34ZM290.16,246.25h-12.2v15.06h12.2c4.67,0,8.19-2.95,8.19-7.53s-3.52-7.53-8.19-7.53Z" fill="#fff"></path><path d="M318.97,290.86v-54.6h38.63v9.99h-27.01v11.87h26.44v9.99h-26.44v12.69h27.01v10.07h-38.63Z" fill="#fff"></path><path d="M366.69,290.86v-54.6h11.62v44.36h23.08v10.23h-34.71Z" fill="#fff"></path><path d="M409.5,290.86v-54.6h11.62v44.36h23.08v10.23h-34.71Z" fill="#fff"></path><path d="M452.3,290.86v-54.6h11.62v54.6h-11.62Z" fill="#fff"></path></g><g><path d="M232.01,194.64c-26,0-50.46-10.13-68.85-28.52-18.39-18.39-28.52-42.84-28.52-68.85s10.13-50.46,28.52-68.85C180.54,11.05,203.33,1.05,227.73,0v33.54c-15.45,1.02-29.84,7.52-40.88,18.57-12.06,12.06-18.71,28.1-18.71,45.17s6.64,33.1,18.71,45.17c12.06,12.06,28.1,18.71,45.17,18.71s33.11-6.64,45.17-18.71c11.05-11.05,17.55-25.43,18.57-40.88h33.54c-1.05,24.4-11.05,47.18-28.43,64.56-18.39,18.39-42.84,28.52-68.85,28.52Z" fill="#fff"></path><rect x="263.8" y="9.48" width="56.01" height="56" fill="#ffc62d"></rect></g><g><path d="M91.3,333.04v-26.86h11.32c5.52,0,8.58,3.79,8.58,8.26s-3.1,8.26-8.58,8.26h-7.29v10.35h-4.03ZM102.1,309.73h-6.77v9.42h6.77c2.9,0,4.95-1.89,4.95-4.71s-2.05-4.71-4.95-4.71Z" fill="#fff"></path><path d="M132.82,333.04l-6.4-10.35h-5.03v10.35h-4.03v-26.86h11.32c5.11,0,8.62,3.3,8.62,8.26s-3.26,7.41-6.69,7.85l6.89,10.75h-4.67ZM128.15,309.73h-6.77v9.42h6.77c2.9,0,4.99-1.89,4.99-4.71s-2.09-4.71-4.99-4.71Z" fill="#fff"></path><path d="M156.66,305.74c8.01,0,13.53,5.92,13.53,13.89s-5.52,13.89-13.53,13.89-13.53-5.92-13.53-13.89,5.52-13.89,13.53-13.89ZM156.66,309.32c-5.76,0-9.38,4.39-9.38,10.31s3.62,10.31,9.38,10.31,9.38-4.43,9.38-10.31-3.71-10.31-9.38-10.31Z" fill="#fff"></path><path d="M177.08,333.04v-26.86h11.32c5.52,0,8.58,3.79,8.58,8.26s-3.1,8.26-8.58,8.26h-7.29v10.35h-4.03ZM187.87,309.73h-6.77v9.42h6.77c2.9,0,4.95-1.89,4.95-4.71s-2.05-4.71-4.95-4.71Z" fill="#fff"></path><path d="M203.13,333.04v-26.86h4.03v26.86h-4.03Z" fill="#fff"></path><path d="M215.17,333.04v-26.86h18.04v3.54h-14.01v7.85h13.73v3.54h-13.73v8.38h14.01v3.54h-18.04Z" fill="#fff"></path><path d="M240.26,333.04v-26.86h9.58c8.38,0,13.93,5.72,13.93,13.45s-5.56,13.41-13.93,13.41h-9.58ZM244.29,329.5h5.56c6.2,0,9.79-4.43,9.79-9.87s-3.46-9.91-9.79-9.91h-5.56v19.77Z" fill="#fff"></path><path d="M288.38,333.04l-2.17-5.56h-13.17l-2.18,5.56h-4.43l10.67-26.86h5.03l10.67,26.86h-4.43ZM279.6,309.68l-5.4,14.22h10.83l-5.44-14.22Z" fill="#fff"></path><path d="M298.04,333.04v-26.86h9.58c8.38,0,13.93,5.72,13.93,13.45s-5.56,13.41-13.93,13.41h-9.58ZM302.07,329.5h5.56c6.2,0,9.79-4.43,9.79-9.87s-3.46-9.91-9.79-9.91h-5.56v19.77Z" fill="#fff"></path><path d="M328.45,333.04v-26.86h18.04v3.54h-14.02v7.85h13.73v3.54h-13.73v8.38h14.02v3.54h-18.04Z" fill="#fff"></path><path d="M354.18,326.16c1.81,2.01,4.71,3.79,8.46,3.79,4.35,0,5.88-2.21,5.88-4.15,0-2.82-3.06-3.62-6.48-4.51-4.31-1.13-9.3-2.38-9.3-7.85,0-4.43,3.91-7.65,9.5-7.65,4.15,0,7.41,1.33,9.79,3.75l-2.34,2.98c-2.05-2.17-4.87-3.14-7.77-3.14s-5.03,1.53-5.03,3.79c0,2.42,2.9,3.18,6.24,4.03,4.39,1.17,9.5,2.54,9.5,8.26,0,4.19-2.9,8.1-10.15,8.1-4.79,0-8.3-1.73-10.59-4.27l2.3-3.1Z" fill="#fff"></path></g></svg>`};
@@ -114,43 +112,8 @@ const CappGhost=({sz=200,op=.1})=>(
   </svg>
 );
 
-/* ── SVG Logo Artigue ── */
-const ArtH=({h=28,light=true})=>{
-  const cc=light?"white":"#042A39",sc=light?"rgba(255,255,255,.8)":"rgba(4,42,57,.7)";
-  return <div style={{display:"flex",alignItems:"center",gap:h*.25,flexShrink:0}}>
-    <svg width={h} height={h} viewBox="0 0 60 60" style={{display:"block",flexShrink:0}}>
-      <polygon points="30,3 7,53 18,53 30,22 42,53 53,53" fill={cc}/>
-      <path d="M13,47 Q30,33 47,47" fill="none" stroke="#E38B53" strokeWidth="7" strokeLinecap="round"/>
-    </svg>
-    <div>
-      <div style={{fontFamily:LO,fontWeight:700,fontSize:h*.43,color:cc,letterSpacing:.8,lineHeight:1}}>Artigue</div>
-      <div style={{fontFamily:IT,fontWeight:400,fontSize:h*.21,color:sc,letterSpacing:1.4}}>NEGOCIOS INMOBILIARIOS</div>
-    </div>
-  </div>;
-};
-const ArtV=({h=60,light=true})=>{
-  const cc=light?"white":"#042A39",sc=light?"rgba(255,255,255,.75)":"rgba(4,42,57,.7)";
-  return <div style={{display:"flex",flexDirection:"column",alignItems:"center",gap:h*.05,flexShrink:0}}>
-    <svg width={h*.62} height={h*.62} viewBox="0 0 60 60" style={{display:"block"}}>
-      <polygon points="30,3 7,53 18,53 30,22 42,53 53,53" fill={cc}/>
-      <path d="M13,47 Q30,33 47,47" fill="none" stroke="#E38B53" strokeWidth="7" strokeLinecap="round"/>
-    </svg>
-    <div style={{textAlign:"center"}}>
-      <div style={{fontFamily:LO,fontWeight:700,fontSize:h*.20,color:cc,letterSpacing:.8,lineHeight:1}}>Artigue</div>
-      <div style={{fontFamily:IT,fontWeight:400,fontSize:h*.11,color:sc,letterSpacing:1.4}}>NEGOCIOS INMOBILIARIOS</div>
-    </div>
-  </div>;
-};
-const ArtGhost=({sz=200,op=.08})=>(
-  <svg width={sz} height={sz} viewBox="0 0 60 60" style={{opacity:op,display:"block",flexShrink:0}}>
-    <polygon points="30,3 7,53 18,53 30,22 42,53 53,53" fill="white"/>
-    <path d="M13,47 Q30,33 47,47" fill="none" stroke="white" strokeWidth="7" strokeLinecap="round"/>
-  </svg>
-);
-
 const BR={
   capparelli:{id:"capparelli",name:"Capparelli Propiedades",mat:"FRANCISCO CAPPARELLI, COL. 7365",acc:C.y,bg:C.d,fT:PN,fB:PN,H:CappH,V:CappV,Ghost:CappGhost},
-  artigue:{id:"artigue",name:"Artigue Negocios Inmobiliarios",mat:"ARTIGUE NEGOCIOS INMOBILIARIOS",acc:"#E38B53",bg:"#042A39",fT:LO,fB:IT,H:ArtH,V:ArtV,Ghost:ArtGhost},
 };
 
 const DEMO={
@@ -158,7 +121,6 @@ const DEMO={
   precio:"237.000",moneda:"USD",expensas:"85.000",monedaExp:"$",
   dir:"Calle 489 e/ 133 y 134 - Gonnet",badge:"Oportunidad",
   frente:"",fondo:"",
-  agentes:[{n:"Francisco",t:"+54 9 221 638 7669",on:true},{n:"Sofía",t:"+54 9 221 593 9144",on:true},{n:"",t:"",on:false}],
 };
 
 const fs=(tx="",base=22,min=10,thr=14)=>{const l=String(tx).length;return l<=thr?base:Math.max(min,base-(l-thr)*.9);};
@@ -518,24 +480,6 @@ function InfoInner({data,b,s,compact=false}){
   └── DMat (absolute)
 */
 
-/* A: foto grande flex + 3 minis + info */
-function LA({ph,data,brand,lt,logoPos,logoLight,logoVert,logoMode,W,slRef,gapColor}){
-  const H=Math.round(W*16/9),s=W/295,b=BR[brand];
-  const mH=Math.round(H*.13);
-  const gc=gapColor||b.bg;
-  return <div ref={slRef} style={{width:W,height:H,background:b.bg,overflow:"hidden",position:"relative",display:"flex",flexDirection:"column"}}>
-    <div style={{flex:1,overflow:"hidden",minHeight:Math.round(H*.35)}}><PhotoSlot url={ph[0]}/></div>
-    <div style={{display:"grid",gridTemplateColumns:"repeat(3,1fr)",gap:2,height:mH,flexShrink:0,overflow:"hidden",background:gc}}>
-      {[1,2,3].map(i=><div key={i} style={{height:mH,overflow:"hidden"}}><PhotoSlot url={ph[i]}/></div>)}
-    </div>
-    <div style={{height:3,background:b.acc,flexShrink:0}}/>
-    <div style={{padding:`${7*s}px ${14*s}px ${5*s}px`,flexShrink:0}}><InfoInner data={data} b={b} s={s*.88} compact/></div>
-    <LZ s={s} H={H}/>
-    <LogoOverlay brand={brand} logoMode={logoMode} logoPos={logoPos} logoLight={logoLight} logoVert={logoVert} W={W} H={H}/>
-    <DMat brand={brand} W={W} H={H}/>
-  </div>;
-}
-
 /* B: foto flex + info */
 function LB({ph,data,brand,lt,logoPos,logoLight,logoVert,logoMode,W,slRef}){
   const H=Math.round(W*16/9),s=W/295,b=BR[brand];
@@ -543,25 +487,6 @@ function LB({ph,data,brand,lt,logoPos,logoLight,logoVert,logoMode,W,slRef}){
     <div style={{flex:1,overflow:"hidden",minHeight:Math.round(H*.42)}}><PhotoSlot url={ph[0]}/></div>
     <div style={{height:3,background:b.acc,flexShrink:0}}/>
     <div style={{padding:`${8*s}px ${14*s}px ${5*s}px`,flexShrink:0}}><InfoInner data={data} b={b} s={s*.92} compact/></div>
-    <LZ s={s} H={H}/>
-    <LogoOverlay brand={brand} logoMode={logoMode} logoPos={logoPos} logoLight={logoLight} logoVert={logoVert} W={W} H={H}/>
-    <DMat brand={brand} W={W} H={H}/>
-  </div>;
-}
-
-/* C: 2+1 columnas flex + info */
-function LC({ph,data,brand,lt,logoPos,logoLight,logoVert,logoMode,W,slRef,gapColor}){
-  const H=Math.round(W*16/9),s=W/295,b=BR[brand];
-  const gc=gapColor||b.bg;
-  return <div ref={slRef} style={{width:W,height:H,background:b.bg,overflow:"hidden",position:"relative",display:"flex",flexDirection:"column"}}>
-    <div style={{flex:1,display:"grid",gridTemplateColumns:"2fr 1fr",gap:2,overflow:"hidden",minHeight:Math.round(H*.42),background:gc}}>
-      <div style={{overflow:"hidden"}}><PhotoSlot url={ph[0]}/></div>
-      <div style={{display:"grid",gridTemplateRows:"1fr 1fr",gap:2,background:gc}}>
-        {[1,2].map(i=><div key={i} style={{overflow:"hidden"}}><PhotoSlot url={ph[i]}/></div>)}
-      </div>
-    </div>
-    <div style={{height:3,background:b.acc,flexShrink:0}}/>
-    <div style={{padding:`${8*s}px ${14*s}px ${5*s}px`,flexShrink:0}}><InfoInner data={data} b={b} s={s*.90} compact/></div>
     <LZ s={s} H={H}/>
     <LogoOverlay brand={brand} logoMode={logoMode} logoPos={logoPos} logoLight={logoLight} logoVert={logoVert} W={W} H={H}/>
     <DMat brand={brand} W={W} H={H}/>
@@ -594,111 +519,6 @@ function LD({ph,data,brand,lt,logoPos,logoLight,logoVert,logoMode,W,slRef}){
   </div>;
 }
 
-/* E: banda color + foto + info */
-function LE({ph,data,brand,lt,logoPos,logoLight,logoVert,logoMode,W,slRef}){
-  const H=Math.round(W*16/9),s=W/295,b=BR[brand];
-  return <div ref={slRef} style={{width:W,height:H,background:b.bg,overflow:"hidden",position:"relative",display:"flex",flexDirection:"column"}}>
-    <div style={{flex:1,overflow:"hidden",minHeight:Math.round(H*.42)}}><PhotoSlot url={ph[0]}/></div>
-    <div style={{height:3,background:b.acc,flexShrink:0}}/>
-    <div style={{padding:`${8*s}px ${14*s}px ${5*s}px`,flexShrink:0}}><InfoInner data={data} b={b} s={s*.92} compact/></div>
-    <LZ s={s} H={H}/>
-    <LogoOverlay brand={brand} logoMode={logoMode} logoPos={logoPos} logoLight={logoLight} logoVert={logoVert} W={W} H={H}/>
-    <DMat brand={brand} W={W} H={H}/>
-  </div>;
-}
-
-/* F: 2 fotos flex + info */
-function LF({ph,data,brand,lt,logoPos,logoLight,logoVert,logoMode,W,slRef}){
-  const H=Math.round(W*16/9),s=W/295,b=BR[brand];
-  return <div ref={slRef} style={{width:W,height:H,background:b.bg,overflow:"hidden",position:"relative",display:"flex",flexDirection:"column"}}>
-    <div style={{flex:1,display:"grid",gridTemplateColumns:"1fr 1fr",gap:2,overflow:"hidden",minHeight:Math.round(H*.42)}}>
-      {[0,1].map(i=><div key={i} style={{overflow:"hidden"}}><PhotoSlot url={ph[i]}/></div>)}
-    </div>
-    <div style={{height:3,background:b.acc,flexShrink:0}}/>
-    <div style={{padding:`${8*s}px ${14*s}px ${5*s}px`,flexShrink:0}}><InfoInner data={data} b={b} s={s*.90} compact/></div>
-    <LZ s={s} H={H}/>
-    <LogoOverlay brand={brand} logoMode={logoMode} logoPos={logoPos} logoLight={logoLight} logoVert={logoVert} W={W} H={H}/>
-    <DMat brand={brand} W={W} H={H}/>
-  </div>;
-}
-
-/* G: fondo claro — header logo, foto, split info+foto, features, contacts */
-function LG({ph,data,brand,lt,logoPos,logoLight,logoVert,logoMode,W,slRef}){
-  const H=Math.round(W*16/9),s=W/295,b=BR[brand];
-  const sh=H*.82,safeTop=Math.round(H*140/1920);
-  const hH=Math.round(sh*.09),pHm=Math.round(sh*.38),spH=Math.round(sh*.24),fH=Math.round(sh*.10),cH=Math.round(sh*.09);
-  /* Banda blanca absorbe safeTop: se estira hasta el borde superior absoluto */
-  const headerH=hH+safeTop;
-  return <div ref={slRef} style={{width:W,height:H,background:"#F2F2F2",overflow:"hidden",position:"relative",display:"flex",flexDirection:"column"}}>
-    {/* Header — banda blanca llega al tope, con línea de acento al final */}
-    <div style={{height:headerH,background:"white",borderBottom:`2px solid ${b.acc}`,flexShrink:0}}/>
-    <div style={{height:pHm,flexShrink:0,position:"relative"}}>
-      <PhotoSlot url={ph[0]}/>
-      {data.badge&&<div style={{position:"absolute",top:6*s,left:8*s,background:b.acc,color:"#111",fontSize:8.5*s,fontWeight:800,padding:`${2*s}px ${9*s}px`,borderRadius:3,fontFamily:b.fB,zIndex:5,textTransform:"uppercase",letterSpacing:"0.06em"}}>{data.badge.toUpperCase()}</div>}
-    </div>
-    <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",height:spH,flexShrink:0}}>
-      <div style={{background:b.bg,padding:`${6*s}px ${12*s}px`,display:"flex",flexDirection:"column",justifyContent:"center",gap:3*s}}>
-        <div style={{fontFamily:b.fB,fontWeight:800,fontSize:fs(data.tipo,9.5*s,7*s,10),color:b.acc,lineHeight:1}}>{(data.tipo||"PROP.").toUpperCase()} EN {(data.op||"VENTA").toUpperCase()}</div>
-        <PT data={data} b={b} s={s*.65}/><Exp data={data} b={b} s={s*.65}/>
-        {data.dir&&<div style={{fontSize:6.5*s,color:"rgba(255,255,255,.5)",fontStyle:"italic",lineHeight:1.3,fontFamily:b.fB}}>{data.dir}</div>}
-      </div>
-      <div style={{overflow:"hidden"}}><PhotoSlot url={ph[1]}/></div>
-    </div>
-    <div style={{height:fH,background:"white",padding:`${3*s}px ${12*s}px`,display:"flex",alignItems:"center",flexShrink:0}}>
-      <SmartFeats data={data} b={{...b,acc:b.bg}} s={s} light={false} compact/>
-    </div>
-    <div style={{height:cH,background:b.bg,padding:`0 ${12*s}px`,display:"flex",alignItems:"center",justifyContent:"space-between",flexShrink:0}}>
-      {data.agentes.filter(a=>a.on&&a.t).map((a,i)=>(
-        <div key={i} style={{display:"flex",alignItems:"center",gap:4*s,fontSize:8*s,color:"white",fontFamily:b.fB}}><Wp w={10*s}/>{a.t}</div>
-      ))}
-    </div>
-    <div style={{height:Math.round(H*.18),background:"rgba(0,0,0,.04)",flexShrink:0,position:"relative"}}>
-      <div data-noexport="1" style={{position:"absolute",inset:0,borderTop:"1px dashed rgba(0,0,0,.12)",display:"flex",alignItems:"center",justifyContent:"center",pointerEvents:"none"}}>
-        <span style={{fontSize:6.5*s,color:"rgba(0,0,0,.20)",letterSpacing:1,fontFamily:PN}}>ZONA LINK / WHATSAPP</span>
-      </div>
-    </div>
-    <LogoOverlay brand={brand} logoMode={logoMode} logoPos={logoPos} logoLight={logoLight} logoVert={logoVert} W={W} H={H}/>
-    <DMat brand={brand} W={W} H={H} dark={true}/>
-  </div>;
-}
-
-/* H: fondo claro — logo+línea, título+precio, 2fotos, panorama, features, dirección+logo */
-function LH({ph,data,brand,lt,logoPos,logoLight,logoVert,logoMode,W,slRef,gapColor}){
-  const H=Math.round(W*16/9),s=W/295,b=BR[brand];
-  const sh=H*.82,safeTop=Math.round(H*140/1920);
-  const hH=Math.round(sh*.09),tH=Math.round(sh*.09),fH=Math.round(sh*.10),aH=Math.round(sh*.09);
-  const headerH=hH+safeTop;
-  const gc=gapColor||"white";
-  return <div ref={slRef} style={{width:W,height:H,background:"white",overflow:"hidden",position:"relative",display:"flex",flexDirection:"column"}}>
-    <div style={{height:headerH,background:"white",borderBottom:`2.5px solid ${b.acc}`,flexShrink:0}}/>
-    <div style={{height:tH,background:"white",display:"flex",alignItems:"center",justifyContent:"space-between",padding:`0 ${12*s}px`,borderBottom:"1px solid #eee",flexShrink:0}}>
-      <span style={{fontFamily:b.fT,fontWeight:800,fontSize:fs((data.tipo||"")+" EN "+(data.op||""),12*s,8*s,14),color:b.bg}}>{(data.tipo||"").toUpperCase()} EN {(data.op||"").toUpperCase()}</span>
-      <PT data={data} b={{...b,acc:b.acc}} s={s*.78} light={false}/>
-    </div>
-    {/* Fotos — flex:1 elimina espacio muerto */}
-    <div style={{flex:1,display:"flex",flexDirection:"column",gap:2,overflow:"hidden",minHeight:Math.round(H*.30),background:gc}}>
-      <div style={{flex:1,display:"grid",gridTemplateColumns:"1fr 1fr",gap:2,overflow:"hidden",background:gc}}>
-        {[0,1].map(i=><div key={i} style={{overflow:"hidden"}}><PhotoSlot url={ph[i]}/></div>)}
-      </div>
-      <div style={{flex:1,overflow:"hidden"}}><PhotoSlot url={ph[2]}/></div>
-    </div>
-    <div style={{height:fH,background:"white",padding:`${3*s}px ${12*s}px`,display:"flex",alignItems:"center",borderTop:"1px solid #eee",flexShrink:0}}>
-      <SmartFeats data={data} b={{...b,acc:b.bg}} s={s*.9} light={false} compact/>
-    </div>
-    <div style={{background:"white",padding:`${4*s}px ${12*s}px`,display:"flex",flexDirection:"column",justifyContent:"center",gap:2*s,borderTop:"1px solid #eee",flexShrink:0,minHeight:aH}}>
-      {data.dir&&<div style={{fontSize:9*s,color:"#333",fontStyle:"italic",fontFamily:b.fB,lineHeight:1.2,whiteSpace:"nowrap",overflow:"hidden",textOverflow:"ellipsis"}}>{data.dir}</div>}
-      <Exp data={data} b={{...b}} s={s*.9} light={false}/>
-    </div>
-    <div style={{height:Math.round(H*.18),background:"rgba(0,0,0,.04)",flexShrink:0,position:"relative"}}>
-      <div data-noexport="1" style={{position:"absolute",inset:0,borderTop:"1px dashed rgba(0,0,0,.12)",display:"flex",alignItems:"center",justifyContent:"center",pointerEvents:"none"}}>
-        <span style={{fontSize:6.5*s,color:"rgba(0,0,0,.20)",letterSpacing:1,fontFamily:PN}}>ZONA LINK / WHATSAPP</span>
-      </div>
-    </div>
-    <LogoOverlay brand={brand} logoMode={logoMode} logoPos={logoPos} logoLight={logoLight} logoVert={logoVert} W={W} H={H}/>
-    <DMat brand={brand} W={W} H={H} dark={true}/>
-  </div>;
-}
-
 /* I: ghost logo bg + foto full + caja features (sin logo duplicado) */
 function LI({ph,data,brand,lt,logoPos,logoLight,logoVert,logoMode,W,slRef}){
   const H=Math.round(W*16/9),s=W/295,b=BR[brand];
@@ -721,7 +541,7 @@ function LI({ph,data,brand,lt,logoPos,logoLight,logoVert,logoMode,W,slRef}){
         <div style={{marginTop:8*s,display:"flex",alignItems:"center",gap:8*s,flexWrap:"wrap"}}><PT data={data} b={b} s={s}/><Exp data={data} b={b} s={s}/></div>
       </div>
       {/* Caja features — tamaño natural, gap fijo para equilibrio */}
-      {items.length>0&&<div style={{marginTop:"auto",border:`1.5px solid ${b.acc}`,borderRadius:7,padding:`${9*s}px ${9*s}px`,background:"rgba(0,0,0,.45)",display:"flex",flexDirection:"column",gap:8*s}}>
+      {items.length>0&&<div style={{marginTop:"auto",border:`1.5px solid ${b.acc}`,borderRadius:7,padding:`${7*s}px ${9*s}px`,background:"rgba(0,0,0,.45)",display:"grid",gridTemplateColumns:"1fr 1fr",gap:`${6*s}px ${8*s}px`}}>
         {items.map(([ik,label],i)=>(
           <div key={i} style={{display:"flex",alignItems:"center",gap:6*s,fontFamily:b.fB,fontSize:9.5*s,fontWeight:700,color:"white"}}>
             <Icon name={ik} w={13*s} c={b.acc}/>{label}
@@ -735,48 +555,6 @@ function LI({ph,data,brand,lt,logoPos,logoLight,logoVert,logoMode,W,slRef}){
         <span style={{fontSize:6.5*s,color:"rgba(255,255,255,.28)",letterSpacing:1,fontFamily:PN}}>ZONA LINK / WHATSAPP</span>
       </div>
     </div>
-    <LogoOverlay brand={brand} logoMode={logoMode} logoPos={logoPos} logoLight={logoLight} logoVert={logoVert} W={W} H={H}/>
-    <DMat brand={brand} W={W} H={H}/>
-  </div>;
-}
-
-/* J: header oscuro con logo, foto+overlay, 3 minis, features bar, contactos */
-function LJ({ph,data,brand,lt,logoPos,logoLight,logoVert,logoMode,W,slRef,gapColor}){
-  const H=Math.round(W*16/9),s=W/295,b=BR[brand];
-  const gc=gapColor||b.bg;
-  const sh=H*.82,safeTop=Math.round(H*140/1920);
-  const hH=Math.round(sh*.09),mH=Math.round(sh*.15),fH=Math.round(sh*.10),cH=Math.round(sh*.13);
-  const headerH=hH+safeTop;
-  return <div ref={slRef} style={{width:W,height:H,background:b.bg,overflow:"hidden",position:"relative",display:"flex",flexDirection:"column"}}>
-    <div style={{height:headerH,background:b.bg,flexShrink:0}}/>
-
-    <div style={{flex:1,position:"relative",overflow:"hidden",minHeight:Math.round(H*.28)}}>
-      <PhotoSlot url={ph[0]}/>
-      <div style={{position:"absolute",inset:0,background:"linear-gradient(to right,rgba(0,0,0,.70) 0%,rgba(0,0,0,.1) 65%)"}}/>
-      <div style={{position:"absolute",bottom:8*s,left:12*s,zIndex:2}}>
-        <div style={{fontFamily:b.fT,fontWeight:800,fontSize:fs(data.op,16*s,10*s,8),color:b.acc,lineHeight:1}}>{(data.op||"VENTA").toUpperCase()}</div>
-        <div style={{fontFamily:b.fT,fontWeight:700,fontSize:fs(data.tipo,12*s,8*s,10),color:"white",lineHeight:1.1,marginTop:1*s}}>{data.tipo||"Propiedad"}</div>
-        <div style={{marginTop:3*s,display:"flex",alignItems:"flex-start"}}><PT data={data} b={b} s={s*.82}/></div>
-        <Exp data={data} b={b} s={s*.82}/>
-      </div>
-    </div>
-    <div style={{display:"grid",gridTemplateColumns:"repeat(3,1fr)",gap:2,height:mH,flexShrink:0,overflow:"hidden",background:gc}}>
-      {[1,2,3].map(i=><div key={i} style={{height:mH,overflow:"hidden"}}><PhotoSlot url={ph[i]}/></div>)}
-    </div>
-    <div style={{height:fH,background:b.bg,padding:`0 ${14*s}px`,display:"flex",alignItems:"center",borderTop:`1px solid rgba(255,255,255,.10)`,flexShrink:0}}>
-      <SmartFeats data={data} b={b} s={s*.9} light={true} compact/>
-    </div>
-    {data.dir&&<div style={{background:b.bg,padding:`${5*s}px ${14*s}px`,flexShrink:0,borderTop:`1px solid rgba(255,255,255,.08)`}}>
-      <div style={{fontStyle:"italic",fontSize:9.5*s,color:"rgba(255,255,255,.70)",fontFamily:b.fB,lineHeight:1.3}}>{data.dir}</div>
-    </div>}
-    {data.agentes.filter(a=>a.on&&a.t).length>0&&<div style={{height:cH,background:b.bg,padding:`${5*s}px ${14*s}px`,display:"flex",flexDirection:"column",justifyContent:"center",gap:4*s,flexShrink:0}}>
-      {data.agentes.filter(a=>a.on&&a.t).slice(0,2).map((a,i)=>(
-        <div key={i} style={{display:"flex",alignItems:"center",gap:5*s,fontSize:8.5*s,color:"rgba(255,255,255,.85)",fontFamily:b.fB}}>
-          <Wp w={10*s}/>{a.n&&<b style={{color:"white"}}>{a.n} </b>}<span>{a.t}</span>
-        </div>
-      ))}
-    </div>}
-    <LZ s={s} H={H}/>
     <LogoOverlay brand={brand} logoMode={logoMode} logoPos={logoPos} logoLight={logoLight} logoVert={logoVert} W={W} H={H}/>
     <DMat brand={brand} W={W} H={H}/>
   </div>;
@@ -863,11 +641,6 @@ function LL({ph,data,brand,lt,logoPos,logoLight,logoVert,logoMode,W,slRef}){
         </div>
         <div>
           <Exp data={data} b={b} s={s*.85}/>
-          {data.agentes.filter(a=>a.on&&a.t).slice(0,1).map((a,i)=>(
-            <div key={i} style={{display:"flex",alignItems:"center",gap:4*s,fontSize:8*s,color:"rgba(255,255,255,.75)",fontFamily:b.fB,marginTop:4*s}}>
-              <Wp w={9*s}/>{a.n&&<b style={{color:"white"}}>{a.n}</b>}
-            </div>
-          ))}
         </div>
       </div>
       <div style={{overflow:"hidden"}}><PhotoSlot url={ph[1]}/></div>
@@ -970,43 +743,6 @@ function LN({ph,data,brand,lt,logoPos,logoLight,logoVert,logoMode,W,slRef}){
   </div>;
 }
 
-/* O: Split vertical — 40% info oscura izq / 60% foto der */
-function LOSp({ph,data,brand,lt,logoPos,logoLight,logoVert,logoMode,W,slRef}){
-  const H=Math.round(W*16/9),s=W/295,b=BR[brand];
-  const safeTop=Math.round(H*140/1920);
-  const pbottom=Math.round(H*.22);
-  return <div ref={slRef} style={{width:W,height:H,background:b.bg,overflow:"hidden",position:"relative",display:"flex"}}>
-    {/* Columna izquierda — 40% */}
-    <div style={{width:"40%",flexShrink:0,display:"flex",flexDirection:"column",
-      padding:`${safeTop+8*s}px ${11*s}px ${pbottom}px`,justifyContent:"space-between"}}>
-      <div>
-        <div style={{width:20*s,height:2.5,background:b.acc,marginBottom:8*s}}/>
-        <div style={{fontFamily:b.fT,fontWeight:800,fontSize:fs(data.tipo,17*s,10*s,10),color:"white",lineHeight:1.05}}>{data.tipo||"Propiedad"}</div>
-        <div style={{fontFamily:b.fB,fontWeight:300,fontSize:10*s,color:"rgba(255,255,255,.65)",marginTop:3*s}}>en {data.op||"venta"}</div>
-        {data.badge&&<div style={{display:"inline-block",marginTop:6*s,background:b.acc,color:"#111",fontSize:7.5*s,fontWeight:800,padding:`${2*s}px ${6*s}px`,borderRadius:3,fontFamily:b.fB,textTransform:"uppercase",letterSpacing:"0.06em"}}>{data.badge}</div>}
-      </div>
-      <div style={{display:"flex",flexDirection:"column",gap:5*s}}>
-        <PT data={data} b={b} s={s*.78}/>
-        <Exp data={data} b={b} s={s*.78}/>
-        {data.dir&&<div style={{fontFamily:b.fB,fontStyle:"italic",fontSize:7.5*s,color:"rgba(255,255,255,.45)",lineHeight:1.35}}>{data.dir}</div>}
-        <SmartFeats data={data} b={b} s={s*.75} compact/>
-      </div>
-    </div>
-    {/* Columna derecha — 60%, foto full-height */}
-    <div style={{flex:1,overflow:"hidden",position:"relative"}}>
-      <PhotoSlot url={ph[0]}/>
-    </div>
-    {/* Link Zone — cubre todo el ancho al fondo */}
-    <div style={{position:"absolute",bottom:0,left:0,right:0,height:H*.18,background:"rgba(0,0,0,.40)"}}>
-      <div data-noexport="1" style={{position:"absolute",inset:0,borderTop:"1px dashed rgba(255,255,255,.20)",display:"flex",alignItems:"center",justifyContent:"center",pointerEvents:"none"}}>
-        <span style={{fontSize:6.5*s,color:"rgba(255,255,255,.26)",letterSpacing:1,fontFamily:PN}}>ZONA LINK / WHATSAPP</span>
-      </div>
-    </div>
-    <LogoOverlay brand={brand} logoMode={logoMode} logoPos={logoPos} logoLight={logoLight} logoVert={logoVert} W={W} H={H}/>
-    <DMat brand={brand} W={W} H={H}/>
-  </div>;
-}
-
 /* P: Hero 70% + 3 minis — foto grande con overlay + accent + 3 minis + info */
 function LP({ph,data,brand,lt,logoPos,logoLight,logoVert,logoMode,W,slRef,gapColor}){
   const H=Math.round(W*16/9),s=W/295,b=BR[brand];
@@ -1023,6 +759,7 @@ function LP({ph,data,brand,lt,logoPos,logoLight,logoVert,logoMode,W,slRef,gapCol
         <div style={{fontFamily:b.fT,fontWeight:800,fontSize:fs(data.tipo,20*s,11*s,12),color:"white",lineHeight:1}}>{data.tipo||"Propiedad"}</div>
         <div style={{fontFamily:b.fB,fontWeight:300,fontSize:11*s,color:"rgba(255,255,255,.80)",marginTop:2*s}}>en {data.op||"venta"}</div>
       </div>
+      {data.badge&&<div style={{position:"absolute",top:safeTop+6*s,left:12*s,background:b.acc,color:"#111",fontSize:8*s,fontWeight:800,padding:`${2*s}px ${7*s}px`,borderRadius:3,fontFamily:b.fB,textTransform:"uppercase",letterSpacing:"0.06em",zIndex:5}}>{data.badge}</div>}
     </div>
     {/* Línea de acento */}
     <div style={{height:3,background:b.acc,flexShrink:0}}/>
@@ -1032,7 +769,6 @@ function LP({ph,data,brand,lt,logoPos,logoLight,logoVert,logoMode,W,slRef,gapCol
     </div>
     {/* Info inferior */}
     <div style={{flex:1,padding:`${7*s}px ${14*s}px ${5*s}px`,display:"flex",flexDirection:"column",justifyContent:"center",gap:4*s}}>
-      {data.badge&&<div style={{display:"inline-block",background:b.acc,color:"#111",fontSize:8*s,fontWeight:800,padding:`${2*s}px ${7*s}px`,borderRadius:3,fontFamily:b.fB,textTransform:"uppercase",letterSpacing:"0.06em"}}>{data.badge}</div>}
       <div style={{display:"flex",gap:8*s,flexWrap:"wrap",alignItems:"center"}}><PT data={data} b={b} s={s*.88}/><Exp data={data} b={b} s={s*.88}/></div>
       {data.dir&&<div style={{fontFamily:b.fB,fontStyle:"italic",fontSize:8.5*s,color:"rgba(255,255,255,.50)",lineHeight:1.3}}>{data.dir}</div>}
       <SmartFeats data={data} b={b} s={s*.82} compact/>
@@ -1109,19 +845,24 @@ function GalH({ph,brand,W,slRef,logoVert=false,logoLight=true,gapColor}){
 /* ── Feed slides ── */
 function FeedCover({ph,data,brand,lt,W,fRef}){
   const s=W/285,b=BR[brand];
-  const pH=Math.round(W*.60);
-  return <div ref={fRef} style={{width:W,background:b.bg,overflow:"hidden",position:"relative",display:"flex",flexDirection:"column"}}>
-    <div style={{height:pH}}><PhotoSlot url={ph[0]}/></div>
-    <div style={{height:3,background:b.acc}}/>
-    <div style={{padding:`${7*s}px ${11*s}px`}}>
-      <InfoInner data={data} b={b} s={s}/>
+  const pH=Math.round(W*.56);
+  /* Cuadrada 1:1 (todas las slides del carrusel con la misma proporción) */
+  return <div ref={fRef} style={{width:W,height:W,background:b.bg,overflow:"hidden",position:"relative",display:"flex",flexDirection:"column"}}>
+    <div style={{flex:1,minHeight:0,position:"relative"}}><PhotoSlot url={ph[0]}/></div>
+    <div style={{height:3,background:b.acc,flexShrink:0}}/>
+    <div style={{padding:`${6*s}px ${11*s}px ${7*s}px`,flexShrink:0}}>
+      <InfoInner data={data} b={b} s={s*.92} compact/>
     </div>
-    <DLogo brand={brand} lt={lt} W={W} H={pH} ix={W*.52} iy={pH*.50}/>
+    <DLogo brand={brand} lt={lt} W={W} H={pH} ix={W*.52} iy={pH*.08}/>
   </div>;
 }
 
-function FeedSlide({photo,label,sub,idx,brand,lt,W,fRef}){
+function FeedSlide({photo,label,sub,idx,brand,lt,W,fRef,plain=false}){
   const s=W/285,b=BR[brand];
+  if(plain&&!label&&!sub) return <div ref={fRef} style={{width:W,height:W,background:"#222",overflow:"hidden",position:"relative"}}>
+    <div style={{position:"absolute",inset:0}}><PhotoSlot url={photo}/></div>
+    <DLogo brand={brand} lt={lt} W={W} H={W} ix={W*.62} iy={W*.08}/>
+  </div>;
   const ir=idx%2===0,bt=idx%3===0;
   return <div ref={fRef} style={{width:W,height:W,background:"#222",overflow:"hidden",position:"relative"}}>
     <div style={{position:"absolute",inset:0}}><PhotoSlot url={photo}/></div>
@@ -1143,25 +884,133 @@ function FeedSlide({photo,label,sub,idx,brand,lt,W,fRef}){
 function FeedCTA({data,brand,W,fRef}){
   const s=W/285,b=BR[brand];
   const Logo=b.H,Ghost=b.Ghost;
-  const visAgentes=data.agentes.filter(a=>a.on&&a.n);
   return <div ref={fRef} style={{width:W,height:W,background:"#f2f2f2",overflow:"hidden",position:"relative",display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center"}}>
     <div style={{position:"absolute",top:-20*s,left:-40*s,pointerEvents:"none"}}><Ghost sz={300*s} op={.09}/></div>
     <div style={{textAlign:"center",padding:`0 ${18*s}px`,position:"relative",zIndex:1}}>
       <div style={{marginBottom:9*s}}><Logo h={22*s} light={false}/></div>
       <div style={{fontSize:fs("Agendá tu visita",16*s,11*s,14),fontWeight:300,color:b.bg,fontFamily:b.fT}}>Agendá tu visita</div>
       <div style={{width:38*s,height:2*s,background:b.acc,margin:`${5*s}px auto ${10*s}px`}}/>
-      <div style={{fontSize:8.5*s,color:C.m,marginBottom:8*s,fontFamily:b.fB}}>Contactá a nuestros agentes</div>
-      {visAgentes.map((a,i)=>(
-        <div key={i} style={{display:"flex",alignItems:"center",justifyContent:"center",gap:5*s,marginBottom:6*s}}>
-          <span style={{fontFamily:b.fB,fontSize:10.5*s,fontWeight:700,color:b.bg}}>{a.n}</span>
-          <span style={{color:"#25D366",display:"flex"}}><Wp w={11*s}/></span>
-          <span style={{fontFamily:b.fB,fontSize:fs(a.t,10*s,7.5*s,18),color:C.m}}>{a.t}</span>
-        </div>
-      ))}
+      <div style={{fontSize:9.5*s,color:C.m,fontFamily:b.fB}}>Consultanos por mensaje directo</div>
+      {data.dir&&<div style={{fontSize:8*s,color:C.g,fontStyle:"italic",marginTop:6*s,fontFamily:b.fB}}>{data.dir}</div>}
     </div>
     <div style={{position:"absolute",bottom:"5%",fontSize:6.5*s,color:"rgba(0,0,0,.25)",letterSpacing:1.2,fontFamily:PN}}>{b.mat}</div>
   </div>;
 }
+
+/* ── Carrusel: slides adicionales (todas 1:1) ── */
+/* Portada foto a sangre: badge, tipo · operación, dirección y "Deslizá" (opcional precio) */
+function FeedCoverFull({ph,data,brand,lt,W,fRef,showPrice=false}){
+  const s=W/285,b=BR[brand];
+  return <div ref={fRef} style={{width:W,height:W,background:b.bg,overflow:"hidden",position:"relative"}}>
+    <div style={{position:"absolute",inset:0}}><PhotoSlot url={ph[0]}/></div>
+    <div style={{position:"absolute",inset:0,background:"linear-gradient(to top,rgba(0,0,0,.78) 0%,rgba(0,0,0,.25) 45%,transparent 70%)",pointerEvents:"none"}}/>
+    {data.badge&&<div style={{position:"absolute",top:12*s,left:12*s,background:b.acc,color:"#111",fontSize:8*s,fontWeight:800,padding:`${2*s}px ${8*s}px`,borderRadius:3,fontFamily:b.fB,textTransform:"uppercase",letterSpacing:"0.06em",zIndex:5}}>{data.badge}</div>}
+    <div style={{position:"absolute",left:14*s,right:14*s,bottom:14*s,zIndex:5}}>
+      <div style={{width:30*s,height:2*s,background:b.acc,marginBottom:6*s}}/>
+      <div style={{fontFamily:b.fT,fontWeight:800,fontSize:fs(data.tipo,22*s,12*s,12),color:"white",lineHeight:1.05}}>{data.tipo||"Propiedad"} <span style={{fontWeight:300}}>en {data.op||"venta"}</span></div>
+      {data.dir&&<div style={{fontFamily:b.fB,fontStyle:"italic",fontWeight:300,fontSize:fs(data.dir,9*s,7*s,32),color:"rgba(255,255,255,.75)",marginTop:4*s,lineHeight:1.3}}>{data.dir}</div>}
+      <div style={{display:"flex",alignItems:"center",justifyContent:"space-between",marginTop:7*s,gap:8*s}}>
+        <div>{showPrice&&<PT data={data} b={b} s={s}/>}</div>
+        <div style={{fontFamily:b.fB,fontWeight:700,fontSize:8*s,color:"white",letterSpacing:"0.12em",textTransform:"uppercase",whiteSpace:"nowrap"}}>Deslizá <span style={{color:b.acc}}>→</span></div>
+      </div>
+    </div>
+    <DLogo brand={brand} lt={lt} W={W} H={W} ix={W*.62} iy={W*.08}/>
+  </div>;
+}
+/* Portada con precio protagonista */
+function FeedCoverPrice({ph,data,brand,lt,W,fRef}){
+  const s=W/285,b=BR[brand];
+  const lb=`${data.moneda} ${data.precio}`;
+  const v=String(data.expensas||"").trim(),hasExp=v&&v!=="0";
+  return <div ref={fRef} style={{width:W,height:W,background:b.bg,overflow:"hidden",position:"relative",display:"flex",flexDirection:"column"}}>
+    <div style={{flex:1,minHeight:0,position:"relative"}}><PhotoSlot url={ph[0]}/></div>
+    <div style={{height:3,background:b.acc,flexShrink:0}}/>
+    <div style={{padding:`${8*s}px ${14*s}px ${10*s}px`,flexShrink:0,display:"flex",alignItems:"flex-end",justifyContent:"space-between",gap:8*s}}>
+      <div style={{minWidth:0}}>
+        <div style={{fontFamily:b.fT,fontWeight:800,fontSize:fs(data.tipo,13*s,9*s,12),color:"white",lineHeight:1.1}}>{data.tipo||"Propiedad"} <span style={{fontWeight:300}}>en {data.op||"venta"}</span></div>
+        {data.dir&&<div style={{fontFamily:b.fB,fontStyle:"italic",fontWeight:300,fontSize:fs(data.dir,7.5*s,6*s,32),color:"rgba(255,255,255,.6)",marginTop:2*s,lineHeight:1.3}}>{data.dir}</div>}
+      </div>
+      <div style={{textAlign:"right",flexShrink:0}}>
+        <div style={{fontFamily:b.fT,fontWeight:800,fontSize:fs(lb,24*s,14*s,10),color:b.acc,lineHeight:1,whiteSpace:"nowrap"}}>{lb}</div>
+        {hasExp&&<div style={{fontFamily:b.fB,fontSize:7*s,color:"rgba(255,255,255,.6)",marginTop:3*s}}>+ expensas {data.monedaExp} {v}</div>}
+      </div>
+    </div>
+    <DLogo brand={brand} lt={lt} W={W} H={W*.6} ix={W*.62} iy={W*.05}/>
+  </div>;
+}
+/* 2 fotos horizontales apiladas (nunca 2 verticales lado a lado) */
+function FeedDuo({ph,idxs,brand,lt,W,fRef}){
+  const b=BR[brand];
+  return <div ref={fRef} style={{width:W,height:W,background:b.bg,overflow:"hidden",position:"relative",display:"grid",gridTemplateRows:"1fr 1fr",rowGap:3}}>
+    {idxs.map(i=><div key={i} style={{position:"relative",overflow:"hidden",background:b.acc}}><PhotoSlot url={ph[i]}/></div>)}
+    <div style={{position:"absolute",left:0,right:0,top:"50%",height:3,marginTop:-1.5,background:b.acc,pointerEvents:"none",zIndex:4}}/>
+    <DLogo brand={brand} lt={lt} W={W} H={W} ix={W*.62} iy={W*.05}/>
+  </div>;
+}
+/* Grilla: 3 = una grande arriba + 2 abajo · 4 = 2×2 */
+function FeedGrid({ph,idxs,brand,lt,W,fRef}){
+  const b=BR[brand],g=3;
+  const three=idxs.length===3;
+  return <div ref={fRef} style={{width:W,height:W,background:b.bg,overflow:"hidden",position:"relative",display:"grid",gap:g,
+    gridTemplateColumns:"1fr 1fr",gridTemplateRows:three?"60fr 40fr":"1fr 1fr"}}>
+    {idxs.map((i,k)=><div key={i} style={{position:"relative",overflow:"hidden",gridColumn:three&&k===0?"1 / span 2":undefined}}><PhotoSlot url={ph[i]}/></div>)}
+    <DLogo brand={brand} lt={lt} W={W} H={W} ix={W*.62} iy={W*.05}/>
+  </div>;
+}
+/* Slide de datos: características con íconos (y precio en el carrusel "Precio") */
+function FeedData({data,brand,W,fRef,withPrice=false}){
+  const s=W/285,b=BR[brand];
+  const items=buildItems(data,"caps");
+  const lb=`${data.moneda} ${data.precio}`;
+  const Ghost=b.Ghost;
+  return <div ref={fRef} style={{width:W,height:W,background:b.bg,overflow:"hidden",position:"relative",display:"flex",flexDirection:"column",justifyContent:"center",padding:`0 ${22*s}px`}}>
+    <div style={{position:"absolute",right:-60*s,bottom:-50*s,pointerEvents:"none"}}><Ghost sz={230*s} op={.06}/></div>
+    <div style={{position:"relative",zIndex:1}}>
+      <div style={{fontFamily:b.fB,fontWeight:700,fontSize:8*s,color:b.acc,letterSpacing:"0.16em",textTransform:"uppercase"}}>{data.tipo||"Propiedad"} en {data.op||"venta"}</div>
+      <div style={{fontFamily:b.fT,fontWeight:800,fontSize:18*s,color:"white",lineHeight:1.1,marginTop:3*s}}>Características</div>
+      <div style={{width:30*s,height:2*s,background:b.acc,margin:`${8*s}px 0 ${10*s}px`}}/>
+      <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:`${9*s}px ${12*s}px`}}>
+        {items.map(([ik,label],i)=><div key={i} style={{display:"flex",alignItems:"center",gap:7*s}}>
+          <div style={{width:24*s,height:24*s,borderRadius:"50%",border:`1.5px solid ${b.acc}`,display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0}}><Icon name={ik} w={12*s} c={b.acc}/></div>
+          <span style={{fontFamily:b.fB,fontWeight:700,fontSize:fs(label,8.5*s,6.5*s,16),color:"white",letterSpacing:"0.04em"}}>{label}</span>
+        </div>)}
+      </div>
+      {withPrice&&data.precio&&<div style={{marginTop:14*s}}><PT data={data} b={b} s={s}/><Exp data={data} b={b} s={s}/></div>}
+    </div>
+  </div>;
+}
+const featCount=d=>buildItems(d,"caps").length;
+/* Tipos de carrusel: cada uno reparte las fotos elegidas (en su orden) en una secuencia de slides */
+const CAR_TYPES=[
+  {id:"clasico", name:"Clásico",            desc:"Portada con datos, una foto por slide y cierre", min:1},
+  {id:"tour",    name:"Tour por ambientes", desc:"Portada a sangre, recorrido con nombre de cada ambiente, datos y cierre", min:3},
+  {id:"datos",   name:"Datos primero",      desc:"Portada, características, 2 fotos apiladas y recorrido", min:3, needs:d=>featCount(d)>=3, why:"requiere 3 características cargadas"},
+  {id:"collage", name:"Collage",            desc:"Portada a sangre y grillas de 3 y 4 fotos", min:4},
+  {id:"precio",  name:"Precio destacado",   desc:"Portada con precio grande, foto, datos con precio y recorrido", min:2, needs:d=>!!d.precio, why:"requiere precio"},
+  {id:"minimal", name:"Minimal",            desc:"Portada a sangre y fotos limpias, sin textos", min:2},
+];
+const MAX_SLIDES=20; /* máximo de Instagram para carruseles orgánicos */
+function buildCarousel(type,n,data){
+  const rest=Array.from({length:Math.max(0,n-1)},(_,i)=>i+1);
+  const photos=a=>a.map(i=>({type:"photo",idx:i}));
+  let sl;
+  switch(type){
+    case "tour":   sl=[{type:"coverFull"},...photos(rest).map(x=>({...x,plain:true})),...(featCount(data)?[{type:"data"}]:[])]; break;
+    case "datos": {sl=[{type:"cover"},{type:"data"}];let r=rest;if(r.length>=2){sl.push({type:"duo",idxs:r.slice(0,2)});r=r.slice(2);}sl.push(...photos(r).map(x=>({...x,plain:true})));break;}
+    case "collage":{sl=[{type:"coverFull"}];let r=rest,k=0;const pat=[3,1,4];
+      while(r.length){const want=pat[k%3];k++;
+        if(want===1||r.length<want){sl.push({type:"photo",idx:r[0],plain:true});r=r.slice(1);}
+        else{sl.push({type:"grid",idxs:r.slice(0,want)});r=r.slice(want);}}
+      break;}
+    case "precio": {sl=[{type:"coverPrice"}];if(rest.length)sl.push({type:"photo",idx:rest[0],plain:true});sl.push({type:"data",withPrice:true});sl.push(...photos(rest.slice(1)).map(x=>({...x,plain:true})));break;}
+    case "minimal":sl=[{type:"coverFull",noPrice:true},...photos(rest).map(x=>({...x,plain:true}))]; break;
+    default:       sl=[{type:"cover"},...photos(rest)];
+  }
+  sl=sl.slice(0,MAX_SLIDES-1);
+  sl.push({type:"cta"});
+  return sl;
+}
+const SLIDE_NAMES={cover:"Portada",coverFull:"Portada",coverPrice:"Portada con precio",photo:"Foto",duo:"2 fotos",grid:"Grilla",data:"Características",cta:"Cierre"};
 
 /* ── Form helpers ── */
 const Inp=({label,value,onChange,placeholder,small=false})=>
@@ -1245,7 +1094,7 @@ function PhotoMgr({photos,setPhotos,selected,setSelected}){
   const ref=useRef();
   const [dragging,setDragging]=useState(null);
   const [dragOver,setDragOver]=useState(null);
-  const add=files=>{Array.from(files).slice(0,20-photos.length).forEach(f=>{const r=new FileReader();r.onload=e=>setPhotos(p=>[...p,{url:e.target.result,id:Math.random()}]);r.readAsDataURL(f);});};
+  const add=files=>{Array.from(files).slice(0,20-photos.length).forEach(f=>{const r=new FileReader();r.onload=e=>{const id=Math.random();setPhotos(p=>[...p,{url:e.target.result,id}]);setSelected(s=>[...s,id]);};r.readAsDataURL(f);});};
   const tog=id=>setSelected(p=>p.includes(id)?p.filter(x=>x!==id):[...p,id]);
   const up=id=>setSelected(p=>{const i=p.indexOf(id);if(i<=0)return p;const a=[...p];[a[i-1],a[i]]=[a[i],a[i-1]];return a;});
   const dn=id=>setSelected(p=>{const i=p.indexOf(id);if(i<0||i>=p.length-1)return p;const a=[...p];[a[i],a[i+1]]=[a[i+1],a[i]];return a;});
@@ -1270,7 +1119,10 @@ function PhotoMgr({photos,setPhotos,selected,setSelected}){
       <input ref={ref} type="file" multiple accept="image/*" style={{display:"none"}} onChange={e=>add(e.target.files)}/>
     </div>
     {photos.length>0&&<>
-      <div style={{fontFamily:PN,fontSize:9,fontWeight:700,color:"#999",letterSpacing:.5,textTransform:"uppercase",marginBottom:4}}>Tocá para seleccionar · arrastrá para reordenar</div>
+      <div style={{display:"flex",alignItems:"center",justifyContent:"space-between",gap:6,marginBottom:4}}>
+        <div style={{fontFamily:PN,fontSize:9,fontWeight:700,color:"#999",letterSpacing:.5,textTransform:"uppercase"}}>Tocá para elegir · ‹ › para ordenar</div>
+        <button onClick={()=>setSelected(selected.length===photos.length?[]:photos.map(p=>p.id))} style={{border:"1px solid #DDD",background:"white",borderRadius:6,padding:"2px 7px",fontFamily:PN,fontSize:9,fontWeight:700,color:C.m,cursor:"pointer",flexShrink:0}}>{selected.length===photos.length?"Ninguna":"Todas"}</button>
+      </div>
       <div style={{display:"grid",gridTemplateColumns:"repeat(4,1fr)",gap:4}}>
         {photos.map(p=>{
           const si=selected.indexOf(p.id),isSel=si>=0;
@@ -1290,6 +1142,10 @@ function PhotoMgr({photos,setPhotos,selected,setSelected}){
             <img src={p.url} style={{width:"100%",height:"100%",objectFit:"cover"}}/>
             {isOver&&<div style={{position:"absolute",left:0,top:0,bottom:0,width:4,background:"#ffc62d",zIndex:8}}/>}
             {isOver&&<div style={{position:"absolute",inset:0,background:"rgba(255,198,45,.15)",zIndex:7,pointerEvents:"none"}}/>}
+            {isSel&&<div style={{position:"absolute",left:0,right:0,bottom:0,display:"flex",justifyContent:"space-between",zIndex:6}}>
+              <button aria-label="Mover antes" onClick={e=>{e.stopPropagation();up(p.id);}} disabled={si===0} style={{width:"48%",height:18,border:"none",background:"rgba(0,0,0,.65)",color:"white",fontSize:12,fontWeight:800,cursor:"pointer",opacity:si===0?.35:1,padding:0}}>‹</button>
+              <button aria-label="Mover después" onClick={e=>{e.stopPropagation();dn(p.id);}} disabled={si===selected.length-1} style={{width:"48%",height:18,border:"none",background:"rgba(0,0,0,.65)",color:"white",fontSize:12,fontWeight:800,cursor:"pointer",opacity:si===selected.length-1?.35:1,padding:0}}>›</button>
+            </div>}
             {isSel&&<div style={{position:"absolute",top:2,left:2,background:"#ffc62d",color:"#111",fontSize:8,fontWeight:800,width:14,height:14,borderRadius:"50%",display:"flex",alignItems:"center",justifyContent:"center",fontFamily:PN,zIndex:5}}>{si+1}</div>}
             <button onClick={e=>{e.stopPropagation();setPhotos(prev=>prev.filter(x=>x.id!==p.id));setSelected(prev=>prev.filter(x=>x!==p.id));}}
               style={{position:"absolute",top:2,right:2,background:"rgba(0,0,0,.7)",color:"white",border:"none",borderRadius:"50%",width:13,height:13,cursor:"pointer",fontSize:7,display:"flex",alignItems:"center",justifyContent:"center",zIndex:5}}>x</button>
@@ -1340,26 +1196,14 @@ function DLBtn({targetRef,fname,accent}){
 const SLabel=({children})=><div style={{fontFamily:PN,fontSize:10,fontWeight:700,color:"#6e6e6e",letterSpacing:1.5,textTransform:"uppercase",marginBottom:8}}>{children}</div>;
 const SDivider=()=><div style={{height:1,background:"#EFEFEF",margin:"14px 0"}}/>;
 
-const TNAMES={A:"Foto+3 mini",B:"Foto+Info",C:"2/1 col",D:"Pantalla full",E:"Banda color",F:"2 fotos",G:"Split claro",H:"Collage",I:"Ghost",J:"Header+Grid",K:"1+3 cols",L:"Barra feat.",M:"Iconos centr.",N:"Hero editorial",O:"Split 40/60",P:"Hero+3 mini",R:"Minimal"};
+const TNAMES={B:"Foto+Info",D:"Pantalla full",I:"Ghost",K:"1+3 cols",L:"Barra feat.",M:"Iconos centr.",N:"Hero editorial",P:"Hero+3 mini",R:"Minimal"};
 function ThumbSVG({id,acc}){
   const d="#3a3a3a",ph="#585858",ph2="#6c6c6c",tx="#7a7a7a",lzdark="#222",lbg="#eeeeee",lph="#aaaaaa",lph2="#bbbbbb",lldark="#d8d8d8";
   switch(id){
-    case"A":return<>
-      <rect width="36" height="60" fill={d}/><rect width="36" height="29" fill={ph}/>
-      <rect x="0" y="30" width="11" height="8" fill={ph2}/><rect x="12.5" y="30" width="11" height="8" fill={ph2}/><rect x="25" y="30" width="11" height="8" fill={ph2}/>
-      <rect y="39" width="36" height="2" fill={acc}/>
-      <rect x="3" y="43" width="18" height="1.5" fill={tx} rx=".5"/><rect x="3" y="46.5" width="26" height="1.5" fill={tx} rx=".5"/><rect x="3" y="50" width="14" height="1.5" fill={tx} rx=".5"/>
-      <rect y="54" width="36" height="6" fill={lzdark}/></>;
     case"B":return<>
       <rect width="36" height="60" fill={d}/><rect width="36" height="35" fill={ph}/>
       <rect y="35" width="36" height="1.5" fill={acc}/>
       <rect x="3" y="38.5" width="22" height="1.5" fill={tx} rx=".5"/><rect x="3" y="42" width="28" height="1.5" fill={tx} rx=".5"/><rect x="3" y="45.5" width="20" height="1.5" fill={tx} rx=".5"/><rect x="3" y="49" width="16" height="1.5" fill={tx} rx=".5"/>
-      <rect y="54" width="36" height="6" fill={lzdark}/></>;
-    case"C":return<>
-      <rect width="36" height="60" fill={d}/><rect width="23" height="30" fill={ph}/>
-      <rect x="24" y="0" width="12" height="14.5" fill={ph2}/><rect x="24" y="15.5" width="12" height="14.5" fill={ph2}/>
-      <rect y="31" width="36" height="2" fill={acc}/>
-      <rect x="3" y="35" width="18" height="1.5" fill={tx} rx=".5"/><rect x="3" y="38.5" width="26" height="1.5" fill={tx} rx=".5"/><rect x="3" y="42" width="14" height="1.5" fill={tx} rx=".5"/>
       <rect y="54" width="36" height="6" fill={lzdark}/></>;
     case"D":return<>
       <rect width="36" height="60" fill={ph}/>
@@ -1367,31 +1211,6 @@ function ThumbSVG({id,acc}){
       <rect x="4" y="36" width="4" height="2" fill={acc}/>
       <rect x="4" y="40" width="20" height="2" fill="#fff" opacity=".85"/><rect x="4" y="44" width="26" height="1.5" fill="#ccc" opacity=".7"/><rect x="4" y="47.5" width="18" height="1.5" fill="#aaa" opacity=".6"/>
       <rect y="52" width="36" height="8" fill="#000" opacity=".55"/></>;
-    case"E":return<>
-      <rect width="36" height="60" fill={d}/><rect width="36" height="27" fill={ph}/>
-      <rect y="27" width="36" height="7" fill={acc}/>
-      <rect x="3" y="37" width="20" height="1.5" fill={tx} rx=".5"/><rect x="3" y="40.5" width="28" height="1.5" fill={tx} rx=".5"/><rect x="3" y="44" width="16" height="1.5" fill={tx} rx=".5"/>
-      <rect y="54" width="36" height="6" fill={lzdark}/></>;
-    case"F":return<>
-      <rect width="36" height="60" fill={d}/>
-      <rect width="17.5" height="30" fill={ph}/><rect x="18.5" y="0" width="17.5" height="30" fill={ph2}/>
-      <rect y="31" width="36" height="2" fill={acc}/>
-      <rect x="3" y="35" width="20" height="1.5" fill={tx} rx=".5"/><rect x="3" y="38.5" width="28" height="1.5" fill={tx} rx=".5"/><rect x="3" y="42" width="16" height="1.5" fill={tx} rx=".5"/>
-      <rect y="54" width="36" height="6" fill={lzdark}/></>;
-    case"G":return<>
-      <rect width="36" height="60" fill={lbg}/>
-      <rect width="36" height="7" fill="#fff"/><rect y="5.5" width="36" height="1.5" fill={acc}/>
-      <rect y="8" width="36" height="22" fill={lph}/>
-      <rect y="31" width="17.5" height="12" fill={d}/><rect x="18.5" y="31" width="17.5" height="12" fill={lph2}/>
-      <rect y="44" width="36" height="5" fill="#d8d8d8"/><rect y="50" width="36" height="4" fill={d}/>
-      <rect y="55" width="36" height="5" fill={lldark}/></>;
-    case"H":return<>
-      <rect width="36" height="60" fill="#f5f5f5"/>
-      <rect width="36" height="7" fill="#fff"/><rect y="5.5" width="36" height="1.5" fill={acc}/>
-      <rect y="8" width="17.5" height="15" fill={lph}/><rect x="18.5" y="8" width="17.5" height="15" fill={lph2}/>
-      <rect y="24" width="36" height="14" fill="#c0c0c0"/>
-      <rect y="39" width="36" height="5" fill="#ddd"/><rect y="45" width="36" height="4" fill="#ddd"/>
-      <rect y="50" width="36" height="10" fill={lldark}/></>;
     case"I":return<>
       <rect width="36" height="60" fill="#404040"/>
       <rect width="36" height="60" fill="#111" opacity=".5"/>
@@ -1400,14 +1219,6 @@ function ThumbSVG({id,acc}){
       <rect x="3" y="31" width="30" height="20" fill="none" stroke={acc} strokeWidth="1" rx="2"/>
       <rect x="6" y="35" width="20" height="1.5" fill="#ccc" opacity=".7" rx=".5"/><rect x="6" y="38.5" width="18" height="1.5" fill="#aaa" opacity=".6" rx=".5"/><rect x="6" y="42" width="14" height="1.5" fill="#aaa" opacity=".5" rx=".5"/>
       <rect y="53" width="36" height="7" fill="#111" opacity=".6"/></>;
-    case"J":return<>
-      <rect width="36" height="60" fill={d}/><rect width="36" height="8" fill="#2a2a2a"/>
-      <rect y="9" width="36" height="22" fill={ph}/>
-      <rect y="9" width="36" height="22" fill="#000" opacity=".35"/>
-      <rect x="4" y="25" width="14" height="2" fill="#fff" opacity=".8"/>
-      <rect y="32" width="11" height="8" fill={ph2}/><rect x="12.5" y="32" width="11" height="8" fill={ph2}/><rect x="25" y="32" width="11" height="8" fill={ph2}/>
-      <rect y="41" width="36" height="5" fill="#3e3e3e"/><rect y="47" width="36" height="4" fill="#3e3e3e"/>
-      <rect y="52" width="36" height="8" fill={lzdark}/></>;
     case"K":return<>
       <rect width="36" height="60" fill="#f0f0f0"/>
       <rect width="21" height="28" fill={lph}/>
@@ -1442,16 +1253,6 @@ function ThumbSVG({id,acc}){
       <rect x="6" y="39" width="13" height="1.2" fill="#888" rx=".5"/>
       <rect x="6" y="42.5" width="16" height="1.5" fill="none" stroke={acc} strokeWidth=".8" rx=".7"/>
       <rect y="50" width="36" height="10" fill="#000" opacity=".42"/></>;
-    case"O":return<>
-      <rect width="36" height="60" fill={d}/>
-      <rect x="15" width="21" height="60" fill={ph}/>
-      <rect x="2" y="16" width="9" height="1" fill={acc} rx=".5"/>
-      <rect x="2" y="19.5" width="11" height="2" fill="#fff" opacity=".80" rx=".5"/>
-      <rect x="2" y="23.5" width="8" height="1.2" fill="#fff" opacity=".40" rx=".5"/>
-      <rect x="2" y="35" width="10" height="1.5" fill="none" stroke={acc} strokeWidth=".8" rx=".7"/>
-      <rect x="2" y="39" width="8" height="1" fill="#fff" opacity=".38" rx=".5"/>
-      <rect x="2" y="42" width="11" height="1" fill="#fff" opacity=".28" rx=".5"/>
-      <rect y="50" width="36" height="10" fill="#000" opacity=".40"/></>;
     case"P":return<>
       <rect width="36" height="60" fill={d}/>
       <rect width="36" height="29" fill={ph}/>
@@ -1489,25 +1290,22 @@ function LayoutThumb({id,active,fav=false,onClick,onToggleFav,b}){
   </div>;
 }
 
-const SLAYS=[{id:"A",l:"A: Foto+3 mini"},{id:"B",l:"B: Foto+Info"},{id:"C",l:"C: 2+1 col"},
-  {id:"D",l:"D: Pantalla"},{id:"E",l:"E: Banda color"},{id:"F",l:"F: 2 fotos"},
-  {id:"G",l:"G: Split claro"},{id:"H",l:"H: Collage"},{id:"I",l:"I: Ghost"},
-  {id:"J",l:"J: Header+Grid"},{id:"K",l:"K: 1+3+Título"},
-  {id:"L",l:"L: Barra feat."},{id:"M",l:"M: Iconos centrados"},
-  {id:"N",l:"N: Hero editorial"},{id:"O",l:"O: Split 40/60"},
-  {id:"P",l:"P: Hero+3 mini"},{id:"R",l:"R: Minimal"}];
-const LMAP={A:LA,B:LB,C:LC,D:LD,E:LE,F:LF,G:LG,H:LH,I:LI,J:LJ,K:LK,L:LL,M:LM,N:LN,O:LOSp,P:LP,R:LR};
+const SLAYS=[{id:"P",l:"P: Hero+3 mini"},{id:"K",l:"K: 1+3+Título"},{id:"M",l:"M: Iconos centrados"},
+  {id:"L",l:"L: Barra feat."},{id:"B",l:"B: Foto+Info"},{id:"D",l:"D: Pantalla"},
+  {id:"I",l:"I: Ghost"},{id:"N",l:"N: Hero editorial"},{id:"R",l:"R: Minimal"}];
+const LMAP={B:LB,D:LD,I:LI,K:LK,L:LL,M:LM,N:LN,P:LP,R:LR};
 
 /* ══════════════════════════════════════════════
    APP PRINCIPAL
 ══════════════════════════════════════════════ */
 function App(){
-  const [brand,setBrand]=useState("capparelli");
+  const brand="capparelli";
   const [photos,setPhotos]=useState([]);
   const [selected,setSelected]=useState([]);
   const [mode,setMode]=useState("story");
-  const [stL,setStL]=useState("A");
+  const [stL,setStL]=useState("P");
   const [slide,setSlide]=useState(0);
+  const [carType,setCarType]=useState("clasico");
   const [lt,setLt]=useState("full");
   const [logoPos,setLogoPos]=useState(2);
   const [logoLight,setLogoLight]=useState(true);
@@ -1531,10 +1329,10 @@ function App(){
   const [stGapColor,setStGapColor]=useState("#26282a");
   const [galGapColor,setGalGapColor]=useState("#000000");
   const [swapSlot,setSwapSlot]=useState(null);
-  const [favLayouts,setFavLayouts]=useState(()=>{try{return JSON.parse(localStorage.getItem("cap_favs")||"[]")}catch{return[]}});
+  const [favLayouts,setFavLayouts]=useState(()=>{try{return JSON.parse(localStorage.getItem("cap_favs")||"[]").filter(id=>LMAP[id])}catch{return[]}});
   useEffect(()=>{try{localStorage.setItem("cap_favs",JSON.stringify(favLayouts))}catch{}},[favLayouts]);
   const toggleFav=id=>setFavLayouts(p=>p.includes(id)?p.filter(x=>x!==id):[...p,id]);
-  const [recentLayouts,setRecentLayouts]=useState(()=>{try{return JSON.parse(localStorage.getItem("cap_recents")||"[]")}catch{return[]}});
+  const [recentLayouts,setRecentLayouts]=useState(()=>{try{return JSON.parse(localStorage.getItem("cap_recents")||"[]").filter(id=>LMAP[id])}catch{return[]}});
   useEffect(()=>{try{localStorage.setItem("cap_recents",JSON.stringify(recentLayouts))}catch{}},[recentLayouts]);
   useEffect(()=>{setRecentLayouts(p=>{const next=[stL,...p.filter(x=>x!==stL)].slice(0,5);return next;});},[stL]);
   const [presets,setPresets]=useState(()=>{try{return JSON.parse(localStorage.getItem("cap_presets")||"[]")}catch{return[]}});
@@ -1545,7 +1343,7 @@ function App(){
   const [editingPreset,setEditingPreset]=useState(null);
   const [editingName,setEditingName]=useState("");
   const [presetNotice,setPresetNotice]=useState("");
-  const currentConfig=()=>({mode,stL,galL,brand,logoPos,logoLight,logoVert,logoMode,stGapColor,galGapColor,galLogoVert,galLogoLight});
+  const currentConfig=()=>({mode,stL,galL,carType,logoPos,logoLight,logoVert,logoMode,stGapColor,galGapColor,galLogoVert,galLogoLight});
   const savePreset=()=>{
     if(!presetName.trim())return;
     const p={id:"p_"+Date.now(),name:presetName.trim(),createdAt:Date.now(),config:currentConfig()};
@@ -1555,10 +1353,10 @@ function App(){
   const applyPreset=preset=>{
     const c=preset.config,valid=SLAYS.map(s=>s.id);
     let layout=c.stL,notice="";
-    if(c.stL&&!valid.includes(c.stL)){layout="A";notice=`Layout "${c.stL}" ya no existe — se aplicó A.`;}
-    if(c.mode!==undefined)setMode(c.mode);
-    if(c.brand!==undefined)setBrand(c.brand);
+    if(c.stL&&!valid.includes(c.stL)){layout="P";notice=`El layout "${c.stL}" se retiró — se aplicó P.`;}
+    if(c.mode!==undefined)setMode(c.mode==="gal"?"story":c.mode);
     if(layout!==undefined)setStL(layout);
+    if(c.carType&&CAR_TYPES.some(x=>x.id===c.carType))setCarType(c.carType);
     if(c.galL!==undefined)setGalL(c.galL);
     if(c.logoPos!==undefined)setLogoPos(c.logoPos);
     if(c.logoLight!==undefined)setLogoLight(c.logoLight);
@@ -1585,18 +1383,17 @@ function App(){
     const d=data;
     const infoFields=[d.m2,d.amb,d.dorm,d.ban,d.gar,d.pool,d.aire,d.balcon].filter(Boolean).length;
     const infoRica=infoFields>=3,infoEscasa=infoFields<=1;
-    const hasDir=!!d.dir,hasBadge=!!d.badge,hasAgente=d.agentes&&d.agentes.some(a=>a.on&&a.t);
-    const minPh={A:4,B:1,C:3,D:1,E:1,F:2,G:2,H:3,I:1,J:4,K:4,L:2,M:3,N:1,O:1,P:4,R:1};
-    const slots={A:4,B:1,C:3,D:1,E:1,F:2,G:2,H:3,I:1,J:4,K:4,L:2,M:3,N:1,O:1,P:4,R:1};
+    const hasDir=!!d.dir,hasBadge=!!d.badge;
+    const minPh={B:1,D:1,I:1,K:4,L:2,M:3,N:1,P:4,R:1};
+    const slots={B:1,D:1,I:1,K:4,L:2,M:3,N:1,P:4,R:1};
     const eligible=Object.keys(minPh).filter(id=>n>=minPh[id]);
     const scores={};
     eligible.forEach(id=>{const used=Math.min(n,slots[id]),waste=Math.max(0,n-slots[id]);scores[id]=Math.round((used/slots[id])*6-waste*1.5);});
     if(hasBadge){['D','I','K','L','M','N','P'].forEach(id=>{if(scores[id]!==undefined)scores[id]+=1;});}
-    if(infoRica){if(scores['I']!==undefined)scores['I']+=1;if(scores['L']!==undefined)scores['L']+=2;if(scores['M']!==undefined)scores['M']+=1;if(scores['O']!==undefined)scores['O']+=1;}
+    if(infoRica){if(scores['I']!==undefined)scores['I']+=1;if(scores['L']!==undefined)scores['L']+=2;if(scores['M']!==undefined)scores['M']+=1;}
     if(infoEscasa){['D','B','R'].forEach(id=>{if(scores[id]!==undefined)scores[id]+=1;});}
-    if(hasDir){['L','K','O'].forEach(id=>{if(scores[id]!==undefined)scores[id]+=1;});}
-    if(hasAgente){['G','J'].forEach(id=>{if(scores[id]!==undefined)scores[id]+=1;});}
-    const FAM={A:'four',J:'four',K:'four',P:'four',B:'single',E:'single',D:'bleed',I:'bleed',R:'minimal',C:'three',H:'three',M:'three',F:'two',G:'two',L:'two',N:'editorial',O:'vsplit'};
+    if(hasDir){['L','K','N'].forEach(id=>{if(scores[id]!==undefined)scores[id]+=1;});}
+    const FAM={K:'four',P:'four',B:'single',D:'bleed',I:'bleed',R:'minimal',M:'three',L:'two',N:'editorial'};
     const THRESH=1;
     const sorted=Object.entries(scores).sort((a,b)=>b[1]-a[1]);
     const top=[],usedFam=new Set();
@@ -1627,7 +1424,7 @@ function App(){
     setDownloadingVar(i);
     try{
       const canvas=await html2canvas(ref.current,{scale:3.375,useCORS:true,imageTimeout:0,allowTaint:true,ignoreElements:el=>el.dataset?.noexport==="1"});
-      const a=document.createElement('a');a.download=buildExportFilename(data);a.href=canvas.toDataURL('image/jpeg',0.92);a.click();
+      const a=document.createElement('a');a.download=buildExportFilename(data).replace(/\.jpg$/,`_${variantIds[i]}.jpg`);a.href=canvas.toDataURL('image/jpeg',0.92);a.click();
     }finally{setDownloadingVar(null);}
   };
   // Generar thumbnails de variantes tras montaje
@@ -1642,7 +1439,7 @@ function App(){
         try{
           const canvas=await html2canvas(ref.current,{scale:1,useCORS:true,imageTimeout:15000,allowTaint:true,ignoreElements:el=>el.dataset?.noexport==="1"});
           if(!cancelled)setVarThumbs(prev=>({...prev,[variantIds[i]]:canvas.toDataURL('image/jpeg',0.85)}));
-        }catch(e){}
+        }catch(e){console.warn("Variante sin miniatura:",variantIds[i],e);}
       }
     };
     // pequeño delay para que los refs estén montados
@@ -1653,7 +1450,6 @@ function App(){
   useEffect(()=>{setLabels(p=>Array.from({length:selected.length},(_,i)=>p[i]||{title:"",sub:""}));},[selected.length]);
 
   const upd=k=>v=>setData(p=>({...p,[k]:v}));
-  const updA=(i,k)=>v=>setData(p=>{const a=[...p.agentes];a[i]={...a[i],[k]:v};return{...p,agentes:a};});
   const updL=(i,k)=>v=>setLabels(p=>{const l=[...p];l[i]={...(l[i]||{}),[k]:v};return l;});
 
   const callProxy=(body)=>
@@ -1735,11 +1531,14 @@ function App(){
     setSwapSlot(null);
   };
   const swapCtxVal=url=>{const i=selPhotos.findIndex(p=>p.url===url);if(i!==-1)setSwapSlot(i);};
-  const carSlides=[{type:"cover"},...selPhotos.slice(1).map((_,i)=>({type:"photo",idx:i+1})),{type:"cta"}];
+  const carOk=ct=>selPhotos.length>=ct.min&&(!ct.needs||ct.needs(data));
+  const carTypeEff=(CAR_TYPES.find(x=>x.id===carType&&carOk(x))||CAR_TYPES[0]).id;
+  const carSlides=buildCarousel(carTypeEff,selPhotos.length,data);
   const total=carSlides.length;
+  const curSlide=Math.min(slide,total-1);
   const tipoOpts=["Departamento","Monoambiente","Casa","Dúplex","Triplex","PH","Local","Oficina","Terreno","Cochera"].map(v=>({v,l:v}));
   const opOpts=["venta","alquiler","alquiler temporal"].map(v=>({v,l:v[0].toUpperCase()+v.slice(1)}));
-  const SC=LMAP[stL]||LA;
+  const SC=LMAP[stL]||LP;
   const W=320;
 
   const Tab=({id,label})=>
@@ -1753,12 +1552,6 @@ function App(){
       <b.H h={30} light={true}/>
       <div style={{width:1,height:24,background:"rgba(255,255,255,.2)"}}/>
       <span style={{color:"rgba(255,255,255,.45)",fontSize:10,letterSpacing:2,textTransform:"uppercase"}}>Generador de Plantillas</span>
-      <div style={{marginLeft:"auto",display:"flex",gap:6}}>
-        {Object.values(BR).map(br=><button key={br.id} onClick={()=>setBrand(br.id)}
-          style={{padding:"5px 12px",border:`2px solid ${brand===br.id?br.acc:"rgba(255,255,255,.2)"}`,borderRadius:18,fontFamily:PN,fontSize:9,fontWeight:700,cursor:"pointer",background:brand===br.id?"rgba(255,255,255,.12)":"transparent",color:brand===br.id?"white":"rgba(255,255,255,.45)"}}>
-          {br.name.split(" ")[0].toUpperCase()}
-        </button>)}
-      </div>
     </div>
 
     {/* Main grid */}
@@ -1911,26 +1704,6 @@ function App(){
           </Card>
         }
 
-        <Card title="Agentes" collapsible defaultOpen={false}>
-          {data.agentes.map((a,i)=>(
-            <div key={i} style={{marginBottom:10,paddingBottom:10,borderBottom:i<2?"1px solid #f0f0f0":"none"}}>
-              {/* Toggle agente */}
-              <div style={{display:"flex",alignItems:"center",gap:8,marginBottom:6}}>
-                <span style={{fontFamily:PN,fontSize:10,fontWeight:700,color:C.m,textTransform:"uppercase",letterSpacing:.5}}>Agente {i+1}</span>
-                <button onClick={()=>updA(i,"on")(!a.on)} style={{
-                  padding:"3px 10px",border:`1.5px solid ${a.on?"#ffc62d":"#DDD"}`,borderRadius:12,
-                  fontFamily:PN,fontSize:9,fontWeight:700,cursor:"pointer",
-                  background:a.on?"#FFF8E1":"white",color:a.on?C.d:C.g}}>
-                  {a.on?"● Visible":"○ Oculto"}
-                </button>
-              </div>
-              <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:"0 6px",opacity:a.on?1:.4}}>
-                <Inp small label="Nombre" value={a.n} onChange={updA(i,"n")} placeholder={`Agente ${i+1}`}/>
-                <Inp small label="Teléfono" value={a.t} onChange={updA(i,"t")} placeholder="+54 9 221..."/>
-              </div>
-            </div>
-          ))}
-        </Card>
       </div>
 
       {/* MIDDLE — Preview */}
@@ -1939,20 +1712,30 @@ function App(){
         {/* Feed preview */}
         {mode==="feed"&&<>
           <div style={{display:"flex",alignItems:"center",justifyContent:"space-between",width:W,marginBottom:2}}>
-            <button onClick={()=>setSlide(s=>Math.max(0,s-1))} disabled={slide===0} style={{background:b.bg,color:"white",border:"none",borderRadius:7,width:28,height:28,cursor:"pointer",opacity:slide===0?.3:1,fontSize:16}}>‹</button>
+            <button onClick={()=>setSlide(Math.max(0,curSlide-1))} disabled={curSlide===0} style={{background:b.bg,color:"white",border:"none",borderRadius:7,width:28,height:28,cursor:"pointer",opacity:curSlide===0?.3:1,fontSize:16}}>‹</button>
             <div style={{textAlign:"center"}}>
-              <div style={{fontFamily:PN,fontWeight:700,fontSize:12,color:C.d}}>Slide {slide+1} / {total}</div>
-              <div style={{fontSize:10,color:C.g}}>{carSlides[slide]?.type==="cover"?"Portada":carSlides[slide]?.type==="cta"?"Contacto":"Foto ambiente"}</div>
+              <div style={{fontFamily:PN,fontWeight:700,fontSize:12,color:C.d}}>Slide {curSlide+1} / {total}</div>
+              <div style={{fontSize:10,color:C.g}}>{(CAR_TYPES.find(x=>x.id===carTypeEff)||{}).name} · {SLIDE_NAMES[carSlides[curSlide]?.type]||""}</div>
             </div>
-            <button onClick={()=>setSlide(s=>Math.min(total-1,s+1))} disabled={slide===total-1} style={{background:b.bg,color:"white",border:"none",borderRadius:7,width:28,height:28,cursor:"pointer",opacity:slide===total-1?.3:1,fontSize:16}}>›</button>
+            <button onClick={()=>setSlide(Math.min(total-1,curSlide+1))} disabled={curSlide===total-1} style={{background:b.bg,color:"white",border:"none",borderRadius:7,width:28,height:28,cursor:"pointer",opacity:curSlide===total-1?.3:1,fontSize:16}}>›</button>
           </div>
           <div style={{display:"flex",gap:3,justifyContent:"center",flexWrap:"wrap"}}>
-            {carSlides.map((_,i)=><div key={i} onClick={()=>setSlide(i)} style={{width:i===slide?16:6,height:6,borderRadius:3,background:i===slide?b.acc:"#CCC",cursor:"pointer"}}/>)}
+            {carSlides.map((_,i)=><div key={i} onClick={()=>setSlide(i)} style={{width:i===curSlide?16:6,height:6,borderRadius:3,background:i===curSlide?b.acc:"#CCC",cursor:"pointer"}}/>)}
           </div>
           <div style={{display:"flex",justifyContent:"center"}} ref={pRef}>
-            {carSlides[slide]?.type==="cover"&&<FeedCover ph={ph} data={data} brand={brand} lt={lt} W={W} fRef={pRef}/>}
-            {carSlides[slide]?.type==="photo"&&(()=>{const idx=carSlides[slide].idx,lb=labels[idx]||{title:"",sub:""};return<FeedSlide photo={ph[idx]} label={lb.title||`Ambiente ${idx}`} sub={lb.sub} idx={idx} brand={brand} lt={lt} W={W} fRef={pRef}/>;})()}
-            {carSlides[slide]?.type==="cta"&&<FeedCTA data={data} brand={brand} W={W} fRef={pRef}/>}
+            {(()=>{const sl=carSlides[curSlide]||{type:"cta"},pr={brand,lt,W,fRef:pRef};
+              switch(sl.type){
+                case "cover":     return <FeedCover ph={ph} data={data} {...pr}/>;
+                case "coverFull": return <FeedCoverFull ph={ph} data={data} showPrice={false} {...pr}/>;
+                case "coverPrice":return <FeedCoverPrice ph={ph} data={data} {...pr}/>;
+                case "photo":{const idx=sl.idx,lb=labels[idx]||{title:"",sub:""};
+                  return sl.plain?<FeedSlide photo={ph[idx]} label={lb.title} sub={lb.sub} idx={idx} plain {...pr}/>
+                                 :<FeedSlide photo={ph[idx]} label={lb.title||`Ambiente ${idx}`} sub={lb.sub} idx={idx} {...pr}/>;}
+                case "duo":       return <FeedDuo ph={ph} idxs={sl.idxs} {...pr}/>;
+                case "grid":      return <FeedGrid ph={ph} idxs={sl.idxs} {...pr}/>;
+                case "data":      return <FeedData data={data} withPrice={!!sl.withPrice} brand={brand} W={W} fRef={pRef}/>;
+                default:          return <FeedCTA data={data} brand={brand} W={W} fRef={pRef}/>;
+              }})()}
           </div>
         </>}
 
@@ -2025,8 +1808,23 @@ function App(){
           <div style={{display:"flex",background:"#F0F0F0",borderRadius:10,padding:3,marginBottom:14}}>
             <Tab id="feed" label="⬛ Feed"/>
             <Tab id="story" label="📱 Historia"/>
-            <Tab id="gal" label="🖼 Galería"/>
+            {/* Galería desactivada a pedido (30/12/2026): el código se conserva para reactivarla */}
           </div>
+
+          {/* ── TIPO DE CARRUSEL ── */}
+          {mode==="feed"&&<>
+            <SLabel>Tipo de carrusel</SLabel>
+            <div style={{display:"flex",flexDirection:"column",gap:4,marginBottom:14}}>
+              {CAR_TYPES.map(ct=>{const ok=carOk(ct),act=carTypeEff===ct.id;
+                const why=selPhotos.length<ct.min?`requiere ${ct.min} fotos`:(ct.needs&&!ct.needs(data)?ct.why:"");
+                return <button key={ct.id} disabled={!ok} onClick={()=>{setCarType(ct.id);setSlide(0);}} title={ct.desc}
+                  style={{textAlign:"left",padding:"7px 10px",border:`2px solid ${act?b.acc:"#E4E4E4"}`,borderRadius:8,cursor:ok?"pointer":"not-allowed",background:act?"#FFF8E1":"white",opacity:ok?1:.5,fontFamily:PN}}>
+                  <div style={{fontWeight:800,fontSize:11,color:C.d}}>{ct.name}</div>
+                  <div style={{fontSize:9.5,color:C.m,marginTop:1,lineHeight:1.3}}>{ok?ct.desc:why}</div>
+                </button>;})}
+            </div>
+            <div style={{fontFamily:PN,fontSize:9.5,color:C.g,marginTop:-8,marginBottom:12,lineHeight:1.4}}>Elegí y ordená las fotos en "Fotos": el carrusel las usa en ese orden.</div>
+          </>}
 
           {/* ── IDENTIDAD ── */}
           <SDivider/>
@@ -2214,7 +2012,7 @@ function App(){
           </div>}
 
           {/* ── COLOR DE GRILLA ── */}
-          {(mode==="story"&&["A","C","H","J","K","M"].includes(stL))||(mode==="gal"&&galL!=="full")?<>
+          {(mode==="story"&&["K","M","P"].includes(stL))||(mode==="gal"&&galL!=="full")?<>
             <SDivider/>
             <SLabel>Color de grilla</SLabel>
             <div style={{display:"flex",gap:6,alignItems:"center",marginBottom:6}}>
@@ -2238,7 +2036,7 @@ function App(){
           {/* ── EXPORTAR ── */}
           <SDivider/>
           <SLabel>Exportar</SLabel>
-          <DLBtn targetRef={pRef} fname={buildExportFilename(data)} accent={b.acc}/>
+          <DLBtn targetRef={pRef} fname={mode==="feed"?buildExportFilename(data).replace(/\.jpg$/,`_${String(curSlide+1).padStart(2,"0")}.jpg`):buildExportFilename(data)} accent={b.acc}/>
           <div style={{marginTop:8,padding:"7px 12px",background:"#F7F7F7",borderRadius:7,fontSize:10,color:"#666",textAlign:"center",lineHeight:1.5,border:"1px solid #E8E8E8"}}>
             <b>Fotos</b>: zoom con botones o scroll · arrastrá para mover
           </div>
@@ -2246,8 +2044,8 @@ function App(){
       </div>
     </div>
     {/* ── VARIANTES: renders ocultos para captura — position:fixed z-index:-1 cubre el fondo del browser pero html2canvas captura por árbol DOM, no por pantalla ── */}
-    {variantIds&&variantIds.map((id,i)=>{const VC=LMAP[id]||LA;return(
-      <div key={id} data-noexport="1" style={{position:"fixed",top:0,left:0,width:W,zIndex:-1,pointerEvents:"none",userSelect:"none"}}>
+    {variantIds&&variantIds.map((id,i)=>{const VC=LMAP[id]||LP;return(
+      <div key={id} data-varwrap="1" aria-hidden="true" style={{position:"fixed",top:0,left:0,width:W,zIndex:-1,pointerEvents:"none",userSelect:"none"}}>
         <VC ph={ph} data={data} brand={brand} lt={lt} logoPos={logoPos} logoLight={logoLight} logoVert={logoVert} logoMode={logoMode} W={W} slRef={varRefs[i]} gapColor={stGapColor}/>
       </div>
     );})}

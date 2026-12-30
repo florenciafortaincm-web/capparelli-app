@@ -49,6 +49,17 @@ _Niveles: **V** verificado en documentación oficial · **D** declarado por el p
 | `object-fit` en html2canvas | No soportado en el original; sí en el fork html2canvas-pro | T | [docs html2canvas-pro](https://docsearch.algolia.com/mcp/docs/repo/yorickshan/html2canvas-pro) |
 | Formato de feed | 1080×1350 (4:5) recomendado; 3:4 (1080×1440) fuera del rango de la API de Meta | T | [skedsocial.com](https://skedsocial.com/blog/best-instagram-image-and-video-size-recommendations) |
 
+## Carruseles inmobiliarios (consulta: 29/12/2026, WebSearch; real-estate-content-strategist)
+Sin acceso directo a Instagram desde el entorno: no se revisaron cuentas reales de inmobiliarias.
+| Hallazgo | Nivel | Fuente |
+|---|---|---|
+| Estructura habitual: portada con dirección, precio y datos → slide de características → cierre | T | [therealestatetrainer.com](https://therealestatetrainer.com/instagram-carousel-posts-the-secret-to-3x-more-engagement-for-realtors/) |
+| Un mensaje por slide; recorrido por ambientes | T | [typito.com](https://typito.com/blog/30-real-estate-instagram-post-ideas-that-get-saved-shared-and-dmd-with-examples-for-every-listing-stage/), [theclose.com](https://theclose.com/real-estate-instagram-posts) |
+| Plantilla de showcase: portada con precio, exterior, living, cocina, dormitorio, pileta, plano | D | [studio.swiperjs.com](https://studio.swiperjs.com/templates/real-estate-property-showcase) |
+| Hasta 20 slides en orgánico (10 en anuncios); el recorte de todas sigue la proporción de la primera | T | [skedsocial.com](https://skedsocial.com/es/blog/creative-ways-to-use-instagram-carousels-in-2025), [hootsuite.com](https://blog.hootsuite.com/es/publicaciones-por-secuencia-en-instagram-como-crear/) |
+| Variar el contenido entre carruseles y no repetir las mismas fotos | T | [theclose.com](https://theclose.com/news/news-instagram-edits-carousel-real-estate-agents/) |
+Los tipos "Collage" y "Precio destacado" son inferencias propias (I), no prácticas medidas.
+
 ## Oportunidades para capparelli-app (I, propuestas propias)
 1. **Link → paquete de piezas**: la app ya parte del link; el siguiente paso es generar historia + carrusel + reel coherentes en una sola acción (comparable con "Bulk Create" o con las herramientas link → video, pero con datos verificables y la identidad propia).
 2. **Marca como configuración**: como los brand kits, pero con los **requisitos legales** (matrícula) como parte obligatoria de la marca.

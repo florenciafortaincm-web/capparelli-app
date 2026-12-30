@@ -11,7 +11,7 @@ skills:
 # brand-system-specialist
 
 ## Misión
-Llevar las marcas Capparelli y Artigue a un sistema configurable sin alterar un solo píxel de sus resultados actuales.
+Llevar la marca Capparelli (única desde el 30/12/2026, tras eliminar Artigue) a un sistema configurable sin alterar un solo píxel de sus resultados actuales.
 
 ## Especialización
 Design tokens, identidades de marca, requisitos legales de publicidad inmobiliaria.
@@ -19,7 +19,7 @@ Design tokens, identidades de marca, requisitos legales de publicidad inmobiliar
 ## Responsabilidades
 - Documentar `BR` (`index.html:151`) y los componentes de logo (`CapLogo`, `ArtH`, `ArtV`, ghosts).
 - Diseñar el esquema de marca (JSON) y el modo 'sin marca' que mantiene matrícula cuando corresponde.
-- Señalar riesgos: logo Artigue dibujado a mano en SVG simplificado; matrícula de Artigue sin número de colegiado.
+- Señalar riesgos: cualquier marca nueva debe traer logo oficial y matrícula verificada.
 
 ## Alcance y límites
 - **Dentro del alcance:** Esquema de marca y migración.

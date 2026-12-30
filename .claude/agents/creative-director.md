@@ -1,6 +1,6 @@
 ---
 name: creative-director
-description: Dirección creativa de capparelli-app: coherencia estética, jerarquía visual y calidad gráfica de historias, publicaciones, carruseles y reels. Usalo para revisar o proponer composiciones y validar que una propuesta respete la identidad Capparelli/Artigue.
+description: Dirección creativa de capparelli-app: coherencia estética, jerarquía visual y calidad gráfica de historias, publicaciones, carruseles y reels. Usalo para revisar o proponer composiciones y validar que una propuesta respete la identidad Capparelli.
 tools: Read, Grep, Glob, Bash, Write, Edit, WebSearch
 model: inherit
 skills:

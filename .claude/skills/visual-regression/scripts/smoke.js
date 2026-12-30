@@ -34,9 +34,7 @@ async function upload(p){
   const files = [1,2,3,4,5,6].map(i => path.join(S, 'photos', `p${i}.jpg`));
   await p.setInputFiles('input[type=file]', files);
   await p.waitForTimeout(800);
-  // select all thumbnails (uploaded photos are not auto-selected)
-  const thumbs = await p.$$('div[draggable]');
-  for (const t of thumbs) await t.click();
+  // desde el 30/12/2026 las fotos subidas se seleccionan solas (no hacer click: las deseleccionaría)
   await p.waitForTimeout(500);
 }
 (async () => {
@@ -51,7 +49,7 @@ async function upload(p){
   const selCount = await p.$$eval('div[draggable=true]', e => e.length);
   L('  selected photos after upload+click:', selCount);
   // iterate story layouts
-  const ids = ['A','B','C','D','E','F','G','H','I','J','K','L','M','N','O','P','R'];
+  const ids = ['P','K','M','L','B','D','I','N','R']; // set vigente desde el 30/12/2026
   for (const id of ids) {
     const thumb = p.locator(`div[title]`).filter({ has: p.locator(`span:text-is("${id}")`) }).first();
     await thumb.click(); await p.waitForTimeout(250);
@@ -59,7 +57,7 @@ async function upload(p){
     await prev.screenshot({ path: path.join(OUT, `story-${id}.png`) });
   }
   // export story
-  for (const id of ['A','L']) {
+  for (const id of ['P','L']) {
     await p.locator(`div[title]`).filter({ has: p.locator(`span:text-is("${id}")`) }).first().click();
     await p.waitForTimeout(300);
     const t0 = Date.now();
@@ -90,8 +88,8 @@ async function upload(p){
   { const [dl] = await Promise.all([p.waitForEvent('download', { timeout: 60000 }), p.getByText('Descargar imagen').click()]);
     const f = path.join(OUT, 'export-feed-slide.jpg'); await dl.saveAs(f); L('  export feed slide:', JSON.stringify(jpegSize(fs.readFileSync(f)))); }
   // gallery
-  await p.getByRole('button', { name: /Galería/ }).click(); await p.waitForTimeout(400);
-  { const [dl] = await Promise.all([p.waitForEvent('download', { timeout: 60000 }), p.getByText('Descargar imagen').click()]);
+  if (await p.getByRole('button', { name: /Galería/ }).count()) { await p.getByRole('button', { name: /Galería/ }).click(); await p.waitForTimeout(400); } else { L('  galería desactivada: se omite'); }
+  if (await p.getByRole('button', { name: /Galería/ }).count()) { const [dl] = await Promise.all([p.waitForEvent('download', { timeout: 60000 }), p.getByText('Descargar imagen').click()]);
     const f = path.join(OUT, 'export-gal.jpg'); await dl.saveAs(f); L('  export gallery:', JSON.stringify(jpegSize(fs.readFileSync(f)))); }
   const mem = await p.evaluate(() => performance.memory ? Math.round(performance.memory.usedJSHeapSize/1048576)+'MB' : 'n/a');
   L('  JS heap after session:', mem);

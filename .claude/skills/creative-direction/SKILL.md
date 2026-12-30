@@ -1,6 +1,6 @@
 ---
 name: creative-direction
-description: Criterios de dirección creativa para revisar piezas (historias, feed, carruseles, reels) de Capparelli y Artigue: jerarquía, legibilidad, contraste, coherencia de marca. Usar al revisar capturas o proponer composiciones.
+description: Criterios de dirección creativa para revisar piezas (historias, feed, carruseles, reels) de Capparelli Propiedades: jerarquía, legibilidad, contraste, coherencia de marca. Usar al revisar capturas o proponer composiciones.
 ---
 
 # creative-direction
@@ -8,8 +8,8 @@ description: Criterios de dirección creativa para revisar piezas (historias, fe
 Checklist de revisión visual aplicada a capturas reales.
 
 ## Contexto verificado del repositorio
-- Paleta Capparelli `C={y:#ffc62d,d:#26282a,m:#53575a,g:#97999b}` (`index.html:93`). Artigue: acento `#E38B53`, fondo `#042A39` (`index.html:153`).
-- Tipografías: Proxima Nova (local, .otf), Lora (títulos Artigue), Inter (cuerpo Artigue), Nunito Sans (fallback) vía Google Fonts.
+- Paleta Capparelli `C={y:#ffc62d,d:#26282a,m:#53575a,g:#97999b}` (`index.html:93`). (Artigue se eliminó el 30/12/2026: única marca Capparelli).
+- Tipografías: Proxima Nova (local, .otf) y Nunito Sans (fallback) vía Google Fonts.
 - Problema verificado: con logo 'Claro' por defecto, en layouts G y H el logo blanco es invisible sobre la franja blanca superior.
 
 ## Procedimiento
