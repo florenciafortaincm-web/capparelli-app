@@ -68,6 +68,11 @@ SCRATCH=/tmp/<scratchpad>/vt node /home/user/capparelli-app/.claude/skills/visua
 | Errores de consola | Ninguno |
 | Safari iPhone/iPad, subida a Instagram | **No probado** (manual) |
 
+### Vistas previas de Vercel y `GROQ_API_KEY`
+- Cada deployment de Vercel tiene su propia URL y conserva las variables de entorno con las que se construyó. Si se cambia una variable, hace falta un deployment nuevo (Redeploy o push) y abrir **su** URL.
+- Para que la importación por link funcione en las vistas previas de las ramas, `GROQ_API_KEY` tiene que tener tildado el entorno **Preview** (Settings → Environment Variables). Si no, `api/proxy.js:9` responde "GROQ_API_KEY no configurada en Vercel."
+- Para probar el reel no hace falta la clave: alcanza con la carga manual y las fotos subidas desde el dispositivo.
+
 ### Checklist manual de reels en iPhone/iPad
 1. Abrir la app en Safari, subir de 4 a 8 fotos desde Fotos y ordenarlas.
 2. En la pestaña Reel, reproducir la vista previa: ¿se ve fluida?
