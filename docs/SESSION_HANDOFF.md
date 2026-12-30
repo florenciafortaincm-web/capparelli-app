@@ -11,7 +11,7 @@ _Última actualización: 30/12/2026._
   - 6 tipos de carrusel en 1:1 con orden de fotos por botones.
   - Pestaña Galería oculta.
   - "Comparar variantes" reparado.
-- Todo está en la rama `claude/sharp-bell-8vdkpj`. **No hay merge a `main` ni deploy**: producción (Vercel) sigue con la versión anterior hasta que la dueña apruebe el merge.
+- **Publicado:** `main` = `c93ec36` (merge aprobado el 30/12/2026); Vercel desplegó Production con éxito.
 
 ## Para continuar en una sesión nueva
 1. Verificar la rama y el estado: `git status`, `git log -3`, y que `main` siga en `204efa6` (o ver qué cambió).

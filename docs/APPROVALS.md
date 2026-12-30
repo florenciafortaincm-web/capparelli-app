@@ -14,7 +14,8 @@ Registro de lo que la persona responsable aprobó. Un agente **solo** avanza sob
 | 30/12/2026 | Desactivar historias de solo foto | "Por el momento lo sacaría… o al menos dejarlo inhabilitado" → pestaña Galería oculta | aprobado y hecho | Persona responsable |
 | 30/12/2026 | Restaurar layouts G y H | "Tenemos la opción de mover el logo o ponerlo modo oscuro… esas restauralas" | aprobado y hecho | Persona responsable |
 | 30/12/2026 | Commit y push de estos cambios | En `claude/sharp-bell-8vdkpj` (sin merge ni deploy) | aprobado | Persona responsable |
-| — | Merge a `main` / despliegue en producción | Publicar estos cambios en Vercel | pendiente | — |
+| 30/12/2026 | Merge a `main` / despliegue en producción | Fast-forward de `main` a `c93ec36`; Vercel informó "Deployment has completed" (Production) | aprobado y hecho | Persona responsable |
+| — | Fase 7 (reels): prototipo | Probar la creación de reels en el navegador; requiere prueba en iPhone/iPad | pedido, plan pendiente | — |
 | — | Resto de la Fase 1 | Seguridad del endpoint, librerías locales, iPad 820, URL primero, mejoras visuales propuestas | pendiente | — |
 
 ## Siempre requieren aprobación explícita
