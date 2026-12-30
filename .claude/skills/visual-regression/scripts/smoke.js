@@ -49,7 +49,7 @@ async function upload(p){
   const selCount = await p.$$eval('div[draggable=true]', e => e.length);
   L('  selected photos after upload+click:', selCount);
   // iterate story layouts
-  const ids = ['P','K','M','L','B','D','I','N','R']; // set vigente desde el 30/12/2026
+  const ids = ['P','K','M','H','L','G','B','D','I','N','R']; // set vigente desde el 30/12/2026
   for (const id of ids) {
     const thumb = p.locator(`div[title]`).filter({ has: p.locator(`span:text-is("${id}")`) }).first();
     await thumb.click(); await p.waitForTimeout(250);

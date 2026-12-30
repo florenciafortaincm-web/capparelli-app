@@ -32,7 +32,7 @@ function jpegSize(buf){ let i=2; while(i<buf.length){ if(buf[i]!==0xFF){i++;cont
   console.log('botón ordenar OK:', moved);
   await p.screenshot({ path: path.join(OUT, 'desktop.png') });
   // layouts de historia
-  const ids = ['P','K','M','L','B','D','I','N','R'];
+  const ids = ['P','K','M','H','L','G','B','D','I','N','R'];
   for (const id of ids) {
     const th = p.locator('div[title]').filter({ has: p.locator(`span:text-is("${id}")`) }).first();
     if (!(await th.count())) { console.log('falta miniatura', id); continue; }
@@ -40,7 +40,7 @@ function jpegSize(buf){ let i=2; while(i<buf.length){ if(buf[i]!==0xFF){i++;cont
     await p.locator('.preview-col > div').first().screenshot({ path: path.join(OUT, `story-${id}.png`) });
   }
   const gone = [];
-  for (const id of ['A','C','E','F','G','H','J','O']) if (await p.locator('div[title]').filter({ has: p.locator(`span:text-is("${id}")`) }).count()) gone.push(id);
+  for (const id of ['A','C','E','F','J','O']) if (await p.locator('div[title]').filter({ has: p.locator(`span:text-is("${id}")`) }).count()) gone.push(id);
   console.log('layouts eliminados todavía visibles:', gone.join(',') || 'ninguno');
   // export historia
   let [dl] = await Promise.all([p.waitForEvent('download'), p.getByText(/Descargar/).first().click()]);

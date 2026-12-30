@@ -24,7 +24,7 @@ No hay `package.json`, build, tests ni linter en el repositorio.
 1. Trabajar solo en la rama de desarrollo asignada (`claude/...`). Nunca `main`, nunca merge, nunca deploy, nunca cambiar la visibilidad del repo.
 2. Commits, push y PR solo con aprobación explícita de la persona responsable.
 3. No alterar estética, colores, tipografías, logos, guías seguras (140/265/50 px sobre 1080×1920), zona link (18 % inferior) ni zócalos de matrícula sin aprobación.
-4. No eliminar funcionalidades existentes sin aprobación. Ya eliminadas con aprobación (30/12/2026): marca Artigue, sección "Agentes", layouts A, C, E, F, G, H, J y O. La pestaña Galería está desactivada (código conservado).
+4. No eliminar funcionalidades existentes sin aprobación. Ya eliminadas con aprobación (30/12/2026): marca Artigue, sección "Agentes", layouts A, C, E, F, J y O (G y H se restauraron el 30/12/2026). La pestaña Galería está desactivada (código conservado).
 5. No inventar datos inmobiliarios, condiciones comerciales, resultados de pruebas ni fuentes.
 6. No exponer secretos (se puede nombrar `GROQ_API_KEY`, nunca su valor). No activar APIs ni servicios con costo.
 7. Toda afirmación sobre el código cita `archivo:línea`; toda afirmación externa cita URL y fecha.

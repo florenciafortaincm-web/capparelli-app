@@ -2,15 +2,17 @@
 
 _Actualizado el 30/12/2026, después de la depuración aprobada (ADR-008) y de agregar los carruseles (ADR-009). Datos tomados de `SLAYS`, `TNAMES`, `minPh`, `slots`, `FAM` y `CAR_TYPES` en `index.html`._
 
-## Historias 9:16 (1080×1920): 9 layouts
-El orden en la app es P, K, M, L, B, D, I, N y R. P es el layout por defecto.
+## Historias 9:16 (1080×1920): 11 layouts
+El orden en la app es P, K, M, H, L, G, B, D, I, N y R. P es el layout por defecto.
 
 | ID | Nombre | Fondo | Fotos | Familia | Uso | Grilla |
 |---|---|---|---|---|---|---|
 | P | Hero+3 mini | Oscuro | 4 | four | Presentación general con 4 fotos; el título va sobre la foto y el badge es una etiqueta | ✔ |
 | K | 1+3 cols | Claro | 4 | four | 4 fotos sobre fondo claro con la info ordenada | ✔ |
 | M | Iconos centr. | Claro | 3 | three | 3 fotos con la info centrada y los íconos grandes | ✔ |
+| H | Collage | Claro | 3 | three | Cabecera blanca con título y precio, 2 fotos y una panorámica. **Usar el logo en "Oscuro"** o moverlo | ✔ |
 | L | Barra feat. | Oscuro | 2 | two | 2 fotos, la dirección destacada y una barra amarilla de características | — |
+| G | Split claro | Claro | 2 | two | Cabecera blanca, foto grande y split de info + foto (sin barra de agentes). **Usar el logo en "Oscuro"** o moverlo | — |
 | B | Foto+Info | Oscuro | 1 | single | La pieza base de 1 foto | — |
 | D | Pantalla full | Foto | 1 | bleed | Foto completa con degradé; la que mejor muestra la foto | — |
 | I | Ghost | Foto | 1 | bleed | Características como protagonistas (caja en 2 columnas) | — |
@@ -18,14 +20,13 @@ El orden en la app es P, K, M, L, B, D, I, N y R. P es el layout por defecto.
 | R | Minimal | Foto | 1 | minimal | Pieza de impacto o adelanto: operación, tipo y precio | — |
 
 ### Layouts eliminados (30/12/2026)
+G y H se eliminaron y se restauraron el mismo día: la franja blanca se resuelve con el logo en modo oscuro o moviéndolo.
 | ID | Motivo |
 |---|---|
 | A | Casi igual a P, que tiene la foto más grande |
 | C | Columna derecha angosta con fotos verticales |
 | E | Idéntico a B en el código |
 | F | 2 fotos verticales lado a lado: no se aprecian |
-| G | Franja blanca vacía arriba y logo invisible; repetía L |
-| H | Misma franja blanca; repetía M |
 | J | Sin agentes quedaba igual a P |
 | O | Recortaba la foto en vertical (≈30 % de una foto horizontal) |
 

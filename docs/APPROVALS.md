@@ -12,6 +12,7 @@ Registro de lo que la persona responsable aprobó. Un agente **solo** avanza sob
 | 30/12/2026 | Depurar layouts | Eliminar los de 2 fotos verticales y los muy parecidos, o modificarlos (revisión del creative-director) | aprobado y hecho | Persona responsable |
 | 30/12/2026 | Varias opciones de carrusel | Elegir fotos, ordenarlas y elegir entre varios tipos de carrusel | aprobado y hecho | Persona responsable |
 | 30/12/2026 | Desactivar historias de solo foto | "Por el momento lo sacaría… o al menos dejarlo inhabilitado" → pestaña Galería oculta | aprobado y hecho | Persona responsable |
+| 30/12/2026 | Restaurar layouts G y H | "Tenemos la opción de mover el logo o ponerlo modo oscuro… esas restauralas" | aprobado y hecho | Persona responsable |
 | 30/12/2026 | Commit y push de estos cambios | En `claude/sharp-bell-8vdkpj` (sin merge ni deploy) | aprobado | Persona responsable |
 | — | Merge a `main` / despliegue en producción | Publicar estos cambios en Vercel | pendiente | — |
 | — | Resto de la Fase 1 | Seguridad del endpoint, librerías locales, iPad 820, URL primero, mejoras visuales propuestas | pendiente | — |

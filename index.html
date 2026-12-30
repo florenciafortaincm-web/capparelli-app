@@ -519,6 +519,78 @@ function LD({ph,data,brand,lt,logoPos,logoLight,logoVert,logoMode,W,slRef}){
   </div>;
 }
 
+/* G: fondo claro — header logo, foto, split info+foto, features (barra de contactos quitada el 30/12/2026) */
+function LG({ph,data,brand,lt,logoPos,logoLight,logoVert,logoMode,W,slRef}){
+  const H=Math.round(W*16/9),s=W/295,b=BR[brand];
+  const sh=H*.82,safeTop=Math.round(H*140/1920);
+  const hH=Math.round(sh*.09),pHm=Math.round(sh*.47),spH=Math.round(sh*.24),fH=Math.round(sh*.10);
+  /* Banda blanca absorbe safeTop: se estira hasta el borde superior absoluto */
+  const headerH=hH+safeTop;
+  return <div ref={slRef} style={{width:W,height:H,background:"#F2F2F2",overflow:"hidden",position:"relative",display:"flex",flexDirection:"column"}}>
+    {/* Header — banda blanca llega al tope, con línea de acento al final */}
+    <div style={{height:headerH,background:"white",borderBottom:`2px solid ${b.acc}`,flexShrink:0}}/>
+    <div style={{height:pHm,flexShrink:0,position:"relative"}}>
+      <PhotoSlot url={ph[0]}/>
+      {data.badge&&<div style={{position:"absolute",top:6*s,left:8*s,background:b.acc,color:"#111",fontSize:8.5*s,fontWeight:800,padding:`${2*s}px ${9*s}px`,borderRadius:3,fontFamily:b.fB,zIndex:5,textTransform:"uppercase",letterSpacing:"0.06em"}}>{data.badge.toUpperCase()}</div>}
+    </div>
+    <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",height:spH,flexShrink:0}}>
+      <div style={{background:b.bg,padding:`${6*s}px ${12*s}px`,display:"flex",flexDirection:"column",justifyContent:"center",gap:3*s}}>
+        <div style={{fontFamily:b.fB,fontWeight:800,fontSize:fs(data.tipo,9.5*s,7*s,10),color:b.acc,lineHeight:1}}>{(data.tipo||"PROP.").toUpperCase()} EN {(data.op||"VENTA").toUpperCase()}</div>
+        <PT data={data} b={b} s={s*.65}/><Exp data={data} b={b} s={s*.65}/>
+        {data.dir&&<div style={{fontSize:6.5*s,color:"rgba(255,255,255,.5)",fontStyle:"italic",lineHeight:1.3,fontFamily:b.fB}}>{data.dir}</div>}
+      </div>
+      <div style={{overflow:"hidden"}}><PhotoSlot url={ph[1]}/></div>
+    </div>
+    <div style={{height:fH,background:"white",padding:`${3*s}px ${12*s}px`,display:"flex",alignItems:"center",flexShrink:0}}>
+      <SmartFeats data={data} b={{...b,acc:b.bg}} s={s} light={false} compact/>
+    </div>
+    <div style={{height:Math.round(H*.18),background:"rgba(0,0,0,.04)",flexShrink:0,position:"relative"}}>
+      <div data-noexport="1" style={{position:"absolute",inset:0,borderTop:"1px dashed rgba(0,0,0,.12)",display:"flex",alignItems:"center",justifyContent:"center",pointerEvents:"none"}}>
+        <span style={{fontSize:6.5*s,color:"rgba(0,0,0,.20)",letterSpacing:1,fontFamily:PN}}>ZONA LINK / WHATSAPP</span>
+      </div>
+    </div>
+    <LogoOverlay brand={brand} logoMode={logoMode} logoPos={logoPos} logoLight={logoLight} logoVert={logoVert} W={W} H={H}/>
+    <DMat brand={brand} W={W} H={H} dark={true}/>
+  </div>;
+}
+
+/* H: fondo claro — logo+línea, título+precio, 2fotos, panorama, features, dirección+logo */
+function LH({ph,data,brand,lt,logoPos,logoLight,logoVert,logoMode,W,slRef,gapColor}){
+  const H=Math.round(W*16/9),s=W/295,b=BR[brand];
+  const sh=H*.82,safeTop=Math.round(H*140/1920);
+  const hH=Math.round(sh*.09),tH=Math.round(sh*.09),fH=Math.round(sh*.10),aH=Math.round(sh*.09);
+  const headerH=hH+safeTop;
+  const gc=gapColor||"white";
+  return <div ref={slRef} style={{width:W,height:H,background:"white",overflow:"hidden",position:"relative",display:"flex",flexDirection:"column"}}>
+    <div style={{height:headerH,background:"white",borderBottom:`2.5px solid ${b.acc}`,flexShrink:0}}/>
+    <div style={{height:tH,background:"white",display:"flex",alignItems:"center",justifyContent:"space-between",padding:`0 ${12*s}px`,borderBottom:"1px solid #eee",flexShrink:0}}>
+      <span style={{fontFamily:b.fT,fontWeight:800,fontSize:fs((data.tipo||"")+" EN "+(data.op||""),12*s,8*s,14),color:b.bg}}>{(data.tipo||"").toUpperCase()} EN {(data.op||"").toUpperCase()}</span>
+      <PT data={data} b={{...b,acc:b.acc}} s={s*.78} light={false}/>
+    </div>
+    {/* Fotos — flex:1 elimina espacio muerto */}
+    <div style={{flex:1,display:"flex",flexDirection:"column",gap:2,overflow:"hidden",minHeight:Math.round(H*.30),background:gc}}>
+      <div style={{flex:1,display:"grid",gridTemplateColumns:"1fr 1fr",gap:2,overflow:"hidden",background:gc}}>
+        {[0,1].map(i=><div key={i} style={{overflow:"hidden"}}><PhotoSlot url={ph[i]}/></div>)}
+      </div>
+      <div style={{flex:1,overflow:"hidden"}}><PhotoSlot url={ph[2]}/></div>
+    </div>
+    <div style={{height:fH,background:"white",padding:`${3*s}px ${12*s}px`,display:"flex",alignItems:"center",borderTop:"1px solid #eee",flexShrink:0}}>
+      <SmartFeats data={data} b={{...b,acc:b.bg}} s={s*.9} light={false} compact/>
+    </div>
+    <div style={{background:"white",padding:`${4*s}px ${12*s}px`,display:"flex",flexDirection:"column",justifyContent:"center",gap:2*s,borderTop:"1px solid #eee",flexShrink:0,minHeight:aH}}>
+      {data.dir&&<div style={{fontSize:9*s,color:"#333",fontStyle:"italic",fontFamily:b.fB,lineHeight:1.2,whiteSpace:"nowrap",overflow:"hidden",textOverflow:"ellipsis"}}>{data.dir}</div>}
+      <Exp data={data} b={{...b}} s={s*.9} light={false}/>
+    </div>
+    <div style={{height:Math.round(H*.18),background:"rgba(0,0,0,.04)",flexShrink:0,position:"relative"}}>
+      <div data-noexport="1" style={{position:"absolute",inset:0,borderTop:"1px dashed rgba(0,0,0,.12)",display:"flex",alignItems:"center",justifyContent:"center",pointerEvents:"none"}}>
+        <span style={{fontSize:6.5*s,color:"rgba(0,0,0,.20)",letterSpacing:1,fontFamily:PN}}>ZONA LINK / WHATSAPP</span>
+      </div>
+    </div>
+    <LogoOverlay brand={brand} logoMode={logoMode} logoPos={logoPos} logoLight={logoLight} logoVert={logoVert} W={W} H={H}/>
+    <DMat brand={brand} W={W} H={H} dark={true}/>
+  </div>;
+}
+
 /* I: ghost logo bg + foto full + caja features (sin logo duplicado) */
 function LI({ph,data,brand,lt,logoPos,logoLight,logoVert,logoMode,W,slRef}){
   const H=Math.round(W*16/9),s=W/295,b=BR[brand];
@@ -1196,7 +1268,7 @@ function DLBtn({targetRef,fname,accent}){
 const SLabel=({children})=><div style={{fontFamily:PN,fontSize:10,fontWeight:700,color:"#6e6e6e",letterSpacing:1.5,textTransform:"uppercase",marginBottom:8}}>{children}</div>;
 const SDivider=()=><div style={{height:1,background:"#EFEFEF",margin:"14px 0"}}/>;
 
-const TNAMES={B:"Foto+Info",D:"Pantalla full",I:"Ghost",K:"1+3 cols",L:"Barra feat.",M:"Iconos centr.",N:"Hero editorial",P:"Hero+3 mini",R:"Minimal"};
+const TNAMES={B:"Foto+Info",D:"Pantalla full",I:"Ghost",G:"Split claro",H:"Collage",K:"1+3 cols",L:"Barra feat.",M:"Iconos centr.",N:"Hero editorial",P:"Hero+3 mini",R:"Minimal"};
 function ThumbSVG({id,acc}){
   const d="#3a3a3a",ph="#585858",ph2="#6c6c6c",tx="#7a7a7a",lzdark="#222",lbg="#eeeeee",lph="#aaaaaa",lph2="#bbbbbb",lldark="#d8d8d8";
   switch(id){
@@ -1211,6 +1283,20 @@ function ThumbSVG({id,acc}){
       <rect x="4" y="36" width="4" height="2" fill={acc}/>
       <rect x="4" y="40" width="20" height="2" fill="#fff" opacity=".85"/><rect x="4" y="44" width="26" height="1.5" fill="#ccc" opacity=".7"/><rect x="4" y="47.5" width="18" height="1.5" fill="#aaa" opacity=".6"/>
       <rect y="52" width="36" height="8" fill="#000" opacity=".55"/></>;
+    case"G":return<>
+      <rect width="36" height="60" fill={lbg}/>
+      <rect width="36" height="7" fill="#fff"/><rect y="5.5" width="36" height="1.5" fill={acc}/>
+      <rect y="8" width="36" height="22" fill={lph}/>
+      <rect y="31" width="17.5" height="12" fill={d}/><rect x="18.5" y="31" width="17.5" height="12" fill={lph2}/>
+      <rect y="44" width="36" height="5" fill="#d8d8d8"/><rect y="50" width="36" height="4" fill={d}/>
+      <rect y="55" width="36" height="5" fill={lldark}/></>;
+    case"H":return<>
+      <rect width="36" height="60" fill="#f5f5f5"/>
+      <rect width="36" height="7" fill="#fff"/><rect y="5.5" width="36" height="1.5" fill={acc}/>
+      <rect y="8" width="17.5" height="15" fill={lph}/><rect x="18.5" y="8" width="17.5" height="15" fill={lph2}/>
+      <rect y="24" width="36" height="14" fill="#c0c0c0"/>
+      <rect y="39" width="36" height="5" fill="#ddd"/><rect y="45" width="36" height="4" fill="#ddd"/>
+      <rect y="50" width="36" height="10" fill={lldark}/></>;
     case"I":return<>
       <rect width="36" height="60" fill="#404040"/>
       <rect width="36" height="60" fill="#111" opacity=".5"/>
@@ -1290,10 +1376,10 @@ function LayoutThumb({id,active,fav=false,onClick,onToggleFav,b}){
   </div>;
 }
 
-const SLAYS=[{id:"P",l:"P: Hero+3 mini"},{id:"K",l:"K: 1+3+Título"},{id:"M",l:"M: Iconos centrados"},
-  {id:"L",l:"L: Barra feat."},{id:"B",l:"B: Foto+Info"},{id:"D",l:"D: Pantalla"},
+const SLAYS=[{id:"P",l:"P: Hero+3 mini"},{id:"K",l:"K: 1+3+Título"},{id:"M",l:"M: Iconos centrados"},{id:"H",l:"H: Collage"},
+  {id:"L",l:"L: Barra feat."},{id:"G",l:"G: Split claro"},{id:"B",l:"B: Foto+Info"},{id:"D",l:"D: Pantalla"},
   {id:"I",l:"I: Ghost"},{id:"N",l:"N: Hero editorial"},{id:"R",l:"R: Minimal"}];
-const LMAP={B:LB,D:LD,I:LI,K:LK,L:LL,M:LM,N:LN,P:LP,R:LR};
+const LMAP={G:LG,H:LH,B:LB,D:LD,I:LI,K:LK,L:LL,M:LM,N:LN,P:LP,R:LR};
 
 /* ══════════════════════════════════════════════
    APP PRINCIPAL
@@ -1384,8 +1470,8 @@ function App(){
     const infoFields=[d.m2,d.amb,d.dorm,d.ban,d.gar,d.pool,d.aire,d.balcon].filter(Boolean).length;
     const infoRica=infoFields>=3,infoEscasa=infoFields<=1;
     const hasDir=!!d.dir,hasBadge=!!d.badge;
-    const minPh={B:1,D:1,I:1,K:4,L:2,M:3,N:1,P:4,R:1};
-    const slots={B:1,D:1,I:1,K:4,L:2,M:3,N:1,P:4,R:1};
+    const minPh={B:1,D:1,G:2,H:3,I:1,K:4,L:2,M:3,N:1,P:4,R:1};
+    const slots={B:1,D:1,G:2,H:3,I:1,K:4,L:2,M:3,N:1,P:4,R:1};
     const eligible=Object.keys(minPh).filter(id=>n>=minPh[id]);
     const scores={};
     eligible.forEach(id=>{const used=Math.min(n,slots[id]),waste=Math.max(0,n-slots[id]);scores[id]=Math.round((used/slots[id])*6-waste*1.5);});
@@ -1393,7 +1479,7 @@ function App(){
     if(infoRica){if(scores['I']!==undefined)scores['I']+=1;if(scores['L']!==undefined)scores['L']+=2;if(scores['M']!==undefined)scores['M']+=1;}
     if(infoEscasa){['D','B','R'].forEach(id=>{if(scores[id]!==undefined)scores[id]+=1;});}
     if(hasDir){['L','K','N'].forEach(id=>{if(scores[id]!==undefined)scores[id]+=1;});}
-    const FAM={K:'four',P:'four',B:'single',D:'bleed',I:'bleed',R:'minimal',M:'three',L:'two',N:'editorial'};
+    const FAM={K:'four',P:'four',B:'single',D:'bleed',I:'bleed',R:'minimal',M:'three',H:'three',L:'two',G:'two',N:'editorial'};
     const THRESH=1;
     const sorted=Object.entries(scores).sort((a,b)=>b[1]-a[1]);
     const top=[],usedFam=new Set();
@@ -2012,7 +2098,7 @@ function App(){
           </div>}
 
           {/* ── COLOR DE GRILLA ── */}
-          {(mode==="story"&&["K","M","P"].includes(stL))||(mode==="gal"&&galL!=="full")?<>
+          {(mode==="story"&&["H","K","M","P"].includes(stL))||(mode==="gal"&&galL!=="full")?<>
             <SDivider/>
             <SLabel>Color de grilla</SLabel>
             <div style={{display:"flex",gap:6,alignItems:"center",marginBottom:6}}>

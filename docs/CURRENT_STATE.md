@@ -5,7 +5,7 @@ _Verificado el 21/12/2026 sobre `204efa6` (main = rama de trabajo). Método: lec
 > **Actualización 30/12/2026** (verificada en Chromium con `check2.js`/`check3.js`, sin errores de consola):
 > - Única marca Capparelli: sin selector de marca, sin logos ni fuentes de Artigue.
 > - Sin sección "Agentes" ni teléfonos de ejemplo.
-> - Historias: 9 layouts (P, K, M, L, B, D, I, N, R); los 9 renderizan y la exportación sale en 1080×1920.
+> - Historias: 11 layouts (P, K, M, H, L, G, B, D, I, N, R); todos renderizan y la exportación sale en 1080×1920.
 > - Feed: 6 tipos de carrusel; todas las slides, incluida la portada, se exportan en **1080×1080** y los archivos salen numerados `_01`, `_02`…
 > - Fotos: las subidas se seleccionan solas, hay botón "Todas/Ninguna" y botones ‹ › para ordenar (también sirven en pantallas táctiles).
 > - "Comparar variantes": **reparado** (genera las 3 miniaturas).

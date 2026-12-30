@@ -6,7 +6,8 @@ _Última actualización: 30/12/2026._
 - **Fase 0 aprobada** y versionada (`b1ae635`). **Fase 1 en curso**: se implementó lo que pidió la dueña el 30/12/2026 (ver `docs/APPROVALS.md` y ADR-006 a ADR-010):
   - Marca única Capparelli (Artigue eliminada).
   - Sin sección Agentes.
-  - 9 layouts de historia (se eliminaron A, C, E, F, G, H, J y O; se ajustaron P e I).
+  - 11 layouts de historia (se eliminaron A, C, E, F, J y O; G y H se restauraron; se ajustaron P e I).
+  - Próximo pedido de la dueña: después del merge a `main`, probar la creación de reels (Fase 7).
   - 6 tipos de carrusel en 1:1 con orden de fotos por botones.
   - Pestaña Galería oculta.
   - "Comparar variantes" reparado.

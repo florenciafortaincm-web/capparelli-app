@@ -40,7 +40,7 @@ Formato: contexto · decisión · alternativas · consecuencias · estado (propu
 ## ADR-008 — Set de 9 layouts de historia (30/12/2026)
 - **Contexto:** revisión del creative-director con criterio visual, de marketing y de legibilidad.
 - **Decisión:** quedan P, K, M, L, B, D, I, N y R. Se eliminaron A (casi igual a P), C (columnas verticales angostas), E (idéntico a B), F (2 fotos verticales), G y H (franja blanca vacía y logo invisible; repetían L y M), J (igual a P sin agentes) y O (foto recortada en vertical). Ajustes: P lleva el badge como etiqueta sobre la foto; I tiene la caja de características en 2 columnas. Presets, favoritos y recientes con layouts retirados caen en P.
-- **Estado:** aceptada.
+- **Estado:** aceptada, con un cambio: **G y H se restauraron** el mismo día a pedido de la dueña. El logo se puede mover o pasar a modo oscuro, así que la franja blanca no justifica eliminarlos. Quedan 11 layouts.
 
 ## ADR-009 — Seis tipos de carrusel 1:1 (30/12/2026)
 - **Contexto:** investigación del real-estate-content-strategist (fuentes en `docs/COMPETITIVE_RESEARCH.md`).
