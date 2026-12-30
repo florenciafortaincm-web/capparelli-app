@@ -1091,6 +1091,7 @@ const SLIDE_NAMES={cover:"Portada",coverFull:"Portada",coverPrice:"Portada con p
 ══════════════════════════════════════════════ */
 const RW=1080,RH=1920,REEL_FPS=30,REEL_FADE=.45,REEL_MAXPH=12;
 /* Zona segura conservadora para Reels (la interfaz de IG tapa arriba y, sobre todo, abajo) */
+const REEL_LOADPH=20;
 const REEL_SAFE={top:250,bottom:520,side:80};
 const _ease=x=>1-Math.pow(1-Math.max(0,Math.min(1,x)),3);
 const _svgImg=(svg,w,h)=>{const im=new Image();im.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svg.replace("<svg ",`<svg width="${w}" height="${h}" `));return im;};
@@ -1111,25 +1112,76 @@ function reelBg(img){
   const s=Math.max(27/img.width,48/img.height),w=img.width*s,h=img.height*s;
   x.drawImage(img,(27-w)/2,(48-h)/2,w,h);return c;
 }
-function buildReel(n,data,labels,opt){
+function buildReel(idxs,data,labels,opt){
+  const n=idxs.length;
   if(!n)return{scenes:[],dur:0};
   const per=opt.per,sc=[];
-  sc.push({k:"intro",ph:0,d:per+1});
-  for(let i=1;i<Math.min(n,REEL_MAXPH);i++){const lb=labels[i]||{};sc.push({k:"photo",ph:i,d:per,label:lb.title||"",sub:lb.sub||""});}
-  if(opt.dataScene&&(featCount(data)||(opt.price&&data.precio)))sc.push({k:"data",d:per+1});
-  sc.push({k:"outro",d:per+.8});
+  if(opt.style==="editorial"){
+    sc.push({k:"intro",ph:idxs[0],d:per+1});
+    for(let i=1;i<n;i++){const lb=labels[idxs[i]]||{};sc.push({k:"photo",ph:idxs[i],d:per,label:lb.title||"",sub:lb.sub||""});}
+    if(opt.dataScene&&(featCount(data)||(opt.price&&data.precio)))sc.push({k:"data",d:per+1});
+    sc.push({k:"outro",d:per+.8});
+  }else{
+    /* Estilos de marca (como los reels de Capparelli): fotos a pantalla con rótulo fijo y cierre negro con logo */
+    idxs.forEach((ix,i)=>sc.push({k:"bphoto",ph:ix,d:i===0?per+1:per,last:i===n-1}));
+    sc.push({k:"black",d:2.6});
+  }
   let t=0;sc.forEach((s,i)=>{s.t0=t;s.v=i;t+=s.d-REEL_FADE;});
   const last=sc[sc.length-1];
   return{scenes:sc,dur:last.t0+last.d};
 }
-function reelText(ctx,txt,x,y,{size=60,weight=800,color="#fff",align="left",max=RW-2*REEL_SAFE.side,italic=false,ls=0}={}){
+function reelFont(sz,weight,italic){return `${italic?"italic ":""}${weight} ${sz}px "Proxima Nova","Nunito Sans",Arial,sans-serif`;}
+function reelFit(ctx,txt,size,weight,max,italic){let sz=size;ctx.font=reelFont(sz,weight,italic);while(ctx.measureText(txt).width>max&&sz>16){sz-=2;ctx.font=reelFont(sz,weight,italic);}return sz;}
+function reelText(ctx,txt,x,y,{size=60,weight=800,color="#fff",align="left",max=RW-2*REEL_SAFE.side,italic=false,ls=0,stroke=0,strokeColor="#111",shadow=0,fixed=false}={}){
   if(!txt)return;
-  let sz=size;const f=()=>`${italic?"italic ":""}${weight} ${sz}px "Proxima Nova","Nunito Sans",Arial,sans-serif`;
-  ctx.font=f();
   const hasLS="letterSpacing" in ctx;if(hasLS)ctx.letterSpacing=ls+"px";
-  while(ctx.measureText(txt).width>max&&sz>16){sz-=2;ctx.font=f();}
-  ctx.fillStyle=color;ctx.textAlign=align;ctx.textBaseline="alphabetic";ctx.fillText(txt,x,y);
+  if(fixed)ctx.font=reelFont(size,weight,italic);else reelFit(ctx,txt,size,weight,max,italic);
+  ctx.textAlign=align;ctx.textBaseline="alphabetic";
+  if(shadow){ctx.shadowColor="rgba(0,0,0,.55)";ctx.shadowBlur=shadow;ctx.shadowOffsetY=Math.round(shadow/4);}
+  if(stroke){ctx.lineJoin="round";ctx.strokeStyle=strokeColor;ctx.lineWidth=stroke;ctx.strokeText(txt,x,y);ctx.shadowColor="transparent";}
+  ctx.fillStyle=color;ctx.fillText(txt,x,y);
+  ctx.shadowColor="transparent";ctx.shadowBlur=0;ctx.shadowOffsetY=0;
   if(hasLS)ctx.letterSpacing="0px";
+}
+function reelPill(ctx,cx,top,txt,{size,weight=800,bg,color,padX=30,h,r=14,max=RW-2*REEL_SAFE.side}){
+  const sz=reelFit(ctx,txt,size,weight,max-2*padX);const w=ctx.measureText(txt).width+2*padX,x=cx-w/2;
+  ctx.fillStyle=bg;ctx.beginPath();if(ctx.roundRect)ctx.roundRect(x,top,w,h,r);else ctx.rect(x,top,w,h);ctx.fill();
+  reelText(ctx,txt,cx,top+h/2+sz*.36,{size:sz,weight,color,align:"center",fixed:true});
+}
+/* Características en el orden de los reels de la marca */
+function reelFeats(d){
+  if(isTerr(d))return buildItems(d,"caps").map(x=>x[1]);
+  const pl=(v,s,p)=>`${v} ${_ni(v)!==1?p:s}`;
+  return[d.amb&&pl(d.amb,"AMBIENTE","AMBIENTES"),d.dorm&&pl(d.dorm,"DORMITORIO","DORMITORIOS"),d.gar&&pl(d.gar,"COCHERA","COCHERAS"),
+    d.ban&&pl(d.ban,"BAÑO","BAÑOS"),d.m2&&`${d.m2} M² TOTALES`,d.pool&&"PILETA"].filter(Boolean).slice(0,6);
+}
+const _cl=x=>Math.max(0,Math.min(1,x));
+function reelOverlay(ctx,t,model,m){
+  const d=m.data,b=m.b,o=m.opt,cx=RW/2,sc=model.scenes;
+  const black=sc.find(s=>s.k==="black"),lastP=sc.find(s=>s.last);
+  const oa=black?1-_cl((t-black.t0)/REEL_FADE):1;if(oa<=0)return;
+  const fA=lastP?1-_cl((t-lastP.t0-.3)/.4):1,cA=lastP?_cl((t-lastP.t0-.5)/.4):0;
+  const op=(d.op||"venta").toUpperCase();
+  const fade=(delay,fn,mult=1)=>{const a=_ease((t-delay)/.5)*oa*mult;if(a<=0)return;ctx.save();ctx.globalAlpha=a;ctx.translate(0,(1-_ease((t-delay)/.5))*24);fn();ctx.restore();};
+  if(o.style==="marca"){
+    if(d.dir)fade(0,()=>reelText(ctx,d.dir,cx,335,{size:52,weight:300,align:"center",shadow:12}));
+    /* Título que se escribe letra por letra, como en los reels de la marca */
+    const title=`EN ${op}`,sz=reelFit(ctx,title,135,800,RW-2*REEL_SAFE.side);
+    const fw=ctx.measureText(title).width,nch=Math.ceil(title.length*_cl((t-.15)/.55));
+    if(nch>0){ctx.save();ctx.globalAlpha=oa;reelText(ctx,title.slice(0,nch),cx-fw/2,468,{size:sz,weight:800,color:b.acc,stroke:12,strokeColor:"#111",fixed:true});ctx.restore();}
+    let y=492;
+    if(d.badge){fade(.75,()=>reelPill(ctx,cx,y,d.badge.toUpperCase(),{size:30,bg:b.acc,color:"#111",h:54,r:12,padX:24}));y+=70;}
+    if(o.price&&d.precio)fade(.85,()=>reelPill(ctx,cx,y,`${d.moneda} ${d.precio}`,{size:64,bg:"#111",color:"#fff",h:100,r:20,padX:44}));
+    const items=reelFeats(d),y0=1210;
+    items.forEach((lb,i)=>fade(.95+i*.08,()=>reelText(ctx,lb,cx,y0+i*60,{size:52,weight:800,color:b.acc,align:"center",shadow:14,max:RW-2*REEL_SAFE.side}),fA));
+  }else{
+    fade(0,()=>reelText(ctx,op,cx,395,{size:190,weight:600,align:"center",shadow:16}));
+    if(d.dir)fade(.2,()=>reelText(ctx,d.dir,cx,528,{size:105,weight:400,align:"center",shadow:14,max:RW-2*REEL_SAFE.side}));
+    const k=isTerr(d)?"":d.dorm?` ${d.dorm} DORMITORIO${_ni(d.dorm)!==1?"S":""}`:d.amb?` ${d.amb} AMBIENTE${_ni(d.amb)!==1?"S":""}`:"";
+    fade(.4,()=>reelPill(ctx,cx,578,`${d.tipo||"Propiedad"}${k}`,{size:52,weight:600,bg:"#fff",color:"#111",h:78,r:16,padX:26}));
+    if(o.price&&d.precio)fade(.55,()=>reelPill(ctx,cx,660,`${d.moneda} ${d.precio}`,{size:90,bg:"#111",color:"#fff",h:130,r:24,padX:50}));
+  }
+  if(cA>0){ctx.save();ctx.globalAlpha=cA*oa;reelText(ctx,"AGENDÁ TU VISITA",cx,1290,{size:62,weight:800,align:"center",shadow:16});ctx.restore();}
 }
 function reelPhoto(ctx,m,i,lt,d,v){
   const img=m.imgs[i];
@@ -1192,6 +1244,15 @@ function drawReelScene(ctx,s,lt,m){
       reelIn(ctx,lt,.5+items.length*.12,()=>{ctx.font=`800 84px "Proxima Nova",Arial`;const w=Math.min(RW-2*X,ctx.measureText(lb).width+70);
         ctx.strokeStyle=b.acc;ctx.lineWidth=7;ctx.strokeRect(X,py,w,130);reelText(ctx,lb,X+35,py+95,{size:84,max:w-70});
         const v=String(d.expensas||"").trim();if(v&&v!=="0")reelText(ctx,`Expensas: ${d.monedaExp} ${v}`,X,py+200,{size:38,weight:400,color:"rgba(255,255,255,.7)"});});}
+  }else if(s.k==="bphoto"){
+    reelPhoto(ctx,m,s.ph,lt,s.d,s.v);
+    /* velos suaves arriba y abajo para que se lean los textos sin tapar la foto */
+    let g=ctx.createLinearGradient(0,0,0,RH*.42);g.addColorStop(0,"rgba(0,0,0,.30)");g.addColorStop(1,"rgba(0,0,0,0)");ctx.fillStyle=g;ctx.fillRect(0,0,RW,RH*.42);
+    g=ctx.createLinearGradient(0,RH*.55,0,RH);g.addColorStop(0,"rgba(0,0,0,0)");g.addColorStop(1,"rgba(0,0,0,.35)");ctx.fillStyle=g;ctx.fillRect(0,RH*.55,RW,RH*.45);
+  }else if(s.k==="black"){
+    ctx.fillStyle="#000";ctx.fillRect(0,0,RW,RH);
+    const L=reelLogos(),a=_ease((lt-.15)/.6);
+    if(L.vl.complete&&L.vl.naturalWidth&&a>0){const w=470*(0.94+.06*a),h=w*333.53/463.93;ctx.save();ctx.globalAlpha*=a;ctx.drawImage(L.vl,(RW-w)/2,(RH-h)/2-20,w,h);ctx.restore();}
   }else{ /* outro */
     ctx.fillStyle="#F2F2F2";ctx.fillRect(0,0,RW,RH);
     const L=reelLogos();
@@ -1209,23 +1270,30 @@ function drawReel(ctx,t,model,m){
     const lt=t-s.t0;if(lt<0||lt>s.d)continue;
     ctx.save();ctx.globalAlpha=s.t0===0?1:Math.min(1,lt/REEL_FADE);drawReelScene(ctx,s,lt,m);ctx.restore();
   }
+  if(m.opt.style!=="editorial")reelOverlay(ctx,t,model,m);
   ctx.restore();
 }
 function ReelStudio({ph,phKey,data,labels,brand}){
   const b=BR[brand],cvRef=useRef(null);
-  const [opt,setOpt]=useState({per:2.5,fit:"blur",logo:"light",dataScene:true,price:true});
+  const [opt,setOpt]=useState({style:"marca",per:2.5,fit:"blur",logo:"light",dataScene:true,price:false});
+  const [excl,setExcl]=useState(()=>new Set());
   const [assets,setAssets]=useState({imgs:[],bgs:[],tainted:false});
   const [t,setT]=useState(0),[playing,setPlaying]=useState(false),[safe,setSafe]=useState(false);
   const [rec,setRec]=useState(null),[out,setOut]=useState(null),[msg,setMsg]=useState(""),[tick,setTick]=useState(0);
   const isMobile=/Mobi|Android|iPhone|iPad|iPod/i.test(navigator.userAgent)||(navigator.maxTouchPoints>1&&/Macintosh/.test(navigator.userAgent));
   useEffect(()=>{let ok=true;
-    Promise.all(ph.slice(0,REEL_MAXPH).map(loadReelImg)).then(r=>{if(!ok)return;
+    Promise.all(ph.slice(0,REEL_LOADPH).map(loadReelImg)).then(r=>{if(!ok)return;
       const imgs=r.map(x=>x&&x.img);setAssets({imgs,bgs:imgs.map(i=>i&&reelBg(i)),tainted:r.some(x=>x&&x.tainted)});});
     return()=>{ok=false;};
   },[phKey]);
   useEffect(()=>{const L=reelLogos();Object.values(L).forEach(im=>{if(!im.complete)im.addEventListener("load",()=>setTick(x=>x+1),{once:true});});
     if(document.fonts)Promise.all(["300","400","700","800"].map(w=>document.fonts.load(`${w} 40px "Proxima Nova"`))).then(()=>setTick(x=>x+1)).catch(()=>{});},[]);
-  const model=buildReel(Math.min(ph.length,REEL_MAXPH),data,labels,opt);
+  const pool=ph.slice(0,REEL_LOADPH).map((u,i)=>i),idxs=pool.filter(i=>!excl.has(ph[i])).slice(0,REEL_MAXPH);
+  const togglePh=i=>{setMsg("");setExcl(prev=>{const nx=new Set(prev),u=ph[i];
+    if(nx.has(u)){if(idxs.length>=REEL_MAXPH){setMsg(`El reel usa hasta ${REEL_MAXPH} fotos: quitá otra primero.`);return prev;}nx.delete(u);}
+    else{if(idxs.length<=1){setMsg("El reel necesita al menos una foto.");return prev;}nx.add(u);}
+    return nx;});};
+  const model=buildReel(idxs,data,labels,opt);
   const m={imgs:assets.imgs,bgs:assets.bgs,opt,data,b};
   const draw=tt=>{const cv=cvRef.current;if(!cv)return;drawReel(cv.getContext("2d"),tt,model,m);};
   useEffect(()=>{if(!rec)draw(Math.min(t,model.dur));});
@@ -1235,6 +1303,7 @@ function ReelStudio({ph,phKey,data,labels,brand}){
   useEffect(()=>()=>{if(out)URL.revokeObjectURL(out.url);},[out]);
   const exportReel=async()=>{
     setMsg("");setOut(null);
+    if(idxs.some(i=>assets.imgs[i]===undefined)){setMsg("Las fotos todavía se están cargando. Probá de nuevo en un momento.");return;}
     if(assets.tainted){setMsg("Alguna foto viene de otro sitio y el navegador no permite grabarla. Para el reel, subí las fotos desde tu dispositivo.");return;}
     const cv=cvRef.current;
     if(!cv.captureStream||!window.MediaRecorder){setMsg("Este navegador no permite grabar video. Probá con Safari o Chrome actualizados.");return;}
@@ -1279,18 +1348,36 @@ function ReelStudio({ph,phKey,data,labels,brand}){
       <span style={{fontFamily:PN,fontSize:11,fontWeight:700,color:C.d,minWidth:64,textAlign:"right"}}>{Math.min(t,model.dur).toFixed(1)} / {model.dur.toFixed(1)} s</span>
     </div>
     <div style={{width:W,background:"white",borderRadius:12,padding:"10px 12px",boxShadow:"0 2px 10px rgba(0,0,0,.06)",fontFamily:PN}}>
+      <div style={{fontSize:9,fontWeight:700,color:C.m,letterSpacing:.6,textTransform:"uppercase",marginBottom:4}}>Estilo</div>
+      <div style={{display:"flex",gap:4,marginBottom:4}}>{[["marca","Amarillo"],["precio","Con precio"],["editorial","Editorial"]].map(([v,l])=><button key={v} onClick={()=>setOpt(o=>({...o,style:v,price:v==="precio"?true:v==="marca"?false:o.price}))} style={opb(opt.style===v)}>{l}</button>)}</div>
+      <div style={{fontSize:9.5,color:C.g,lineHeight:1.35,marginBottom:8}}>{opt.style==="marca"?"Dirección, \"EN VENTA\" en amarillo y características fijas sobre las fotos; cierre negro con logo.":opt.style==="precio"?"Operación, dirección, tipo y precio arriba, fijos sobre las fotos; cierre negro con logo.":"Escenas con apertura, nombres de ambiente, datos y cierre claro con matrícula."}</div>
+      <div style={{fontSize:9,fontWeight:700,color:C.m,letterSpacing:.6,textTransform:"uppercase",marginBottom:4}}>Fotos del reel · {idxs.length} de {pool.length}</div>
+      <div style={{display:"grid",gridTemplateColumns:"repeat(6,1fr)",gap:4,marginBottom:4}}>
+        {pool.map(i=>{const on=!excl.has(ph[i]),ord=idxs.indexOf(i);return <button key={i} onClick={()=>togglePh(i)} aria-pressed={on} aria-label={`Foto ${i+1}${on?" incluida":" excluida"}`}
+          style={{position:"relative",padding:0,aspectRatio:"3/4",border:`2px solid ${on?b.acc:"#DDD"}`,borderRadius:6,overflow:"hidden",cursor:"pointer",background:"#EEE"}}>
+          <img src={ph[i]} alt="" style={{width:"100%",height:"100%",objectFit:"cover",display:"block",opacity:on?1:.3,filter:on?"none":"grayscale(1)"}}/>
+          {on&&ord>=0&&<span style={{position:"absolute",top:2,left:2,minWidth:15,height:15,borderRadius:8,background:b.acc,color:"#111",fontSize:9,fontWeight:800,lineHeight:"15px",textAlign:"center"}}>{ord+1}</span>}
+          {!on&&<span style={{position:"absolute",inset:0,display:"flex",alignItems:"center",justifyContent:"center",fontSize:16,color:"#666"}}>✕</span>}
+        </button>;})}
+      </div>
+      <div style={{display:"flex",gap:6,alignItems:"center",marginBottom:8}}>
+        <button onClick={()=>{setMsg("");setExcl(new Set());}} style={{...opb(false),flex:"0 0 auto",padding:"4px 10px"}}>Usar todas</button>
+        <span style={{fontSize:9.5,color:C.g,lineHeight:1.3}}>Tocá una foto para sacarla o volver a ponerla. El orden se cambia en "Fotos".</span>
+      </div>
       <div style={{fontSize:9,fontWeight:700,color:C.m,letterSpacing:.6,textTransform:"uppercase",marginBottom:4}}>Ritmo por foto</div>
       <div style={{display:"flex",gap:4,marginBottom:8}}>{[[2,"Rápido 2s"],[2.5,"Normal 2,5s"],[3.5,"Lento 3,5s"]].map(([v,l])=><button key={v} onClick={()=>set("per",v)} style={opb(opt.per===v)}>{l}</button>)}</div>
       <div style={{fontSize:9,fontWeight:700,color:C.m,letterSpacing:.6,textTransform:"uppercase",marginBottom:4}}>Encuadre</div>
       <div style={{display:"flex",gap:4,marginBottom:8}}>{[["blur","Foto completa"],["fill","Llenar pantalla"]].map(([v,l])=><button key={v} onClick={()=>set("fit",v)} style={opb(opt.fit===v)}>{l}</button>)}</div>
+      {opt.style==="editorial"&&<>
       <div style={{fontSize:9,fontWeight:700,color:C.m,letterSpacing:.6,textTransform:"uppercase",marginBottom:4}}>Logo sobre fotos</div>
       <div style={{display:"flex",gap:4,marginBottom:8}}>{[["light","Claro"],["dark","Oscuro"],["none","Sin logo"]].map(([v,l])=><button key={v} onClick={()=>set("logo",v)} style={opb(opt.logo===v)}>{l}</button>)}</div>
+      </>}
       <div style={{display:"flex",gap:4,marginBottom:8}}>
-        <button onClick={()=>set("dataScene",!opt.dataScene)} style={opb(opt.dataScene)}>{opt.dataScene?"✓ ":""}Escena de datos</button>
-        <button onClick={()=>set("price",!opt.price)} disabled={!opt.dataScene} style={{...opb(opt.price&&opt.dataScene),opacity:opt.dataScene?1:.5}}>{opt.price?"✓ ":""}Precio</button>
+        {opt.style==="editorial"&&<button onClick={()=>set("dataScene",!opt.dataScene)} style={opb(opt.dataScene)}>{opt.dataScene?"✓ ":""}Escena de datos</button>}
+        {(()=>{const dis=opt.style==="editorial"&&!opt.dataScene;return <button onClick={()=>set("price",!opt.price)} disabled={dis||!data.precio} title={data.precio?"":"Cargá el precio en los datos"} style={{...opb(opt.price&&!dis&&!!data.precio),opacity:dis||!data.precio?.5:1}}>{opt.price&&data.precio?"✓ ":""}Precio</button>;})()}
         <button onClick={()=>setSafe(v=>!v)} style={opb(safe)}>Zonas</button>
       </div>
-      <div style={{fontSize:9.5,color:C.g,lineHeight:1.4,marginBottom:8}}>Usa hasta {REEL_MAXPH} fotos en el orden elegido. Los nombres de ambiente salen de "Texto por foto". El cierre lleva la matrícula.</div>
+      <div style={{fontSize:9.5,color:C.g,lineHeight:1.4,marginBottom:8}}>Hasta {REEL_MAXPH} fotos. {opt.style==="editorial"?"Los nombres de ambiente salen de \"Texto por foto\"; el cierre lleva la matrícula.":"En la última foto aparece \"AGENDÁ TU VISITA\"."}</div>
       <button onClick={exportReel} disabled={!!rec} style={{width:"100%",padding:"11px 0",border:"none",borderRadius:22,cursor:rec?"wait":"pointer",background:b.acc,color:"#111",fontFamily:PN,fontWeight:800,fontSize:12}}>
         {rec?`Grabando… ${Math.round(rec.p*100)}%`:"🎬 Generar reel"}
       </button>

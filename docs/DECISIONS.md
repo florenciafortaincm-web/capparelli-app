@@ -63,6 +63,13 @@ Formato: contexto · decisión · alternativas · consecuencias · estado (propu
   - Las fotos importadas por URL sin CORS no se pueden grabar; la app avisa que se suban desde el dispositivo.
   - Sin música.
 - **Estado:** prototipo en la rama; falta validarlo en iPhone/iPad y en Instagram.
+- **Ajuste del 30/12/2026 (pedido de la dueña, con 5 reels de referencia de la marca):**
+  - Selección de fotos dentro del editor del reel: se toca una miniatura para sacarla o volver a ponerla; el orden sigue saliendo de "Fotos".
+  - Dos estilos nuevos copiados de los reels de la marca, sobre fotos a pantalla completa y con cierre negro con el logo blanco:
+    - **"Amarillo"** (por defecto): dirección arriba; "EN VENTA" en amarillo con contorno oscuro, escrito letra por letra; badge en píldora amarilla; características centradas en amarillo; "AGENDÁ TU VISITA" en la última foto.
+    - **"Con precio"**: "VENTA" grande en blanco, dirección, píldora blanca con tipo y dormitorios, y píldora negra con el precio.
+  - El diseño original queda como estilo **"Editorial"**.
+  - Lo que tienen las referencias y todavía no tiene el prototipo: clips de video, música y subtítulos o tipografía animada sincronizada con la voz.
 
 ## Preguntas abiertas para la persona responsable
 1. ~~Matrícula de Artigue~~: ya no aplica (marca eliminada).

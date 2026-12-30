@@ -66,6 +66,8 @@ SCRATCH=/tmp/<scratchpad>/vt node /home/user/capparelli-app/.claude/skills/visua
 | Grabación | 20 s (tiempo real); archivo MP4 H.264 Constrained Baseline, 1080×1920, ~5,7 MB |
 | Cadencia | Variable, ~26 fps de promedio (headless) |
 | Errores de consola | Ninguno |
+| Estilos Amarillo / Con precio / Editorial y selección de fotos (`reel-styles-check.js`) | Pasa: al sacar 2 de 6 fotos la duración baja de 15,9 s a 11,8 s; sin errores |
+| Grabación con el estilo Amarillo | MP4 H.264, 1080×1920, 16,1 s |
 | Safari iPhone/iPad, subida a Instagram | **No probado** (manual) |
 
 ### Vistas previas de Vercel y `GROQ_API_KEY`
